@@ -1,10 +1,10 @@
 {
   "esquema": 1,
-  "tag": "v3.0.1",
-  "version": "3.0.1",
+  "tag": "v3.0.2",
+  "version": "3.0.2",
   "fecha": "2026-11-28",
-  "url": "https://github.com/EusebioG96/ManaLab/releases/tag/v3.0.1",
-  "descarga": "https://github.com/EusebioG96/ManaLab/releases/download/v3.0.1/ManaLab-3.0.1-portable.zip",
-  "sha256": "359ee9a65ab638cd56fde10f75e1b4296b00242c3a044a65c405a0331cbbbe2d",
-  "notas": "## ManaLab 3.0.1\n\nArreglo urgente: las imágenes de las cartas vuelven a cargarse en las repeticiones y en el overlay.\n*Urgent fix: card images load again in replays and in the overlay.*"
+  "url": "https://github.com/EusebioG96/ManaLab/releases/tag/v3.0.2",
+  "descarga": "https://github.com/EusebioG96/ManaLab/releases/download/v3.0.2/ManaLab-3.0.2-portable.zip",
+  "sha256": "9353a6f85621b5a3286db689a69c2c3a1c1d0771283a7e1765d46d09badb7467",
+  "notas": "## ManaLab 3.0.2\n\nMuchos arreglos de datos, Equipo y actualizaciones.\n*Many fixes to data, Team and updates.*\n\n### Novedades / What's new\n\n- **Datos y lector** — ya no se pierden partidas en casos raros, los Bo3 siguen bien tras reiniciar ManaLab o Arena, se leen archivos guardados con BOM y un `config.json` dañado se aparta en vez de bloquear el arranque.\n  *Data and reader: games are no longer lost in rare cases, Bo3 matches carry on after a restart, files saved with a BOM are read, and a damaged `config.json` is set aside instead of blocking startup.*\n- **Equipo** — aguanta archivos raros de compañeros, nombres no latinos, y arregla enlaces y uniones al equipo.\n  *Team: it copes with odd files from teammates and non-Latin names, and fixes links and joins.*\n- **Actualizador** — funciona mejor cuando un antivirus toca la descarga y explica qué hacer si falla.\n  *Updater: it copes better when an antivirus interferes with the download and says what to do if it fails.*\n- **Análisis con IA** — más robusto y más privado.\n  *AI analysis: more robust and more private.*\n- **Rendimiento** — cerrar un match es mucho más rápido con historiales largos.\n  *Performance: closing a match is much faster with long histories.*\n- **Estabilidad** — se corrige un cierre del programa al cerrar el catálogo de cartas mientras otro hilo lo consultaba.\n  *Stability: fixed a crash when the card catalog was closed while another thread was using it.*\n- **Traducciones** — textos corregidos en los 8 idiomas.\n  *Translations: corrected texts in all 8 languages.*"
 }
