@@ -89,7 +89,9 @@ class CifrasNavegador(unittest.TestCase):
             raise unittest.SkipTest(f"sin Chromium: {error}")
         manana = (date.today() + timedelta(days=1)).isoformat()
         cls.dos = Servidor(sitio([DANA, IKER]))
-        cls.reales = Servidor(sitio(json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]))   # ML-351/ML-354: Palhares, TCG Academy y Yuya
+        reales = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # ML-351: Palhares y TCG Academy
+        yuya = json.loads((RAIZ / "docs" / "destacados_en_pausa" / "yuyan_entrada.json").read_text(encoding="utf-8"))   # en pausa (ML-445)
+        cls.reales = Servidor(sitio(reales + [yuya]))   # con Yuya repuesta en el servidor de prueba, para seguir probando sus cifras
         cls.uno = Servidor(sitio([DANA]))
         cls.sin_id = Servidor(sitio([{k: v for k, v in DANA.items() if k != "id"}]))
         cls.caduca_uno = Servidor(sitio([dict(DANA, hasta=manana), IKER]))

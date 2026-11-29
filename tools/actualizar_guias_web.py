@@ -46,6 +46,8 @@ def actualizar(raiz: Path, texto: str) -> str:
     """Valida `texto` y escribe la copia en `raiz`. Devuelve «sin_cambios» o «guardada» (con las guías). Lanza ValueError si no vale o si no
     queda ninguna guía válida (no se pisa la copia buena con una vacía)."""
     lista = guias_web.validar_texto(texto)
+    # El servidor ya las quita, pero la copia también se sirve a los navegadores: no debe llevar guías de autores excluidos (ML-446).
+    lista["guias"] = guias_web.sin_autores_excluidos(lista["guias"], guias_web.leer_autores_excluidos(raiz))
     if not lista["guias"]:
         raise ValueError("el servidor no dio ninguna guía válida; se conserva la copia")
     nuevo = guias_web.serializar(lista)

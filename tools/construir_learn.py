@@ -284,7 +284,7 @@ def html_datos_js(idioma: str, t: dict) -> str:
 
 # ------------------------------------------------------------------ lectura de los datos y marcas
 def leer_guias(raiz: Path) -> list:
-    """Las guías de la copia learn/guias.json de `raiz`, validadas y en el orden por defecto. Sin el archivo (una raíz de pruebas), ninguna:
+    """Las guías de la copia learn/guias.json de `raiz`, validadas, sin las de los autores excluidos y en el orden por defecto. Sin el archivo (una raíz de pruebas), ninguna:
     la página saldrá con el estado «no hay guías»; test_pagina_learn.py exige que el repositorio real lo tenga. ValueError si existe y no cumple."""
     ruta = raiz / ARCHIVO_GUIAS
     if not ruta.is_file():
@@ -293,7 +293,7 @@ def leer_guias(raiz: Path) -> list:
         lista = guias_web.validar_texto(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         raise ValueError(f"{ruta} no es válido: {error}. Ejecuta tools/actualizar_guias_web.py") from error
-    return ordenar_compradas(lista["guias"])
+    return ordenar_compradas(guias_web.sin_autores_excluidos(lista["guias"], guias_web.leer_autores_excluidos(raiz)))   # ML-446
 
 
 def leer_destacados(raiz: Path) -> list:
