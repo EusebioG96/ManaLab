@@ -204,6 +204,8 @@ a.idioma { text-decoration: none; display: inline-grid; place-items: center; }
 .funciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
 .funcion { background: #0f1312; padding: 28px 26px 30px; }
 .funcion svg { width: 26px; height: 26px; fill: none; stroke: var(--hueso); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Si la última fila queda con una sola celda (7 = 3+3+1), esa celda ocupa la fila entera: así el fondo gris de la rejilla no asoma como huecos. */
+.funciones .funcion:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 .funcion h3 { font-size: 22px; margin: 14px 0 8px; }
 .funcion p { margin: 0; color: var(--texto2); font-size: 16px; line-height: 1.6; }
 
@@ -449,13 +451,13 @@ details[id] { scroll-margin-top: 90px; }
 <p class="sub">ManaLab reads Magic Online&#x27;s log while you play and keeps your opening hands, mulligans, play or draw, the opponent&#x27;s deck and your sideboard changes. Then it shows where you win and lose.</p>
 <div class="nota-desc"><span>The app is free. Only the AI analysis is paid</span><span>Nothing to set up</span></div>
 <div class="desc-bloque" id="descargar">
-<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.0.1/ManaLab-3.0.1-portable.zip" download data-descarga data-goatcounter-click="descarga-magic-online-en" data-goatcounter-title="descarga-magic-online-en" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></p>
-<p class="nota-descarga">Version <span data-version>3.0.1</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">other versions</a></p>
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.0.2/ManaLab-3.0.2-portable.zip" download data-descarga data-goatcounter-click="descarga-magic-online-en" data-goatcounter-title="descarga-magic-online-en" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></p>
+<p class="nota-descarga">Version <span data-version>3.0.2</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">other versions</a></p>
 <template id="bloque-movil"><div class="movil-caja">
 <h4 class="movil-tit">ManaLab runs on your computer</h4>
 <p class="movil-txt">Send yourself the link and download it there.</p>
 <p><button class="boton prim" data-compartir data-copiado="Link copied" data-titulo="compartir-movil-magic-online-en" data-url="https://manalab.es/magic-online/" type="button"><span>Send me the link</span></button></p>
-<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v3.0.1/ManaLab-3.0.1-portable.zip" download data-descarga data-titulo="descarga-movil-magic-online-en" rel="noopener">Download the ZIP anyway</a></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v3.0.2/ManaLab-3.0.2-portable.zip" download data-descarga data-titulo="descarga-movil-magic-online-en" rel="noopener">Download the ZIP anyway</a></p>
 <p aria-live="polite" class="movil-estado" role="status"></p>
 </div></template>
 <p class="nota-smartscreen">Requirements: Windows 10 or 11. Unzip the file and open ManaLab.exe. Nothing to install.</p>
@@ -581,7 +583,7 @@ details[id] { scroll-margin-top: 90px; }
 </main>
 <footer>
 <div class="envoltura">
-<div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>3.0.1</span></span>
+<div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>3.0.2</span></span>
 <a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener" target="_blank">Meta list</a>
 <a href="/">Home</a>
 <a href="#preguntas">FAQ</a>

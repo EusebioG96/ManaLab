@@ -14,15 +14,18 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "tools"))
-from test_pagina_learn_navegador import PNG, SERVIDOR_IA, Servidor, sitio  # noqa: E402
+from navegador_comun import esperar_pagina_estable
+from test_pagina_learn_navegador import PNG, SERVIDOR_IA, Servidor, sitio
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:  # silencio: sin Playwright la prueba se salta
     sync_playwright = None
 
-REALES = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # Palhares, TCG Academy y Yuya (ML-354)
+REALES = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # Palhares y TCG Academy (Yuya en pausa, ML-445)
 DOS = REALES[:2]   # Palhares y TCG Academy: los casos de reparto con dos
+YUYA_EN_PAUSA = json.loads((RAIZ / "docs" / "destacados_en_pausa" / "yuyan_entrada.json").read_text(encoding="utf-8"))
+TRES = REALES + [YUYA_EN_PAUSA]   # el caso de tres, para que el reparto con tres siga probado cuando se reponga a Yuya
 ACTIVO = "#destacado .d2c.on"
 CARGAS = 100   # cargas de la prueba estadística: con 2 destacados, 50 ± 15 es un margen de más de 3 sigmas; con 3, 33 ± 13 (~2,8 sigmas, sembrado)
 
@@ -38,7 +41,7 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
             cls.pw.stop()
             raise unittest.SkipTest(f"sin Chromium: {error}")
         cls.dos = Servidor(sitio(DOS))
-        cls.tres = Servidor(sitio(REALES))
+        cls.tres = Servidor(sitio(TRES))
         cls.uno = Servidor(sitio(REALES[:1]))
 
     @classmethod
@@ -70,13 +73,16 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
             p.clock.install()
         p.goto(f"{servidor.url}/{ruta}", wait_until="load")
         p.wait_for_function("document.documentElement.classList.contains('learn-js') || document.documentElement.classList.contains('learn-sin-lista')")
+        esperar_pagina_estable(p)
         return p
 
     def activo(self, p, tras_cambio: bool = False) -> str:
         """El id del destacado que se ve (el único .on). Falla si hay más de uno visible de verdad. `tras_cambio`: espera a que acabe el
         fundido de 0,4 s de la rotación o la flecha; al cargar no hay fundido (el inicial se pone sin él) y no se espera: eso también se prueba."""
-        if tras_cambio:
-            p.wait_for_timeout(600)
+        if tras_cambio:   # el .on ya está del todo opaco (al empezar el fundido su opacidad es 0) y no queda ninguna transición del destacado en marcha
+            p.wait_for_function("""() => { const on = document.querySelector('#destacado .d2c.on');
+                return !!on && getComputedStyle(on).opacity === '1'
+                  && !document.getAnimations().some((a) => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#destacado')); }""")
         visibles = p.evaluate("""() => Array.from(document.querySelectorAll('#destacado .d2c')).filter(c => {
             const e = getComputedStyle(c); return e.visibility === 'visible' && parseFloat(e.opacity) > 0.5; }).map(c => c.getAttribute('data-id'))""")
         self.assertEqual(len(visibles), 1, f"se ve más de un destacado a la vez: {visibles}")
@@ -90,7 +96,7 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
                 self.assertEqual(self.activo(p), esperado)
                 self.assertEqual(p.errores, [])
 
-    def test_con_los_tres_reales_cada_tercio_del_dado_es_un_destacado_distinto(self):
+    def test_con_tres_incluida_yuya_en_pausa_cada_tercio_del_dado_es_un_destacado_distinto(self):
         for azar, esperado in ((0.1, "pcpalhares"), (0.4, "tcgacademy"), (0.7, "yuyan"), (0.999, "yuyan")):
             with self.subTest(azar=azar):
                 self.assertEqual(self.activo(self.abrir(self.tres, azar)), esperado)
@@ -106,7 +112,7 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
         for creador, veces in salidas.items():
             self.assertTrue(35 <= veces <= 65, f"{creador} salió {veces} de {CARGAS} veces: el reparto no es 50/50 ({salidas})")
 
-    def test_con_los_tres_reales_cada_uno_sale_un_tercio_de_las_veces(self):
+    def test_con_tres_incluida_yuya_en_pausa_cada_uno_sale_un_tercio_de_las_veces(self):
         dado = random.Random(354)   # sembrado: la prueba es repetible
         salidas = {"pcpalhares": 0, "tcgacademy": 0, "yuyan": 0}
         for _ in range(CARGAS):
