@@ -83,6 +83,10 @@ POSTER_LANZAMIENTO = "video/manalab-3.0-poster.jpg"
 PORTADAS_CON_VIDEO = ("index.html", "es/index.html", "pt/index.html", "ja/index.html")
 _POSTER_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+-poster\.jpg")
 _FUENTE_WEBM_HERO = re.compile(r'<source src="(?:\.\./|/)?video/hero/manalab-hero-\w+\.webm" type="video/webm"/>\n')
+# ML-468: capturas de la app por idioma (img/<idioma>_<nombre>.webp|jpg); la inglesa es el respaldo. El prefijo es la ruta tal cual está escrita
+# («img/», «../img/», «/img/» o la URL absoluta de los datos estructurados); la guía no entra: sus capturas viven en guia/img/.
+FORMATOS_CAPTURA = ("webp", "jpg")
+_CAPTURA_EN = re.compile(r"(?<!\w)((?:https://manalab\.es)?(?:\.\./)*/?img/)en_(\w+)\.(webp|jpg)")
 _FUENTE_MP4_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+\.mp4")
 
 # Cita de Luis Salvatto junto al botón de descarga de las portadas en inglés y español (ML-281). Interruptor APAGADO: apagado, la cita
@@ -396,6 +400,22 @@ def aplicar_video_lanzamiento(pagina: str, relativa: Path, raiz: Path) -> str:
     return _FUENTE_MP4_HERO.sub(lambda m: m.group(1) + VIDEO_LANZAMIENTO, pagina)
 
 
+def aplicar_capturas_idioma(pagina: str, relativa: Path, raiz: Path) -> str:
+    """ML-468: en una página es, pt o ja, cada captura ``img/en_<nombre>`` pasa a ``img/<idioma>_<nombre>`` si existen sus dos formatos (WebP y JPEG);
+    si falta alguno, se queda la inglesa. Las páginas en inglés y las guías (que llevan sus capturas en ``guia/img/``) no cambian.
+    Las plantillas citan la inglesa, que es el respaldo; así añadir ``img/ja_*`` basta para que /ja/ use las suyas."""
+    _, idioma = pagina_e_idioma(relativa)
+    if idioma == "en" or relativa.parts[0] == "guia":
+        return pagina
+
+    def cambiar(m: re.Match) -> str:
+        prefijo, nombre, extension = m.groups()
+        if all((raiz / "img" / f"{idioma}_{nombre}.{formato}").is_file() for formato in FORMATOS_CAPTURA):
+            return f"{prefijo}{idioma}_{nombre}.{extension}"
+        return m.group(0)
+    return _CAPTURA_EN.sub(cambiar, pagina)
+
+
 def listar_paginas(raiz: Path) -> list[Path]:
     """Rutas (relativas a la raíz) de los .html que se generan, ordenadas."""
     base = raiz / CARPETA_PLANTILLAS / CARPETA_PAGINAS
@@ -418,6 +438,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         pagina = aplicar_fecha_blog(pagina, relativa)   # ML-345: fecha única del blog
         pagina = aplicar_mdn(pagina, relativa, pagina_e_idioma(relativa)[1], raiz)   # ML-325: huecos de anuncio de MDN (antes de los eventos: el anuncio de casa lleva el suyo)
         pagina = aplicar_video_lanzamiento(aplicar_cita(aplicar_eventos(pagina, relativa), relativa), relativa, raiz)
+        pagina = aplicar_capturas_idioma(pagina, relativa, raiz)   # ML-468: capturas de la app en el idioma de la página (antes del JSON-LD, que las cita)
         pagina = aplicar_datos_estructurados(pagina, relativa, raiz)   # ML-341: migas y vídeos en JSON-LD (después del vídeo de lanzamiento)
         pagina = aplicar_script_menu(aplicar_saltar_contenido(pagina))   # ML-412: «Saltar al contenido» y menu.js
         pagina = aplicar_utm_metafy(pagina)   # ML-374: al final, para cubrir los enlaces de todas las piezas
