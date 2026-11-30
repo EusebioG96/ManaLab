@@ -22,10 +22,9 @@ try:
 except ImportError:  # silencio: sin Playwright la prueba se salta
     sync_playwright = None
 
-REALES = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # Palhares y TCG Academy (Yuya en pausa, ML-445)
+REALES = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # Palhares, TCG Academy y Aggro Academy (Yuya en pausa, ML-445)
 DOS = REALES[:2]   # Palhares y TCG Academy: los casos de reparto con dos
-YUYA_EN_PAUSA = json.loads((RAIZ / "docs" / "destacados_en_pausa" / "yuyan_entrada.json").read_text(encoding="utf-8"))
-TRES = REALES + [YUYA_EN_PAUSA]   # el caso de tres, para que el reparto con tres siga probado cuando se reponga a Yuya
+TRES = REALES   # el caso de tres: los tres reales desde ML-464
 ACTIVO = "#destacado .d2c.on"
 CARGAS = 100   # cargas de la prueba estadística: con 2 destacados, 50 ± 15 es un margen de más de 3 sigmas; con 3, 33 ± 13 (~2,8 sigmas, sembrado)
 
@@ -96,8 +95,8 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
                 self.assertEqual(self.activo(p), esperado)
                 self.assertEqual(p.errores, [])
 
-    def test_con_tres_incluida_yuya_en_pausa_cada_tercio_del_dado_es_un_destacado_distinto(self):
-        for azar, esperado in ((0.1, "pcpalhares"), (0.4, "tcgacademy"), (0.7, "yuyan"), (0.999, "yuyan")):
+    def test_con_tres_cada_tercio_del_dado_es_un_destacado_distinto(self):
+        for azar, esperado in ((0.1, "pcpalhares"), (0.4, "tcgacademy"), (0.7, "aggroacademy"), (0.999, "aggroacademy")):
             with self.subTest(azar=azar):
                 self.assertEqual(self.activo(self.abrir(self.tres, azar)), esperado)
 
@@ -112,9 +111,9 @@ class RepartoDelDestacadoInicial(unittest.TestCase):
         for creador, veces in salidas.items():
             self.assertTrue(35 <= veces <= 65, f"{creador} salió {veces} de {CARGAS} veces: el reparto no es 50/50 ({salidas})")
 
-    def test_con_tres_incluida_yuya_en_pausa_cada_uno_sale_un_tercio_de_las_veces(self):
+    def test_con_tres_cada_uno_sale_un_tercio_de_las_veces(self):
         dado = random.Random(354)   # sembrado: la prueba es repetible
-        salidas = {"pcpalhares": 0, "tcgacademy": 0, "yuyan": 0}
+        salidas = {"pcpalhares": 0, "tcgacademy": 0, "aggroacademy": 0}
         for _ in range(CARGAS):
             p = self.abrir(self.tres, dado.random())
             salidas[self.activo(p)] += 1

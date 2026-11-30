@@ -194,7 +194,14 @@ class ContenidoRemotoTest(unittest.TestCase):
                        "frase": "A competitive Magic community with on-demand coaching, match reviews, and guides to help you play better and prepare "
                                 "for tournaments.",
                        "enlace": "https://metafy.gg/@luissalvatto?utm_source=Manalab", "foto": "https://manalab.es/img/destacados/tcgacademy.webp",
-                       "fondo": "https://manalab.es/img/destacados/tcgacademy-fondo.webp", "sesiones": "https://metafy.gg/@luissalvatto/sessions?utm_source=Manalab"}]  # yuyan en pausa (ML-445): su entrada está en docs/destacados_en_pausa/
+                       "fondo": "https://manalab.es/img/destacados/tcgacademy-fondo.webp", "sesiones": "https://metafy.gg/@luissalvatto/sessions?utm_source=Manalab"},
+                      {"id": "aggroacademy", "nombre": "Aggro Academy",   # ML-464: tercer destacado, sin «hasta»; «articulos» lo ignoran la app y la web
+                       "linea": "Modern, Standard, Pioneer",
+                       "frase": "Founded by ethanmtg, Aggro Academy specialises in aggro strategies! In-depth deck guides, updated sideboard guides "
+                                "and strategy articles.",
+                       "enlace": "https://metafy.gg/@ethan-mtg?utm_source=Manalab", "foto": "https://manalab.es/img/destacados/aggroacademy.webp",
+                       "fondo": "https://manalab.es/img/destacados/aggroacademy-fondo.webp", "guias": "https://metafy.gg/@ethan-mtg/guides?utm_source=Manalab",
+                       "articulos": "https://metafy.gg/@ethan-mtg/posts?utm_source=Manalab"}]  # yuyan en pausa (ML-445): su entrada está en docs/destacados_en_pausa/
         esperado = dict(_con(**enlaces), destacados=destacados)
         self.assertEqual(json.loads(ARCHIVO.read_text(encoding="utf-8")), esperado)
         self.assertEqual(validar(esperado, 100), [])

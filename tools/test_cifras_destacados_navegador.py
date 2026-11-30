@@ -89,9 +89,10 @@ class CifrasNavegador(unittest.TestCase):
             raise unittest.SkipTest(f"sin Chromium: {error}")
         manana = (date.today() + timedelta(days=1)).isoformat()
         cls.dos = Servidor(sitio([DANA, IKER]))
-        reales = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # ML-351: Palhares y TCG Academy
+        reales = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]   # ML-351 y ML-464: Palhares, TCG Academy y Aggro Academy
         yuya = json.loads((RAIZ / "docs" / "destacados_en_pausa" / "yuyan_entrada.json").read_text(encoding="utf-8"))   # en pausa (ML-445)
-        cls.reales = Servidor(sitio(reales + [yuya]))   # con Yuya repuesta en el servidor de prueba, para seguir probando sus cifras
+        cls.reales = Servidor(sitio(reales))
+        cls.con_yuya = Servidor(sitio(reales + [yuya]))   # con Yuya repuesta en el servidor de prueba, para seguir probando sus cifras
         cls.uno = Servidor(sitio([DANA]))
         cls.sin_id = Servidor(sitio([{k: v for k, v in DANA.items() if k != "id"}]))
         cls.caduca_uno = Servidor(sitio([dict(DANA, hasta=manana), IKER]))
@@ -99,7 +100,7 @@ class CifrasNavegador(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        for s in (cls.dos, cls.reales, cls.uno, cls.sin_id, cls.caduca_uno, cls.caduca_todos):
+        for s in (cls.dos, cls.reales, cls.con_yuya, cls.uno, cls.sin_id, cls.caduca_uno, cls.caduca_todos):
             s.cerrar()
         cls.nav.close()
         cls.pw.stop()
@@ -354,9 +355,9 @@ class CifrasNavegador(unittest.TestCase):
         p.clock.run_for(1500)
         self.assertEqual(self.pendiente(p), {})
 
-    # ------------------------------------------------------------------ ML-351: los destacados reales (Palhares, TCG Academy y Yuya)
+    # ------------------------------------------------------------------ ML-351: los destacados reales (Palhares, TCG Academy y, desde ML-464, Aggro Academy)
     def test_con_los_tres_destacados_reales_el_visto_es_del_que_se_ve(self):
-        for azar, creador in ((0.0, "pcpalhares"), (0.5, "tcgacademy"), (0.99, "yuyan")):
+        for azar, creador in ((0.0, "pcpalhares"), (0.4, "tcgacademy"), (0.99, "aggroacademy")):
             with self.subTest(creador=creador):
                 p = self.abrir(self.reales, reloj=0, azar=azar)
                 self.assertEqual(p.locator("#destacado .d2c.on").get_attribute("data-id"), creador)
@@ -373,8 +374,19 @@ class CifrasNavegador(unittest.TestCase):
         self.enviar(p)
         self.assertEqual(self.cuerpos(p)[0]["dias"][dia_utc()], {"tcgacademy": {"sesiones": 1, "metafy": 1}})
 
-    def test_el_clic_en_guias_de_yuya_cuenta_guias_de_yuyan(self):
+    def test_los_clics_de_aggro_academy_cuentan_con_su_id_sin_tocar_el_servidor(self):
+        """ML-464: el servidor solo valida la forma del id (^[a-z0-9-]{1,40}$), sin lista de creadores: «aggroacademy» cuenta desde el primer día."""
         p = self.abrir(self.reales, azar=0.99)
+        self.assertEqual(p.locator("#destacado .d2c.on").get_attribute("data-id"), "aggroacademy")
+        self.assertEqual(p.locator("#destacado .d2c.on .d2cas").count(), 1, "solo la casilla de guías: «articulos» no se pinta")
+        self.assertEqual(p.locator("#destacado .d2c.on .d2cas").get_attribute("href"), "https://metafy.gg/@ethan-mtg/guides?utm_source=Manalab")
+        self.clic(p, "#destacado .d2c.on .d2cas[data-cas='guias']")
+        self.clic(p, "#destacado .d2c.on .d2cta")
+        self.enviar(p)
+        self.assertEqual(self.cuerpos(p)[0]["dias"][dia_utc()], {"aggroacademy": {"guias": 1, "metafy": 1}})
+
+    def test_el_clic_en_guias_de_yuya_cuenta_guias_de_yuyan(self):
+        p = self.abrir(self.con_yuya, azar=0.99)   # con cuatro, el último tramo del dado es Yuya
         self.assertEqual(p.locator("#destacado .d2c.on .d2cas").count(), 1, "Yuya solo tiene la casilla de guías (artículos va en la versión siguiente)")
         self.assertEqual(p.locator("#destacado .d2c.on .d2cas").get_attribute("href"), "https://metafy.gg/@yuyan/guides?utm_source=Manalab")
         self.clic(p, "#destacado .d2c.on .d2cas[data-cas='guias']")
