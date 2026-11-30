@@ -29,7 +29,7 @@ def en_pausa() -> dict:
 class YuyaEnPausaTest(unittest.TestCase):
     def test_no_esta_en_contenido_json(self):
         ids = [d["id"] for d in json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))["destacados"]]
-        self.assertEqual(ids, ["pcpalhares", "tcgacademy"])
+        self.assertEqual(ids, ["pcpalhares", "tcgacademy", "aggroacademy"])
 
     def test_no_sale_en_ningun_sitio_de_learn(self):
         for ruta in IDIOMAS:
@@ -37,10 +37,10 @@ class YuyaEnPausaTest(unittest.TestCase):
                 html = (RAIZ / ruta / "index.html").read_text(encoding="utf-8")
                 self.assertNotIn("yuyan", html.lower())
                 self.assertNotIn("Yuya", html)
-                self.assertEqual([t["attrs"].get("data-id") for t in tarjetas(ruta)], ["pcpalhares", "tcgacademy"])
+                self.assertEqual([t["attrs"].get("data-id") for t in tarjetas(ruta)], ["pcpalhares", "tcgacademy", "aggroacademy"])
 
     def test_el_generador_no_lo_lee(self):
-        self.assertEqual([d["id"] for d in construir_learn.leer_destacados(RAIZ)], ["pcpalhares", "tcgacademy"])
+        self.assertEqual([d["id"] for d in construir_learn.leer_destacados(RAIZ)], ["pcpalhares", "tcgacademy", "aggroacademy"])
 
     def test_la_entrada_guardada_es_valida_y_se_puede_reponer(self):
         d = en_pausa()
