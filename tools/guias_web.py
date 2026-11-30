@@ -12,6 +12,7 @@ import json
 import re
 import unicodedata
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import urlsplit
 
 MAX_ENLACE = 300                     # caracteres de un enlace
@@ -158,6 +159,45 @@ def validar_texto(texto: str) -> dict:
     if len(texto.encode("utf-8")) > MAX_BYTES:
         raise ValueError("lista demasiado grande")
     return validar_lista(json.loads(texto))
+
+
+# ------------------------------------------------------------------ autores excluidos (ML-446; espejo de servidor_ia/guias.js)
+ARCHIVO_EXCLUIDOS = "tools/autores_excluidos.json"   # {"autores": ["handle", ...]}: autores cuyas guías no salen en Learn; la misma lista que el servidor
+HANDLE_FINAL = re.compile(r"\(([^()]+)\)\s*$")        # Metafy da cada autor como «Nombre visible (handle)»
+
+
+def normalizar_autor(texto: str) -> str:
+    """Un handle o nombre sin espacios sobrantes, sin `@` inicial y en minúsculas, para compararlos."""
+    return texto.strip().lstrip("@").strip().lower()
+
+
+def leer_autores_excluidos(raiz: Path) -> frozenset:
+    """Los autores excluidos de `raiz`/tools/autores_excluidos.json, normalizados. Sin el archivo, ninguno. ValueError si existe y no es
+    {"autores": [textos]}: una lista de exclusión ilegible no se ignora en silencio."""
+    ruta = raiz / ARCHIVO_EXCLUIDOS
+    if not ruta.is_file():
+        return frozenset()
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError(f"no se puede leer {ruta}: {error}") from error
+    autores = datos.get("autores") if isinstance(datos, dict) else None
+    if not isinstance(autores, list) or not all(isinstance(a, str) for a in autores):
+        raise ValueError(f"{ruta} debe ser {{\"autores\": [\"handle\", ...]}}")
+    return frozenset(n for n in (normalizar_autor(a) for a in autores) if n)
+
+
+def autor_excluido(nombre: str, excluidos: frozenset) -> bool:
+    """¿Es el autor `nombre` («Yuya Hosokawa (yuyan)») uno de los `excluidos`? Compara el handle entre paréntesis del final y el nombre entero."""
+    handle = HANDLE_FINAL.search(nombre)
+    return normalizar_autor(nombre) in excluidos or (handle is not None and normalizar_autor(handle.group(1)) in excluidos)
+
+
+def sin_autores_excluidos(guias: list, excluidos: frozenset) -> list:
+    """Las `guias` (ya validadas) sin las que tengan algún autor excluido. Sin exclusiones devuelve la misma lista."""
+    if not excluidos:
+        return guias
+    return [g for g in guias if not any(autor_excluido(a["name"], excluidos) for a in g["authors"])]
 
 
 def serializar(lista: dict) -> str:
