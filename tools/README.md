@@ -61,6 +61,14 @@ Las cuatro portadas llevan en su `<template id="bloque-movil">` la marca `{{CORR
 `servidor_ia/LEEME.txt` del repositorio de la app) genera el campo de correo con los textos de `TEXTOS_CORREO`. Para activarlo: pon la
 dirección, `python3 tools/construir_web.py` y commit de los `.html`. Evento: `correo-movil-portada-<idioma>`. Lo vigila `tools/test_correo_movil.py`.
 
+### Capturas de la app por idioma (ML-468)
+
+Las plantillas citan las capturas inglesas (`img/en_<nombre>.webp|jpg`). Al generar una página es, pt o ja, `construir_web.py` las cambia por
+`img/<idioma>_<nombre>` si existen sus dos formatos; si falta alguno, se queda la inglesa. Las capturas se hacen en el repositorio de la app con
+`tools/web_medios.py --salida <web> --solo-archivo pt_panel` (también `pt_partida`, `pt_estadisticas`, `pt_mtgo_panel` y `pt_mtgo_banquillo`). Para
+sumar un idioma (p. ej. ja): añádelo a `IDIOMAS_PREFIJO` y a `ACTIVIDAD` en esa herramienta, genera las cinco y regenera la web. Lo vigila
+`tools/test_capturas_idioma.py`. Las guías (`guia/img/`) y los vídeos siguen en inglés.
+
 ### Versión y enlaces de descarga
 
 `version.json` es la única fuente de la versión actual. Las plantillas y páginas no llevan números de versión: donde

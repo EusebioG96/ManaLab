@@ -134,7 +134,8 @@ class TestPortadasNuevas(unittest.TestCase):
         nota = {"ja": "画面は英語版です。アプリは日本語に対応しています。", "pt": "As imagens mostram o app em inglês. O app está disponível em português."}
         for c, ruta in NUEVAS.items():
             with self.subTest(c=c):
-                self.assertEqual(leer(ruta).count(nota[c]), 3)   # portada, motivos y mtgo
+                # ja: portada, motivos y mtgo. pt: solo portada y motivos (vídeos en inglés); sus capturas del mtgo ya son en portugués (ML-468)
+                self.assertEqual(leer(ruta).count(nota[c]), 2 if c == "pt" else 3)
 
     def test_enlaces_a_paginas_solo_en_ingles_van_marcados(self):
         marca = {"ja": "（英語）", "pt": "(em inglês)"}

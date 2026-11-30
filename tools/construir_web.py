@@ -86,7 +86,7 @@ _FUENTE_WEBM_HERO = re.compile(r'<source src="(?:\.\./|/)?video/hero/manalab-her
 # ML-468: capturas de la app por idioma (img/<idioma>_<nombre>.webp|jpg); la inglesa es el respaldo. El prefijo es la ruta tal cual está escrita
 # («img/», «../img/», «/img/» o la URL absoluta de los datos estructurados); la guía no entra: sus capturas viven en guia/img/.
 FORMATOS_CAPTURA = ("webp", "jpg")
-_CAPTURA_EN = re.compile(r"(?<!\w)((?:https://manalab\.es)?(?:\.\./)*/?img/)en_(\w+)\.(webp|jpg)")
+_CAPTURA_EN = re.compile(r"(?<![\w/.])((?:https://manalab\.es)?(?:\.\./)*/?img/)en_(\w+)\.(webp|jpg)")
 _FUENTE_MP4_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+\.mp4")
 
 # Cita de Luis Salvatto junto al botón de descarga de las portadas en inglés y español (ML-281). Interruptor APAGADO: apagado, la cita
