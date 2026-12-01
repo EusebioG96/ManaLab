@@ -446,16 +446,16 @@ def _pie_de(html: str) -> str:
 class TestLearnYRutaDeCapturas(unittest.TestCase):
     ENTRADA = {
         "es/aprender": "Guías de Magic escritas por los creadores destacados de ManaLab en Metafy, para MTG Arena y Magic Online: mazos de Estándar y Pioneer, "
-                       "Limitado, mulligans y banquillo. Están ordenadas por formato y cada una se abre en Metafy. Si quieres ver primero en qué fallas, ManaLab guarda "
+                       "Limitado, mulligans y banquillo. Cada una se abre en Metafy. Si quieres ver primero en qué fallas, ManaLab guarda "
                        "tus partidas y te enseña tus porcentajes por enfrentamiento; luego eliges qué guía leer.",
         "learn": "Magic guides written by ManaLab's featured creators on Metafy, for MTG Arena and Magic Online: Standard and Pioneer decks, Limited, mulligans and "
-                 "sideboarding. They are sorted by format and each one opens on Metafy. If you'd rather see first where you're going wrong, ManaLab saves your games "
+                 "sideboarding. Each one opens on Metafy. If you'd rather see first where you're going wrong, ManaLab saves your games "
                  "and shows your win rates by matchup; then you choose which guide to read.",
         "pt/aprender": "Guias de Magic escritos pelos criadores em destaque do ManaLab na Metafy, para MTG Arena e Magic Online: decks de Standard e Pioneer, Limited, "
-                       "mulligans e sideboard. Estão ordenados por formato e cada um abre na Metafy. Se você prefere ver primeiro onde está errando, o ManaLab salva "
+                       "mulligans e sideboard. Cada um abre na Metafy. Se você prefere ver primeiro onde está errando, o ManaLab salva "
                        "suas partidas e mostra suas porcentagens por confronto; depois você escolhe qual guia ler.",
         "ja/learn": "ManaLabの注目クリエイターがMetafyで公開しているマジックのガイドです。MTGアリーナとMagic Onlineに対応し、スタンダードとパイオニアのデッキ、リミテッド、"
-                    "マリガン、サイドボードを扱っています。フォーマット別に並んでいて、各ガイドはMetafyで開きます。まず自分がどこで負けているかを知りたいなら、ManaLabが対戦を保存し、"
+                    "マリガン、サイドボードを扱っています。各ガイドはMetafyで開きます。まず自分がどこで負けているかを知りたいなら、ManaLabが対戦を保存し、"
                     "マッチアップ別の勝率を表示します。そのうえで、読むガイドを選べます。",
     }
 
@@ -466,6 +466,18 @@ class TestLearnYRutaDeCapturas(unittest.TestCase):
             with self.subTest(ruta=ruta):
                 self.assertEqual(_html.unescape(normal(re.sub(r"<[^>]+>", " ", re.search(r"<h1>.*?</h1><p>(.*?)</p>", cabecera, re.S).group(1)))), texto)
                 self.assertLess(html.index('<section class="ap-cab">'), html.index('class="ap-grid') if 'class="ap-grid' in html else len(html))
+
+    def test_ja_primera_aparicion_de_detailed_logs_con_las_dos_formas(self):
+        """Solo la primera vez visible va con el nombre inglés; el JSON-LD (FAQPage) no cambia y sigue igual que lo visible."""
+        jp, ingles = "「詳細ログ（プラグインサポート）」", "（Detailed Logs (Plugin Support)）"
+        for ruta in (G1_JA, SAFE_JA):
+            html = leer(ruta)
+            visible = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+            with self.subTest(ruta=ruta):
+                self.assertIn(jp + ingles, visible)
+                self.assertEqual(visible.index(jp + ingles), visible.index(jp), "la primera aparición lleva las dos formas")
+                self.assertEqual(visible.count("Detailed Logs (Plugin Support)"), 1, "las demás apariciones, sin el nombre inglés")
+                self.assertNotIn("Detailed Logs", "".join(re.findall(r"<script.*?</script>", html, flags=re.S)))
 
     def test_ninguna_ruta_de_captura_cortada_en_el_html_ni_en_los_scripts(self):
         corta = re.compile(r"img/(?:[a-z]{2}_)(?![a-z])")

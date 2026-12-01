@@ -45,7 +45,7 @@
 <div class="envoltura"><div class="pagina">
 <section class="tarjeta" id="lee">
 <h2>読み取るものと、触れるもの</h2>
-<ul><li>アリーナがPCに残す <code>Player.log</code> とカードデータベースを読み取ります。変更はしません。<code>Player.log</code> は、アリーナの設定で「詳細ログ（プラグインサポート）」をオンにすると書き出されるファイルです。</li><li>Magic Onlineでは、PCに残る <code>mtgo.log</code>、<code>Match_GameLog_*.dat</code>、<code>mtgo_game_history</code>、<code>grouping *.xml</code> を読み取ります。こちらも変更しません。</li><li>アリーナやMagic Onlineを改変せず、メモリも読まず、Wizardsのサーバーにも接続しません。</li><li>勝手にスクリーンショットを撮ることはありません。あなたが場面の保存を求めたとき（F8、ゲーム画面上のボタン、「瞬間を撮る」）だけ、ゲーム画面の画像をPCに保存します。</li><li>対戦、スクリーンショット、統計はPC内のフォルダーに保存されます。例外は、あなた自身が共有するもの（チームモード、対戦のエクスポート、AI分析）だけです。</li></ul>
+<ul><li>アリーナがPCに残す <code>Player.log</code> とカードデータベースを読み取ります。変更はしません。<code>Player.log</code> は、アリーナの設定で「詳細ログ（プラグインサポート）」（Detailed Logs (Plugin Support)）をオンにすると書き出されるファイルです。</li><li>Magic Onlineでは、PCに残る <code>mtgo.log</code>、<code>Match_GameLog_*.dat</code>、<code>mtgo_game_history</code>、<code>grouping *.xml</code> を読み取ります。こちらも変更しません。</li><li>アリーナやMagic Onlineを改変せず、メモリも読まず、Wizardsのサーバーにも接続しません。</li><li>勝手にスクリーンショットを撮ることはありません。あなたが場面の保存を求めたとき（F8、ゲーム画面上のボタン、「瞬間を撮る」）だけ、ゲーム画面の画像をPCに保存します。</li><li>対戦、スクリーンショット、統計はPC内のフォルダーに保存されます。例外は、あなた自身が共有するもの（チームモード、対戦のエクスポート、AI分析）だけです。</li></ul>
 </section>
 <section class="tarjeta" id="conexiones">
 <h2>行うすべての通信</h2>

@@ -37,7 +37,7 @@
 {{> cabecera_es 1=h}}
 {{LEARN:barra}}
 <main id="inicio">
-<section class="ap-cab"><div class="envoltura"><div class="eti">Guías de Metafy</div><h1>Aprender</h1><p>Guías de Magic escritas por los creadores destacados de ManaLab en Metafy, para MTG Arena y Magic Online: mazos de Estándar y Pioneer, Limitado, mulligans y banquillo. Están ordenadas por formato y cada una se abre en Metafy. Si quieres ver primero en qué fallas, ManaLab guarda tus partidas y te enseña tus porcentajes por enfrentamiento; luego eliges qué guía leer.</p><p class="enlace-ap"><a class="enlace-man" href="/es/blog/learn-mtg-arena-guides/">Más sobre Aprender →</a></p></div></section>
+<section class="ap-cab"><div class="envoltura"><div class="eti">Guías de Metafy</div><h1>Aprender</h1><p>Guías de Magic escritas por los creadores destacados de ManaLab en Metafy, para MTG Arena y Magic Online: mazos de Estándar y Pioneer, Limitado, mulligans y banquillo. Cada una se abre en Metafy. Si quieres ver primero en qué fallas, ManaLab guarda tus partidas y te enseña tus porcentajes por enfrentamiento; luego eliges qué guía leer.</p><p class="enlace-ap"><a class="enlace-man" href="/es/blog/learn-mtg-arena-guides/">Más sobre Aprender →</a></p></div></section>
 {{LEARN:destacado}}
 <section class="ap-bloque"><div class="envoltura"><div class="ap-app"><p><b>En la app, «Para ti» elige guías por ti:</b> las de los mazos que juegas y las del emparejamiento que más te cuesta.</p><a class="boton prim" href="#descargar"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Descargar gratis</span></a></div></div></section>
 <section class="ap-bloque" id="guias-seccion"><div class="envoltura">
