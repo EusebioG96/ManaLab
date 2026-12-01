@@ -295,12 +295,11 @@ class TestSitemapYEnlaces(unittest.TestCase):
         cabecera = [h for h, _, en_main in self.p.enlaces if not en_main]
         self.assertIn("#descargar", cabecera)
 
-    def test_la_portada_no_recibe_enlace_si_no_tiene_pregunta_de_logs(self):
-        """La FAQ de la portada inglesa no tiene pregunta sobre logs o Detailed Logs: no se le añade enlace (decisión del encargo)."""
+    def test_la_portada_enlaza_la_guia_en_el_paso_de_preparar_el_juego(self):
+        """SEO T3 (sección 5, punto 5): sustituye a la decisión de ML-343 de no enlazarla; el enlace va en el cuerpo (paso «Get your game ready») y en el pie."""
         portada = Lector((RAIZ / "index.html").read_text(encoding="utf-8"))
-        self.assertNotIn("/player-log/", [h for h, _, _ in portada.enlaces])
-        preguntas = " ".join(re.findall(r"<summary>(.*?)</summary>", (RAIZ / "index.html").read_text(encoding="utf-8")))
-        self.assertNotRegex(preguntas.lower(), r"detailed logs|player\.log|\blogs?\b(?! (draft|and sealed))")
+        self.assertEqual([h for h, _, en_main in portada.enlaces if h == "/player-log/" and en_main], ["/player-log/"])
+        self.assertEqual([h for h, _, en_main in portada.enlaces if h == "/player-log/" and not en_main], ["/player-log/"])
 
 
 class TestTextosEs(unittest.TestCase):
@@ -413,7 +412,7 @@ class TestEnlacesEs(unittest.TestCase):
     def test_enlaces_de_entrada(self):
         """Registro-detallado (con su texto y su estilo) y la guía española enlazan a la página; el primer «Player.log» de la guía es el enlazado."""
         html = (RAIZ / "es/registro-detallado/index.html").read_text(encoding="utf-8")
-        textos = [normal(t) for h, t, _ in Lector(html).enlaces if h == "/es/player-log/"]
+        textos = [normal(t) for h, t, en_main in Lector(html).enlaces if h == "/es/player-log/" and en_main]   # sin el del pie (SEO T3)
         self.assertEqual(textos, ["¿El log está vacío o no tiene partidas? Mira qué hacer →"])
         self.assertIn('<p class="enlace-seccion"><a class="enlace-man" href="/es/player-log/">', html)
         guia = (RAIZ / "guia/guia_manalab_es.html").read_text(encoding="utf-8")
@@ -423,8 +422,10 @@ class TestEnlacesEs(unittest.TestCase):
         self.assertEqual(cuerpo.index("Player.log"), cuerpo.index(enlace) + len('<a href="/es/player-log/">'),
                          "es el primer «Player.log» del texto de la guía")
 
-    def test_la_portada_espanola_no_recibe_enlace(self):
-        self.assertNotIn("/es/player-log/", [h for h, _, _ in Lector((RAIZ / "es/index.html").read_text(encoding="utf-8")).enlaces])
+    def test_la_portada_espanola_enlaza_la_guia_en_el_cuerpo(self):
+        """SEO T3 (sección 4): la portada en español enlaza /es/player-log/ en el paso de preparar el juego (antes, decisión de no enlazarla)."""
+        enlaces = Lector((RAIZ / "es/index.html").read_text(encoding="utf-8")).enlaces
+        self.assertEqual([h for h, _, en_main in enlaces if h == "/es/player-log/" and en_main], ["/es/player-log/"])
 
 
 if __name__ == "__main__":
