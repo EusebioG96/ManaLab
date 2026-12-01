@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>MTGアリーナの戦績・勝率の見方｜対戦履歴を残す方法</title>
+<meta content="MTGアリーナには対戦履歴も勝率の画面もありません。ゲームで見られること、ログで後から確認できない理由、これから戦績を残す方法をまとめました。" name="description"/>
+<link href="https://manalab.es/ja/mtg-arena-match-history/" rel="canonical"/>
+<link href="https://manalab.es/mtg-arena-match-history/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-arena-match-history/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/mtg-arena-match-history/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="MTGアリーナの戦績・勝率の見方｜対戦履歴を残す方法" property="og:title"/>
+<meta content="MTGアリーナには対戦履歴も勝率の画面もありません。ゲームで見られること、ログで後から確認できない理由、これから戦績を残す方法をまとめました。" property="og:description"/>
+<meta content="https://manalab.es/ja/mtg-arena-match-history/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="MTGアリーナの戦績・勝率の見方｜対戦履歴を残す方法" name="twitter:title"/>
+<meta content="MTGアリーナには対戦履歴も勝率の画面もありません。ゲームで見られること、ログで後から確認できない理由、これから戦績を残す方法をまとめました。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/ja/mtg-arena-match-history/#article", "headline": "MTGアリーナで戦績と勝率を確認する方法", "description": "MTGアリーナには対戦履歴も勝率の画面もありません。ゲームで見られること、ログで後から確認できない理由、これから戦績を残す方法をまとめました。", "inLanguage": "ja", "mainEntityOfPage": "https://manalab.es/ja/mtg-arena-match-history/", "datePublished": "{{FECHA_GUIAS_T3}}", "dateModified": "{{FECHA_GUIAS_T3}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab"]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "トラッカーを入れる前の対戦は見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "詳細ログがすでにオンだった場合、直近2回のセッション分だけは見られます。ManaLab など一部のトラッカーは Player.log と Player-prev.log を取り込めます。それより前の対戦は、もうPCに残っていません。"}}, {"@type": "Question", "name": "Wizardsのサイトで戦績を見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "プレイヤー向けには公開されていません。"}}, {"@type": "Question", "name": "トラッカーを使うとアカウント停止になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ログを読むだけのトラッカーはゲームを変更しません。「詳細ログ（プラグインサポート）」は、外部ツールがログを読むための設定です。"}}, {"@type": "Question", "name": "スマホでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ログがあるのはPC版のアリーナだけです。"}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=i}}</style></head>
+<body>
+{{> cabecera_ja_interior 1=a}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">MTGアリーナ · 戦績</div>
+<h1>MTGアリーナで戦績と勝率を確認する方法</h1>
+<p class="sub">MTGアリーナには対戦履歴がありません。過去の対戦一覧も、デッキ別・マッチアップ別の勝率も表示されません。戦績を見たいなら、プレイしながら対戦を記録する必要があります。アリーナのログを読むトラッカーを使うか、表計算ソフトに手で記録するかです。記録を始める前の対戦は、直近2回のセッション分を除いて取り戻せません。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="arena">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">アリーナで見られること</div>
+<h2>ゲーム内で確認できるもの</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>ランク</b>：構築とリミテッドのランクはプロフィールで確認できます。</li><li><b>参加中のイベント</b>：ドラフトやスタンダードのイベントに参加している間は、その勝ち数と負け数が表示されます。イベントが終わると、その記録は消えます。</li><li><b>デッキ</b>：「デッキ」タブで、マナカーブやカードの種類を確認できます。</li></ul>
+<p>見られるのはここまでです。誰と対戦したか、相手が何を使っていたか、先攻か後攻か、どのデッキがどれくらい勝っているかは表示されません。</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="log">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">ログについて</div>
+<h2>ログでは戦績を振り返れない理由</h2>
+</div>
+<div class="mtgo-caja sola">
+<p>アリーナは各対戦の内容を Player.log というテキストファイルに書き出します（場所は <code class="ruta-copiable">C:\Users\&lt;ユーザー名&gt;\AppData\LocalLow\Wizards Of The Coast\MTGA\</code>）。ただし、戦績としては使えません。</p>
+</div>
+<ol class="pasos-reg">
+<li><span><b>残るのは2回分のセッションだけです。</b>アリーナを起動するたびに、前のログは Player-prev.log に名前が変わり、その前のものは消えます。</span></li>
+<li><span><b>対戦のデータは「詳細ログ（プラグインサポート）」がオンのときだけ書き出されます。</b>設定は オプション › アカウント にあり、初期状態ではオフです。</span></li>
+</ol>
+<p>つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。</p>
+</div>
+</section>
+<section class="seccion" id="opciones">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">方法</div>
+<h2>これから戦績を残す3つの方法</h2>
+</div>
+<div class="mtgo-caja sola">
+<p><b>1. トラッカーを使う。</b>アリーナと一緒に起動しておき、プレイ中にログを読んで対戦を保存するソフトです。どれも「詳細ログ（プラグインサポート）」をオンにする必要があります。よく知られているのは Untapped.gg、17Lands（リミテッド向け）、Arena Tutor、MTGA Assistant、ManaLab です。何を保存するか、アカウントが必要か、データがどこに送られるかはそれぞれ違うので、選ぶ前に確認しましょう。</p>
+<p><b>2. 表計算ソフトに記録する。</b>1対戦1行で、日付、フォーマット、自分のデッキ、相手のデッキ、先攻・後攻、マリガン、結果を書きます。確実でデータも手元に残りますが、毎回入力が必要です。</p>
+<p><b>3. ランクとイベント画面を見る。</b>上がっているかどうかだけ知りたいなら、ランクで十分です。ただし、理由はわかりません。</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="mirar">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">見るべきポイント</div>
+<h2>戦績がたまったら確認したいこと</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>全体ではなく、マッチアップ別の勝率。</b>勝率52%のデッキでも、ある相手には70%、別の相手には30%ということがあります。</li><li><b>先攻と後攻の差。</b>後攻での勝率がかなり低いなら、キープの判断に原因があるかもしれません。</li><li><b>マリガン。</b>どれくらいマリガンしているか、マリガン後にどれくらい勝てているか。</li><li><b>結論を出すのは20対戦以上から。</b>10ゲームでは、ほとんど偶然の差です。</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion" id="preguntas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">FAQ</div><h2>よくある質問</h2></div>
+<div class="preguntas">
+<details open><summary>トラッカーを入れる前の対戦は見られますか？</summary>
+<p>詳細ログがすでにオンだった場合、直近2回のセッション分だけは見られます。ManaLab など一部のトラッカーは Player.log と Player-prev.log を取り込めます。それより前の対戦は、もうPCに残っていません。</p></details>
+<details open><summary>Wizardsのサイトで戦績を見られますか？</summary>
+<p>プレイヤー向けには公開されていません。</p></details>
+<details open><summary>トラッカーを使うとアカウント停止になりますか？</summary>
+<p>ログを読むだけのトラッカーはゲームを変更しません。「詳細ログ（プラグインサポート）」は、外部ツールがログを読むための設定です。</p></details>
+<details open><summary>スマホでも使えますか？</summary>
+<p>いいえ。ログがあるのはPC版のアリーナだけです。</p></details>
+</div>
+<p class="actualizado">更新日 {{FECHA_GUIAS_T3:texto}} · ManaLab</p>
+</div>
+</section>
+<section class="seccion franja" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">次のステップ</div>
+<h2>ManaLabで戦績を残す</h2>
+<p>ManaLabはMTGアリーナとMagic Onlineの全対戦をPCに保存し、デッキ別・相手別・先攻後攻別の勝率、初手とマリガン、ターンごとのリプレイを表示します。</p>
+<p>アプリは無料。有料はAI分析のみです。</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
+<p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/mtg-arena-match-history/" type="button"><span>リンクを自分に送る</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Windows 10 / 11。ZIPを展開して、ManaLab.exeを開きます。インストールは不要です。</p>
+<p class="nota-smartscreen" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
+<p class="nota-smartscreen"><a href="/ja/safety/">安全ですか？ご自身で確認できます→</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_ja_learn}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

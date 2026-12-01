@@ -34,6 +34,8 @@ NOMBRE_PAGINA = {
     "player-log/index.html": "Player.log guide", "es/player-log/index.html": "Guía del Player.log",
     "learn/index.html": "Learn", "es/aprender/index.html": "Aprender", "pt/aprender/index.html": "Aprender",
     "ja/learn/index.html": "学ぶ",
+    "mtg-arena-match-history/index.html": "MTG Arena match history", "ja/mtg-arena-match-history/index.html": "MTGアリーナの戦績の見方",
+    "mtgo-match-history/index.html": "Magic Online match history", "ja/safety/index.html": "安全性",
 }
 # Post del blog «Learn» (ML-345): la miga final es su H1 (el título del post) y, entre el inicio y ella, va «Novedades» donde el idioma la tiene
 RUTAS_BLOG = tuple(f"{p}blog/learn-mtg-arena-guides/index.html" for p in ("", "es/", "pt/", "ja/"))

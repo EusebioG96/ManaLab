@@ -2,7 +2,7 @@
 """ML-312, avisos de Search Console: (1) ninguna página generada lleva una cadena «img/xx_» sin nombre de archivo, que Googlebot
 tomaba por URL (404 en /img/es_); (2) la portada en portugués enlaza a su guía. Comprueba sobre los archivos (sin red).
 
-Uso:  python3 tools/test_search_console_ml312.py
+Uso:  python3 tools/test_rastreo_google.py
 """
 import re
 import unittest
@@ -22,10 +22,19 @@ class PrefijoDeImagenSuelto(unittest.TestCase):
         malas = [str(p.relative_to(RAIZ)) for p in paginas() if PREFIJO_SUELTO.search(p.read_text(encoding="utf-8"))]
         self.assertEqual(malas, [], "cadena «img/xx_» sin nombre de archivo (Googlebot la lee como URL)")
 
-    def test_las_portadas_con_pestanas_llevan_el_prefijo_en_un_atributo(self):
-        for ruta, raiz, idioma in (("index.html", "", "en"), ("es/index.html", "../", "es")):
+    def test_cada_pestana_trae_las_direcciones_completas_de_su_captura(self):
+        """SEO T3: la ruta ya no se arma en el script (``"img/" + idioma + "_"``): cada botón lleva el .jpg y el .webp completos y existentes."""
+        for ruta, idioma in (("index.html", "en"), ("es/index.html", "es")):
             html = (RAIZ / ruta).read_text(encoding="utf-8")
-            self.assertIn('data-raiz="%s" data-idioma="%s"' % (raiz, idioma), html, ruta)
+            botones = re.findall(r'<button[^>]*data-tab="(\w+)"[^>]*data-jpg="([^"]+)"[^>]*data-webp="([^"]+)"', html)
+            with self.subTest(ruta=ruta):
+                self.assertEqual([b[0] for b in botones], ["panel", "partida", "estadisticas"])
+                for tab, jpg, webp in botones:
+                    for destino, sufijo in ((jpg, ".jpg"), (webp, ".webp")):
+                        self.assertEqual(Path(destino).name, f"{idioma}_{tab}{sufijo}")
+                        self.assertTrue((RAIZ / ruta).parent.joinpath(destino).resolve().is_file(), destino)
+                self.assertNotIn("data-raiz", html)
+                self.assertNotIn('"img/"', html)   # ni siquiera el principio de la ruta se escribe suelto en el script
 
 
 class PortadaPortuguesaEnlazaSuGuia(unittest.TestCase):

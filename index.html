@@ -683,10 +683,10 @@ html.movil .hero-cta { margin-top: 16px; }
 <div class="eti">The app</div>
 <h2>Built to review, not to fill in</h2>
 </div>
-<div aria-label="Capturas" class="pestanas" data-raiz="" data-idioma="en" role="tablist">
-<button aria-selected="true" data-tab="panel" id="t-panel" role="tab">Dashboard</button>
-<button aria-selected="false" data-tab="partida" id="t-partida" role="tab">Games</button>
-<button aria-selected="false" data-tab="estadisticas" id="t-est" role="tab">Statistics</button>
+<div aria-label="Capturas" class="pestanas" role="tablist">
+<button aria-selected="true" data-tab="panel" data-jpg="img/en_panel.jpg" data-webp="img/en_panel.webp" id="t-panel" role="tab">Dashboard</button>
+<button aria-selected="false" data-tab="partida" data-jpg="img/en_partida.jpg" data-webp="img/en_partida.webp" id="t-partida" role="tab">Games</button>
+<button aria-selected="false" data-tab="estadisticas" data-jpg="img/en_estadisticas.jpg" data-webp="img/en_estadisticas.webp" id="t-est" role="tab">Statistics</button>
 </div>
 <div class="ventana"><div class="barra"><i></i><i></i><i></i><span>ManaLab</span></div>
 <picture><source srcset="img/en_panel.webp" type="image/webp"><img alt="ManaLab dashboard with the latest matches" class="cap" data-cap="panel" height="860" id="galeria" loading="lazy" src="img/en_panel.jpg" width="1366"/></picture></div>
@@ -779,11 +779,12 @@ html.movil .hero-cta { margin-top: 16px; }
 <p>Already on 2.1.0, 2.1.1 or 2.1.2? Update by hand one last time: unblock the ZIP as described above and unzip it over your ManaLab folder (your games and settings are kept). Those versions could open and close without showing the window; from 2.2 on, new versions install from inside the app.</p>
 <p><a href="/safety/">Is it safe? Check it yourself →</a></p></details></div>
 <div class="paso"><h3>Get your game ready</h3>
-<p><b>Arena:</b> turn on <span class="ruta">Options › Account › Detailed Logs</span>. Without it, Arena doesn't write the games. <a href="/detailed-logs/">How to turn it on, step by step →</a></p>
+<p><b>Arena:</b> turn on <span class="ruta">Options › Account › Detailed Logs</span>. Without it, Arena doesn't write the games. <a href="/detailed-logs/">How to turn it on, step by step →</a> <a href="/player-log/">Log empty or missing games? Where Player.log is →</a></p>
 <p style="margin-top:10px"><b>Magic Online:</b> nothing to set up. Open Magic Online and ManaLab picks it up on its own. The log path is in <span class="ruta">Settings › Games</span>, left on Default.</p></div>
 <div class="paso"><h3>Play and review</h3>
 <p><b>Press «Start logging».</b> Open ManaLab before playing and leave it running. Each match appears on the Dashboard when it ends.</p>
-<p>Play Arena or Magic Online in windowed or borderless mode and review your games in Games. The app is free.</p></div>
+<p>Play Arena or Magic Online in windowed or borderless mode and review your games in Games. The app is free.</p>
+<p><a href="/mtg-arena-match-history/">How to see your match history and win rate in MTG Arena →</a></p></div>
 </div>
 </div>
 </section>
@@ -901,6 +902,7 @@ html.movil .hero-cta { margin-top: 16px; }
 <a href="#contacto">Contact</a>
 <a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
 <nav class="fila guias" aria-label="Guides"><b>User guide:</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
+<nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a></nav>
 <p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Meta data: MTGGoldfish. Card data: Scryfall.</p>
 </div>
 </footer>
@@ -910,19 +912,16 @@ html.movil .hero-cta { margin-top: 16px; }
 <script>
 (function () {
   "use strict";
-  var pestanas = document.querySelector(".pestanas");
-  /* el prefijo se arma aquí: una cadena «img/xx_» suelta en el HTML la toma Googlebot por una URL y da 404 (ML-312) */
-  var base = pestanas.dataset.raiz + "img/" + pestanas.dataset.idioma + "_";
+  /* cada botón trae las direcciones completas de su captura (data-jpg y data-webp): ninguna ruta a medias, ni en el HTML ni en este script,
+     porque Googlebot lee cualquier trozo que parezca una URL y la rastrea (ML-312) */
   document.querySelectorAll(".pestanas button").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll(".pestanas button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
       var img = document.getElementById("galeria");
       img.dataset.cap = b.dataset.tab;
-      img.src = base + b.dataset.tab + ".jpg";
+      img.src = b.dataset.jpg;
       var fuente = img.parentNode.querySelector("source");   /* la <picture> con WebP (ML-154) */
-      if (fuente) fuente.srcset = base + b.dataset.tab + ".webp";
-      var fuente = img.parentNode.querySelector("source");   /* la <picture> con WebP (ML-154) */
-      if (fuente) fuente.srcset = base + b.dataset.tab + ".webp";
+      if (fuente) fuente.srcset = b.dataset.webp;
     });
   });
 })();

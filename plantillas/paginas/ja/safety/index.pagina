@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ManaLabは安全？ 自分で確認する方法</title>
+<meta content="ManaLabが読み取るもの、行うすべての通信、ダウンロードしたファイルの確かめ方。個人が作っている無料ツールなので、ご自身で確認してください。" name="description"/>
+<link href="https://manalab.es/ja/safety/" rel="canonical"/>
+<link href="https://manalab.es/safety/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/seguridad/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/ja/safety/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/safety/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="ManaLabは安全？ 自分で確認する方法" property="og:title"/>
+<meta content="ManaLabが読み取るもの、行うすべての通信、ダウンロードしたファイルの確かめ方。個人が作っている無料ツールなので、ご自身で確認してください。" property="og:description"/>
+<meta content="https://manalab.es/ja/safety/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="ManaLabは安全？ 自分で確認する方法" name="twitter:title"/>
+<meta content="ManaLabが読み取るもの、行うすべての通信、ダウンロードしたファイルの確かめ方。個人が作っている無料ツールなので、ご自身で確認してください。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://manalab.es/ja/safety/#webpage", "url": "https://manalab.es/ja/safety/", "name": "ManaLabは安全？ 自分で確認する方法", "description": "ManaLabが読み取るもの、行うすべての通信、ダウンロードしたファイルの確かめ方。個人が作っている無料ツールなので、ご自身で確認してください。", "inLanguage": "ja", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "publisher": {"@id": "https://manalab.es/#org"}}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_seguridad}}</style></head>
+<body>
+{{> cabecera_ja_interior 1=b}}
+<main id="inicio">
+<section class="portada">
+<div class="envoltura"><div class="pagina">
+<div class="eti">安全性</div>
+<h1>ManaLabは安全ですか？ 自分で確認する方法</h1>
+<p class="lead">ManaLabは個人が作っている無料のツールです。まだコード署名がなく、コードも公開していないので、慎重になるのは当然です。このページでは、ManaLabが何をするのか、どう確認できるのかを正確に書きます。私の言葉をそのまま信じる必要はありません。</p>
+</div></div>
+</section>
+<div class="cuerpo">
+<div class="envoltura"><div class="pagina">
+<section class="tarjeta" id="lee">
+<h2>読み取るものと、触れるもの</h2>
+<ul><li>アリーナがPCに残す <code>Player.log</code> とカードデータベースを読み取ります。変更はしません。<code>Player.log</code> は、アリーナの設定で「詳細ログ（プラグインサポート）」をオンにすると書き出されるファイルです。</li><li>Magic Onlineでは、PCに残る <code>mtgo.log</code>、<code>Match_GameLog_*.dat</code>、<code>mtgo_game_history</code>、<code>grouping *.xml</code> を読み取ります。こちらも変更しません。</li><li>アリーナやMagic Onlineを改変せず、メモリも読まず、Wizardsのサーバーにも接続しません。</li><li>勝手にスクリーンショットを撮ることはありません。あなたが場面の保存を求めたとき（F8、ゲーム画面上のボタン、「瞬間を撮る」）だけ、ゲーム画面の画像をPCに保存します。</li><li>対戦、スクリーンショット、統計はPC内のフォルダーに保存されます。例外は、あなた自身が共有するもの（チームモード、対戦のエクスポート、AI分析）だけです。</li></ul>
+</section>
+<section class="tarjeta" id="conexiones">
+<h2>行うすべての通信</h2>
+<ol><li>1日1回、GitHub（<code>api.github.com</code>）に新しいバージョンがあるか確認します（GitHubが応答しない場合は <code>manalab.es/version.json</code> を確認）。「今すぐアップデート」を押したときだけ、新しいZIPとそのSHA-256を <code>github.com</code> からダウンロードします。</li><li>3日ごとに、最新のメタデッキリスト（フォーマットごとに1つ）を公開リポジトリ（<code>raw.githubusercontent.com</code>）からダウンロードします：<a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener">github.com/EusebioG96/registro-mtga-meta</a></li><li>足りないカード名、オーバーレイ、リプレイの画像のために、カードID（アリーナとMagic Online）またはカード名で Scryfall（<code>api.scryfall.com</code>）に問い合わせ、カード画像を <code>cards.scryfall.io</code> からダウンロードします。</li><li>起動時と6時間ごとに、manalab.es から小さなコンテンツファイル（<code>manalab.es/contenido.json</code>：サポートのリンク、表示する機能、「学ぶ」に表示するクリエイターなど）をダウンロードします。送るのはManaLabのバージョンだけです。</li><li>パネルの最後で <code>manalab.es/anuncio/</code> を読み込み、Metafyネットワークの広告を表示します。このページは <code>mdn.metafy.gg</code> から広告スクリプトを読み込みます。Metafyは、ほかのウェブサイトと同じように、少なくとも広告のリクエスト（IP、ブラウザー）を受け取ります。ManaLabが対戦のデータを渡すことはありません。</li><li>「学ぶ」を開くと、ManaLabのサーバーにガイドの一覧を問い合わせます（最大1時間に1回、送るのはManaLabのバージョンだけ）。ガイドの表紙は Metafy（<code>metafy.gg</code>）から、クリエイターの写真は <code>manalab.es</code> から、リファラーなしで読み込みます。これらのサーバーは、ほかのウェブサイトと同じようにリクエスト（IP、ブラウザー）を受け取ります。</li><li>アプリと「学ぶ」ページは、最大1時間に1回、ManaLabのサーバー（<code>workers.dev</code>）に、注目のクリエイターがそれぞれ何回表示され、何回クリックされたかを合計だけで送ります。</li></ol>
+<p>最初の3つは設定でオフにできます。広告は「×」か、設定 › データと情報 で消せます。コンテンツファイルと「学ぶ」には個別のスイッチはありません。どちらも対戦、PC、アカウントの情報は送りません。コンテンツファイルが送るのはManaLabのバージョンだけ、「学ぶ」が送るのはManaLabのバージョン（アプリ内）と注目のクリエイターの合計の数字だけです。クリックしたリンクは、ManaLabの外のブラウザーで開きます。</p>
+<p>このウェブサイトでは、広告のあるページがMetafyネットワークのスクリプト（<code>mdn.metafy.gg</code>）を読み込みます。Metafyは、ほかのウェブサイトと同じように訪問（IP、ブラウザー、ページ）を受け取ります。「学ぶ」ページは、ガイドの一覧をManaLabのサーバー（<code>workers.dev</code>）に、表紙をMetafy（<code>metafy.gg</code>）に、クッキーとリファラーなしで問い合わせます。ユーザーガイド、このページ、プライバシーポリシー、エラーページには広告はありません。</p>
+<p><b>使ったときだけ：</b>AI分析、不具合の報告（どちらもCloudflare Workers上のManaLabのサーバー、<code>workers.dev</code>に送られます）、チームモード（あなたが選んだ共有フォルダー）。</p>
+<p>負けたゲームでAI分析のボタンを押すと、そのゲームのデータ（結果、デッキ、手札、見えたカード、経過）を送ります。プレイヤー名は含みません（デッキに付けた名前は含まれます）。</p>
+<p>設定から「バグを報告」で不具合を送ると、サーバーが受け取るのは、あなたが書いた内容、追加した場合はメールアドレス、アプリのバージョン、システムと言語、アリーナとMagic Onlineを使っているかどうか、PCの匿名ID、そしてチェックを入れた場合は <code>registro.log</code> の最後の数行（ユーザー名やコードは除く）です。対戦やデッキは送られません。サーバーはそれをメールで転送し、保存しません。詳しくは<a href="/privacy/#en">プライバシーポリシー（英語）</a>をご覧ください。</p>
+</section>
+<section class="tarjeta" id="comprobar">
+<h2>ダウンロードしたファイルの確認方法</h2>
+<ol><li>各リリースには<a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">SHA-256</a>と<a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">VirusTotalの検査結果</a>があります。</li><li>ZIPのあるフォルダーで、PowerShellに次のように入力します：<div class="cmd"><code>Get-FileHash .\ManaLab*.zip -Algorithm SHA256</code></div>結果が、公開している値と一致するはずです。</li><li>ご自身で <a href="https://www.virustotal.com/" rel="noopener">virustotal.com</a> にZIPをアップロードしても確認できます。</li></ol>
+</section>
+<section class="tarjeta" id="firma">
+<h2>まだ署名がない理由</h2>
+<p>コード署名の証明書には毎年費用がかかり、このプロジェクトは私が自費で運営しています。証明書の取得を最優先にしていて、Metafyでのご支援はそのために使っています。それまでは、初めて起動したときにWindowsが「WindowsによってPCが保護されました」と表示します（「<b>詳細情報</b>」›「<b>実行</b>」）。展開する前にZIPを右クリック › <b>プロパティ</b> › 「<b>ブロックの解除</b>」にチェックを入れると表示されません。</p>
+<p>署名付きのバージョンを待ちたい場合も、まったく問題ありません。</p>
+</section>
+<section class="tarjeta" id="codigo">
+<h2>コードについて</h2>
+<p>現時点でコードは非公開です。変わる場合は、このページでお知らせします。</p>
+</section>
+<section class="tarjeta" id="dudas">
+<h2>質問</h2>
+<p>メールでどうぞ：<a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>。日本語でも大丈夫です。私が自分で返信します。たいてい数日以内です。</p>
+</section>
+<p class="firma">— ManaLab</p>
+</div></div>
+</div>
+</main>
+{{> pie_ja_learn}}
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

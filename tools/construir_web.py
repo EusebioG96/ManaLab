@@ -68,7 +68,10 @@ _PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado":
 # Fecha del primer post del blog «Learn» (ML-345). Se cambia el día del lanzamiento de la 3.0, y solo aquí: de ella salen el texto visible
 # bajo el H1 (``{{FECHA_BLOG_LEARN:texto}}``, en el idioma de la página) y ``datePublished`` y ``dateModified`` (``{{FECHA_BLOG_LEARN}}``).
 FECHA_BLOG_LEARN = "2026-11-20"
-_FECHA_BLOG = re.compile(r"\{\{FECHA_BLOG_LEARN(:texto)?\}\}")
+# Fecha de las guías de búsqueda de la tanda SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/): la de su construcción.
+# Se escribe con ``{{FECHA_GUIAS_T3}}`` (ISO, para el JSON-LD) y ``{{FECHA_GUIAS_T3:texto}}`` (en el idioma de la página, bajo las preguntas).
+FECHA_GUIAS_T3 = "2026-12-01"
+_FECHA_BLOG = re.compile(r"\{\{FECHA_(BLOG_LEARN|GUIAS_T3)(:texto)?\}\}")
 MESES_BLOG = {
     "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
     "es": ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
@@ -369,9 +372,10 @@ def fecha_blog_legible(iso: str, idioma: str) -> str:
 
 
 def aplicar_fecha_blog(fuente: str, relativa: Path) -> str:
-    """Resuelve ``{{FECHA_BLOG_LEARN}}`` (ISO) y ``{{FECHA_BLOG_LEARN:texto}}`` (en el idioma de la ruta) con ``FECHA_BLOG_LEARN``."""
+    """Resuelve ``{{FECHA_BLOG_LEARN}}`` y ``{{FECHA_GUIAS_T3}}`` (ISO) y sus variantes ``:texto`` (en el idioma de la ruta) con ``FECHA_BLOG_LEARN`` y ``FECHA_GUIAS_T3``."""
     _, idioma = pagina_e_idioma(relativa)
-    return _FECHA_BLOG.sub(lambda m: fecha_blog_legible(FECHA_BLOG_LEARN, idioma) if m.group(1) else FECHA_BLOG_LEARN, fuente)
+    fechas = {"BLOG_LEARN": FECHA_BLOG_LEARN, "GUIAS_T3": FECHA_GUIAS_T3}
+    return _FECHA_BLOG.sub(lambda m: fecha_blog_legible(fechas[m.group(1)], idioma) if m.group(2) else fechas[m.group(1)], fuente)
 
 
 def aplicar_cita(fuente: str, relativa: Path) -> str:

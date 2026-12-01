@@ -7,6 +7,7 @@
 <link href="https://manalab.es/safety/" rel="canonical"/>
 <link href="https://manalab.es/safety/" hreflang="en" rel="alternate"/>
 <link href="https://manalab.es/es/seguridad/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/ja/safety/" hreflang="ja" rel="alternate"/>
 <link href="https://manalab.es/safety/" hreflang="x-default" rel="alternate"/>
 <meta content="#0d100f" name="theme-color"/>
 <meta content="index, follow" name="robots"/>
@@ -60,6 +61,11 @@
   --f-texto: "Geist", "Geist Reserva", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono: "Geist Mono", "Geist Mono Reserva", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --ancho: 1180px;
+}
+/* japonés (/ja/safety/): Marcellus y Geist no tienen esas letras; pila del sistema, como en css_sitio */
+:root:lang(ja) {
+  --f-display: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
+  --f-texto: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -177,7 +183,11 @@ footer .legal { max-width: 80ch; line-height: 1.6; margin: 0; }
 :where(p.nota-smartscreen a) { padding-block: 5px; margin-block: -5px; }
 :where(footer a:not([class]), nav.indice li a, nav.inicio a:not([class])) { min-width: 24px; }
 /* en línea el ancho mínimo no cuenta (en coreano un enlace de una sola letra, «덱», medía 16 px): como bloque en línea sí, y la letra se queda donde estaba */
-:where(nav.indice li a) { display: inline-block; vertical-align: top; }</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manalab.es/"}, {"@type": "ListItem", "position": 2, "name": "Safety", "item": "https://manalab.es/safety/"}]}]}</script>
+:where(nav.indice li a) { display: inline-block; vertical-align: top; }
+html[lang="ja"] body { line-break: strict; word-break: auto-phrase; }
+html[lang="ja"] h1, html[lang="ja"] h2 { font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }
+html[lang="ja"] .portada h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
+html[lang="ja"] .eti { letter-spacing: 1px; }</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://manalab.es/"}, {"@type": "ListItem", "position": 2, "name": "Safety", "item": "https://manalab.es/safety/"}]}]}</script>
 <style>.saltar{position:absolute;left:8px;top:-60px;z-index:100;padding:10px 16px;border-radius:4px;background:#ece6d6;color:#0d100f;font:600 15px/1.3 system-ui,sans-serif;text-decoration:none}.saltar:focus{top:8px}main:focus{outline:none}</style>
 </head>
 <body>
@@ -189,6 +199,7 @@ footer .legal { max-width: 80ch; line-height: 1.6; margin: 0; }
 <a href="/#funciones">Features</a><a href="/#empezar">Get started</a><a href="/#preguntas">FAQ</a>
 </nav>
 <a class="idioma" href="/es/seguridad/" hreflang="es" lang="es" title="Ver en español">ES</a>
+<a class="idioma" href="/ja/safety/" hreflang="ja" lang="ja" title="日本語で見る">日本語</a>
 <a class="boton prim" href="/#descargar"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download</span></a>
 <details class="menu"><summary aria-label="Menu"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div class="menu-caja">
 <nav aria-label="Sections">
@@ -196,6 +207,7 @@ footer .legal { max-width: 80ch; line-height: 1.6; margin: 0; }
 </nav>
 <div class="menu-idiomas">
 <a class="idioma" href="/es/seguridad/" hreflang="es" lang="es" title="Ver en español">ES</a>
+<a class="idioma" href="/ja/safety/" hreflang="ja" lang="ja" title="日本語で見る">日本語</a>
 </div>
 </div></details>
 </div>
@@ -254,6 +266,7 @@ footer .legal { max-width: 80ch; line-height: 1.6; margin: 0; }
 <a href="/#contacto">Contact</a>
 <a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
 <nav class="fila guias" aria-label="Guides"><b>User guide:</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
+<nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a></nav>
 <p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Meta data: MTGGoldfish. Card data: Scryfall.</p>
 </div>
 </footer>

@@ -89,6 +89,7 @@
 </div>
 <div class="mtgo-caja sola">
 <p>ManaLab reads <code>Player.log</code> and Arena&#x27;s card database without modifying them. It does not read Arena&#x27;s memory and does not connect to Wizards&#x27; servers. <a href="/safety/">How to check it →</a></p>
+<p>Want a history of your matches, not only the log? <a href="/mtg-arena-match-history/">How to see your match history and win rate in MTG Arena →</a></p>
 </div>
 </div>
 </section>
