@@ -206,10 +206,10 @@
 <div class="eti">La aplicación</div>
 <h2>Pensada para revisar, no para rellenar</h2>
 </div>
-<div aria-label="Capturas" class="pestanas" data-raiz="../" data-idioma="es" role="tablist">
-<button aria-selected="true" data-tab="panel" id="t-panel" role="tab">Panel</button>
-<button aria-selected="false" data-tab="partida" id="t-partida" role="tab">Partidas</button>
-<button aria-selected="false" data-tab="estadisticas" id="t-est" role="tab">Estadísticas</button>
+<div aria-label="Capturas" class="pestanas" role="tablist">
+<button aria-selected="true" data-tab="panel" data-jpg="../img/es_panel.jpg" data-webp="../img/es_panel.webp" id="t-panel" role="tab">Panel</button>
+<button aria-selected="false" data-tab="partida" data-jpg="../img/es_partida.jpg" data-webp="../img/es_partida.webp" id="t-partida" role="tab">Partidas</button>
+<button aria-selected="false" data-tab="estadisticas" data-jpg="../img/es_estadisticas.jpg" data-webp="../img/es_estadisticas.webp" id="t-est" role="tab">Estadísticas</button>
 </div>
 <div class="ventana"><div class="barra"><i></i><i></i><i></i><span>ManaLab</span></div>
 <picture><source srcset="../img/es_panel.webp" type="image/webp"><img alt="Panel de ManaLab con los últimos matches" class="cap" data-cap="panel" height="860" id="galeria" loading="lazy" src="../img/es_panel.jpg" width="1366"/></picture></div>
@@ -298,7 +298,7 @@
 <p>¿Tienes la 2.1.0, 2.1.1 o 2.1.2? Actualiza a mano por última vez: desbloquea el ZIP como se explica arriba y descomprímelo encima de tu carpeta de ManaLab (tus partidas y ajustes se conservan). Esas versiones podían abrirse y cerrarse sin mostrar la ventana; desde la 2.2 las siguientes se instalan solas desde la app.</p>
 <p><a href="/es/seguridad/">¿Es seguro? Compruébalo →</a></p></details></div>
 <div class="paso"><h3>Prepara tu juego</h3>
-<p><b>Arena:</b> activa <span class="ruta">Opciones › Cuenta › Registro detallado</span>. Sin esto, Arena no escribe las partidas. <a href="/es/registro-detallado/">Cómo activarlo, paso a paso →</a></p>
+<p><b>Arena:</b> activa <span class="ruta">Opciones › Cuenta › Registro detallado</span>. Sin esto, Arena no escribe las partidas. <a href="/es/registro-detallado/">Cómo activarlo, paso a paso →</a> <a href="/es/player-log/">¿El log está vacío o no tiene partidas? Dónde está el Player.log →</a></p>
 <p style="margin-top:10px"><b>Magic Online:</b> no hay que configurar nada. Abre Magic Online y ManaLab lo detecta solo. La ruta del registro está en <span class="ruta">Ajustes › Juegos</span>, en Predeterminado.</p></div>
 <div class="paso"><h3>Juega y revisa</h3>
 <p><b>Pulsa «Iniciar registro».</b> Abre ManaLab antes de jugar y déjalo en marcha. Cada match aparece en el Panel al terminar.</p>
@@ -404,19 +404,16 @@
 <script>
 (function () {
   "use strict";
-  var pestanas = document.querySelector(".pestanas");
-  /* el prefijo se arma aquí: una cadena «img/xx_» suelta en el HTML la toma Googlebot por una URL y da 404 (ML-312) */
-  var base = pestanas.dataset.raiz + "img/" + pestanas.dataset.idioma + "_";
+  /* cada botón trae las direcciones completas de su captura (data-jpg y data-webp): ninguna ruta a medias, ni en el HTML ni en este script,
+     porque Googlebot lee cualquier trozo que parezca una URL y la rastrea (ML-312) */
   document.querySelectorAll(".pestanas button").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll(".pestanas button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
       var img = document.getElementById("galeria");
       img.dataset.cap = b.dataset.tab;
-      img.src = base + b.dataset.tab + ".jpg";
+      img.src = b.dataset.jpg;
       var fuente = img.parentNode.querySelector("source");   /* la <picture> con WebP (ML-154) */
-      if (fuente) fuente.srcset = base + b.dataset.tab + ".webp";
-      var fuente = img.parentNode.querySelector("source");   /* la <picture> con WebP (ML-154) */
-      if (fuente) fuente.srcset = base + b.dataset.tab + ".webp";
+      if (fuente) fuente.srcset = b.dataset.webp;
     });
   });
 })();

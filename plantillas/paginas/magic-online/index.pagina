@@ -116,6 +116,7 @@
 </ul>
 <p>It doesn't modify Magic Online, doesn't read its memory and doesn't connect to its servers. <a href="/safety/#lee">What it reads and how to check it →</a></p>
 <p>ManaLab only takes a screenshot when you ask for a highlighted moment (F8 or the button over the game), and it stays on your PC. If you played with ManaLab closed, you can import an <code>mtgo.log</code> file.</p>
+<p><a href="/mtgo-match-history/">Where Magic Online saves your games, and how to get your stats from them →</a></p>
 </div>
 </div>
 </section>

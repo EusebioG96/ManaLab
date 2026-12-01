@@ -37,7 +37,7 @@
 {{> cabecera_en 1=i}}
 {{LEARN:barra}}
 <main id="inicio">
-<section class="ap-cab"><div class="envoltura"><div class="eti">Guides from Metafy</div><h1>Learn</h1><p>Magic guides from Metafy creators, for Arena and Magic Online. Each guide opens on Metafy.</p></div></section>
+<section class="ap-cab"><div class="envoltura"><div class="eti">Guides from Metafy</div><h1>Learn</h1><p>Magic guides written by ManaLab&#x27;s featured creators on Metafy, for MTG Arena and Magic Online: Standard and Pioneer decks, Limited, mulligans and sideboarding. They are sorted by format and each one opens on Metafy. If you&#x27;d rather see first where you&#x27;re going wrong, ManaLab saves your games and shows your win rates by matchup; then you choose which guide to read.</p><p class="enlace-ap"><a class="enlace-man" href="/blog/learn-mtg-arena-guides/">More about Learn →</a></p></div></section>
 {{LEARN:destacado}}
 <section class="ap-bloque"><div class="envoltura"><div class="ap-app"><p><b>In the app, “For you” picks guides for you:</b> the ones for the decks you play and for your hardest matchup.</p><a class="boton prim" href="#descargar"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></div></div></section>
 <section class="ap-bloque" id="guias-seccion"><div class="envoltura">

@@ -12,7 +12,7 @@ import construir_web
 RAIZ = construir_web.RAIZ
 ASUNTO_ES = "Prueba gratis de la IA"   # igual que ASUNTO_ES de Codigo.gs y el mailto de la app
 ASUNTO_EN = "Free AI trial"            # igual que ASUNTO_EN de Codigo.gs y el mailto de la app
-CONTACTO = ("privacy/", "safety/", "es/seguridad/")   # páginas cuyo correo es de contacto, no de prueba
+CONTACTO = ("privacy/", "safety/", "es/seguridad/", "ja/safety/")   # páginas cuyo correo es de contacto, no de prueba
 ENLACE = re.compile(r'href="mailto:manalab\.app@gmail\.com([^"]*)"')
 
 
@@ -33,7 +33,7 @@ class TestCorreoPruebaGratis(unittest.TestCase):
         self.assertGreaterEqual(vistos, 20)
 
     def test_los_correos_de_contacto_no_llevan_asunto_de_prueba(self):
-        for ruta in ("privacy/index.html", "safety/index.html", "es/seguridad/index.html"):
+        for ruta in ("privacy/index.html", "safety/index.html", "es/seguridad/index.html", "ja/safety/index.html"):
             with self.subTest(pagina=ruta):
                 self.assertNotIn("subject=", "".join(ENLACE.findall((RAIZ / ruta).read_text(encoding="utf-8"))))
 

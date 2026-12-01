@@ -295,7 +295,7 @@ class TestEnlaces(unittest.TestCase):
             "en": ("/#descargar", ["/detailed-logs/", "/player-log/", "/safety/"]),
             "es": ("/es/#descargar", ["/es/registro-detallado/", "/es/player-log/", "/es/seguridad/"]),
             "pt": ("/pt/#descargar", ["/detailed-logs/", "/safety/"]),
-            "ja": ("/ja/#descargar", ["/detailed-logs/", "/safety/"]),
+            "ja": ("/ja/#descargar", ["/detailed-logs/", "/ja/safety/"]),   # SEO T3: la ja tiene su propia /ja/safety/
         }
         for idioma, (descarga, otros) in salida.items():
             p = lector(idioma)

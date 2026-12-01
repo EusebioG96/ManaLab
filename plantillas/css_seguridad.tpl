@@ -12,6 +12,11 @@
   --f-mono: "Geist Mono", "Geist Mono Reserva", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --ancho: 1180px;
 }
+/* japonés (/ja/safety/): Marcellus y Geist no tienen esas letras; pila del sistema, como en css_sitio */
+:root:lang(ja) {
+  --f-display: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
+  --f-texto: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
@@ -73,3 +78,7 @@ footer .legal { max-width: 80ch; line-height: 1.6; margin: 0; }
 }
 
 {{> css_toque}}
+html[lang="ja"] body { line-break: strict; word-break: auto-phrase; }
+html[lang="ja"] h1, html[lang="ja"] h2 { font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }
+html[lang="ja"] .portada h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
+html[lang="ja"] .eti { letter-spacing: 1px; }

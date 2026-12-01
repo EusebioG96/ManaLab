@@ -143,5 +143,68 @@ class TestDetectaRotos(unittest.TestCase):
         self.assertEqual(rotos_de_sitemap(xml, self.raiz), ["sitemap.xml: https://manalab.es/inventada/"])
 
 
+# Páginas que nadie enlaza a propósito: redirecciones, comprobación de Google, páginas técnicas y el anuncio que carga la app
+SIN_ENLACE_ENTRANTE = ("/404.html", "/anuncio/", "/no-contar/", "/google8d4ac26b3d7a5735.html", "/sorteo/", "/sorteo/en/", "/es/sorteo/")
+
+
+def url_de_pagina(pagina: Path, raiz: Path = RAIZ) -> str:
+    """URL de ruta de un .html: es/index.html -> /es/ ; 404.html -> /404.html."""
+    rel = pagina.relative_to(raiz).as_posix()
+    return "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
+
+
+def entrantes(raiz: Path = RAIZ) -> dict[str, set[str]]:
+    """Para cada página (por su URL de ruta), las otras páginas que la enlazan con un <a href> (en el cuerpo o en el pie)."""
+    paginas = sorted(p for p in raiz.rglob("*.html") if not NO_PUBLICADO & set(p.relative_to(raiz).parts))
+    salida: dict[str, set[str]] = {}
+    for pagina in paginas:
+        lector = _Enlaces()
+        lector.feed(pagina.read_text(encoding="utf-8"))
+        propia = url_de_pagina(pagina, raiz)
+        for href, _ in lector.enlaces:
+            if not es_interno(href) or href.startswith("#"):
+                continue
+            destino = archivo_de(urlparse(href[len(SITIO):] if href.startswith(SITIO) else href).path or propia, raiz)
+            if destino.suffix == ".html" and destino.is_file() and url_de_pagina(destino, raiz) != propia:
+                salida.setdefault(url_de_pagina(destino, raiz), set()).add(propia)
+    return salida
+
+
+def huerfanas(raiz: Path = RAIZ) -> list[str]:
+    """Páginas publicadas que ninguna otra enlaza (salvo las de ``SIN_ENLACE_ENTRANTE``)."""
+    con_enlace = entrantes(raiz)
+    publicadas = [p for p in raiz.rglob("*.html") if not NO_PUBLICADO & set(p.relative_to(raiz).parts)]
+    return sorted(u for u in (url_de_pagina(p, raiz) for p in publicadas)
+                  if u not in con_enlace and u not in SIN_ENLACE_ENTRANTE and u != "/")
+
+
+class TestPaginasHuerfanas(unittest.TestCase):
+    """SEO T3: toda página de la web recibe algún enlace de otra; las del sitemap, al menos dos."""
+
+    def test_ninguna_pagina_queda_huerfana(self):
+        self.assertEqual(huerfanas(), [], "páginas que ninguna otra enlaza")
+
+    def test_cada_url_del_sitemap_tiene_al_menos_dos_paginas_que_la_enlazan(self):
+        con_enlace = entrantes()
+        pocas = []
+        for url in LOC.findall((RAIZ / "sitemap.xml").read_text(encoding="utf-8")):
+            ruta = url[len(SITIO):] or "/"
+            if len(con_enlace.get(ruta, ())) < 2:
+                pocas.append(f"{ruta}: {sorted(con_enlace.get(ruta, ()))}")
+        self.assertEqual(pocas, [])
+
+    def test_detecta_una_huerfana(self):
+        """Mutación: sobre un sitio de mentira, la página que nadie enlaza sale en la lista y, al enlazarla, deja de salir."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as carpeta:
+            raiz = Path(carpeta)
+            (raiz / "sola").mkdir()
+            (raiz / "index.html").write_text('<a href="/">inicio</a>', encoding="utf-8")
+            (raiz / "sola" / "index.html").write_text("<p>nadie me enlaza</p>", encoding="utf-8")
+            self.assertEqual(huerfanas(raiz), ["/sola/"])
+            (raiz / "index.html").write_text('<a href="/sola/">sola</a>', encoding="utf-8")
+            self.assertEqual(huerfanas(raiz), [])
+
+
 if __name__ == "__main__":
     unittest.main()
