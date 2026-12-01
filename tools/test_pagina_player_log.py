@@ -271,7 +271,7 @@ class TestSitemapYEnlaces(unittest.TestCase):
     def test_enlaces_de_entrada(self):
         """Detailed-logs (con su texto) y la guía inglesa enlazan a la página; el primer Player.log de la guía es el enlazado."""
         detalle = Lector((RAIZ / "detailed-logs/index.html").read_text(encoding="utf-8"))
-        textos = [normal(t) for h, t, _ in detalle.enlaces if h == "/player-log/"]
+        textos = [normal(t) for h, t, en_main in detalle.enlaces if h == "/player-log/" and en_main]   # sin el enlace del pie (SEO T3)
         self.assertEqual(textos, ["Log empty or no games in it? See what to do →"])
         html = (RAIZ / "detailed-logs/index.html").read_text(encoding="utf-8")
         self.assertIn('<p class="enlace-seccion"><a class="enlace-man" href="/player-log/">', html)
