@@ -20,12 +20,13 @@ import construir_web  # noqa: E402
 
 PORTADAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html"}
 NOVEDADES = {"en": "novedades/index.html", "es": "es/novedades/index.html"}
-# (texto del aviso, texto del enlace, destino del enlace). pt y ja no tienen novedades en su idioma: van a las inglesas.
+URL_NOTAS_3_1 = "https://github.com/EusebioG96/ManaLab/releases/latest"  # el aviso lleva a las notas de la última release (no hay página de novedades de la 3.1); «latest» no cambia con cada versión
+# (texto del aviso, texto del enlace, destino del enlace)
 AVISOS = {
-    "en": ("ManaLab 3.0 is out: a new look for your matches.", "See what's new", "/novedades/"),
-    "es": ("Ya está ManaLab 3.0: tus partidas con un aspecto nuevo.", "Mira las novedades", "/es/novedades/"),
-    "pt": ("Saiu o ManaLab 3.0: suas partidas de cara nova.", "Veja as novidades", "/novedades/"),
-    "ja": ("ManaLab 3.0を公開しました。デザインを一新。", "新機能を見る", "/novedades/"),
+    "en": ("ManaLab 3.1 is out, and it tracks your drafts.", "See what's new", URL_NOTAS_3_1),
+    "es": ("Ya está ManaLab 3.1, y registra tus drafts.", "Mira las novedades", URL_NOTAS_3_1),
+    "pt": ("Saiu o ManaLab 3.1, e agora registra seus drafts.", "Veja as novidades", URL_NOTAS_3_1),
+    "ja": ("ManaLab 3.1を公開しました。ドラフトの記録に対応しています。", "新機能を見る", URL_NOTAS_3_1),
 }
 LINEAS = {
     "en": ["A new look: your matches on a Magic table", "Replays on a 3D table, with the real cards",
@@ -88,6 +89,9 @@ class TestAvisoDeVersion(unittest.TestCase):
     def test_el_enlace_del_aviso_lleva_a_una_pagina_que_existe(self):
         for idioma, (_, _, destino) in AVISOS.items():
             with self.subTest(idioma=idioma):
+                if destino.startswith("https://"):  # fuera del sitio, solo las notas de la última release
+                    self.assertEqual(destino, URL_NOTAS_3_1)
+                    continue
                 self.assertTrue((RAIZ / destino.strip("/") / "index.html").is_file(), destino)
 
     def test_ya_no_dice_2_3(self):

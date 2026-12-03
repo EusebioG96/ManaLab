@@ -157,8 +157,8 @@ class TestCorreoMovil(unittest.TestCase):
 
     def test_privacidad_cuenta_el_envio_por_correo_en_espanol_e_ingles(self):
         html = (RAIZ / "privacy" / "index.html").read_text(encoding="utf-8")
-        for idioma, fecha, frases in (("es", "16 de noviembre de 2026", ("enlace de descarga por correo", "no se guarda", "huella anónima")),
-                                      ("en", "16 November 2026", ("download link by email", "is not stored", "anonymous fingerprint"))):
+        for idioma, fecha, frases in (("es", "30 de noviembre de 2026", ("enlace de descarga por correo", "no se guarda", "huella anónima")),
+                                      ("en", "30 November 2026", ("download link by email", "is not stored", "anonymous fingerprint"))):
             with self.subTest(idioma=idioma):
                 bloque = html[html.index(f'<section lang="{idioma}"'):]
                 bloque = bloque[:bloque.index("</section>")]
