@@ -108,6 +108,12 @@ ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides
     "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
+
+def _archivo_de_url(url: str) -> Path:
+    """El archivo de una URL del sitio: «/guia/guia_manalab_ja.html» es un archivo; «/ja/safety/», una carpeta con su index.html."""
+    ruta = url.strip("/")
+    return RAIZ / ruta if ruta.endswith(".html") else RAIZ / ruta / "index.html"
+
 PIE_POR_IDIOMA = {"en": ("index.html", "safety/index.html", "player-log/index.html", "learn/index.html"),
                   "es": ("es/index.html", "es/seguridad/index.html", "es/aprender/index.html"),
                   "ja": ("ja/index.html", "ja/learn/index.html", "ja/safety/index.html", "ja/blog/learn-mtg-arena-guides/index.html")}
@@ -412,6 +418,13 @@ class TestEnlacesInternosNuevos(unittest.TestCase):
                     self.assertIsNotNone(grupo, "grupo de guías en el pie")
                     self.assertEqual(re.findall(r'<a href="([^"]+)">([^<]+)</a>', grupo.group(1)), esperado)
 
+    def test_la_guia_japonesa_enlaza_a_la_seguridad_en_japones(self):
+        """Canal 2026-12-03_1040: «はじめに» enlaza a /ja/safety/ con el texto de la portada /ja/, sin «（英語）»."""
+        inicio = re.search(r'<section id="inicio">(.*?)</section>', (RAIZ / "guia/guia_manalab_ja.html").read_text(encoding="utf-8"), re.S)
+        self.assertIsNotNone(inicio)
+        self.assertIn('<a href="/ja/safety/">安全ですか？ご自身で確認できます→</a>', inicio.group(1))
+        self.assertNotIn("英語", inicio.group(1))
+
     def test_cada_pagina_nueva_esta_enlazada_desde_dos_paginas_indexadas_y_desde_el_pie(self):
         from test_enlaces_internos import entrantes
         con_enlace = entrantes()
@@ -421,7 +434,7 @@ class TestEnlacesInternosNuevos(unittest.TestCase):
             with self.subTest(ruta=ruta):
                 origenes = con_enlace.get(url, set()) & indexadas
                 self.assertGreaterEqual(len(origenes), 2, f"{url} solo la enlazan {sorted(origenes)}")
-                pie = [o for o in origenes if url in _pie_de((RAIZ / o.strip("/") / "index.html").read_text(encoding="utf-8"))]
+                pie = [o for o in origenes if url in _pie_de(_archivo_de_url(o).read_text(encoding="utf-8"))]
                 self.assertTrue(pie, "enlazada desde el pie")
 
     def test_enlaces_de_portadas_y_guias(self):
