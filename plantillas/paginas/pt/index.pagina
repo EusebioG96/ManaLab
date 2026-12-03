@@ -35,8 +35,8 @@
 <!-- aviso de la versión nueva: quitar o cambiar en la siguiente release -->
 <div class="aviso-version" role="note">
 <div class="envoltura">
-<span><b>Saiu o ManaLab 3.0: suas partidas de cara nova.</b></span>
-<a href="/novedades/">Veja as novidades →</a>
+<span><b>Saiu o ManaLab 3.1, e agora registra seus drafts.</b></span>
+<a href="https://github.com/EusebioG96/ManaLab/releases/latest">Veja as novidades →</a>
 </div>
 </div>
 {{> cabecera_pt 1=b}}

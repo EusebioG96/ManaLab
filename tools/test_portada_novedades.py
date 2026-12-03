@@ -92,7 +92,7 @@ class TestCabecera(unittest.TestCase):
                 aviso = leer(ruta)
                 aviso = aviso[aviso.index('class="aviso-version"'):aviso.index("<header")]
                 a = re.search(r"<a ([^>]*)>", aviso).group(1)
-                self.assertIn('href="%s"' % ("/novedades/" if idioma == "en" else "/es/novedades/"), a)
+                self.assertIn('href="https://github.com/EusebioG96/ManaLab/releases/latest"', a)  # desde la 3.1, a las notas de la release
                 for prohibido in ("data-a-bloque", "data-descarga", "download", "goatcounter"):
                     self.assertNotIn(prohibido, a)
 
