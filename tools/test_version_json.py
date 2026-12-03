@@ -78,6 +78,7 @@ class TestRegenerarWeb(unittest.TestCase):
             if (RAIZ / _lanz).is_file():
                 (self.tmp / _lanz).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(RAIZ / _lanz, self.tmp / _lanz)
+        shutil.copytree(RAIZ / "img", self.tmp / "img", ignore=shutil.ignore_patterns("*.png", "*.svg", "destacados", "v22_*", "coaches_*", "og*"))   # ML-468: las capturas por idioma que existan deciden qué cita cada portada
         (self.tmp / "learn").mkdir()   # las páginas Learn llevan la primera página de guías de esta copia (ML-324)
         shutil.copy(RAIZ / "learn" / "guias.json", self.tmp / "learn" / "guias.json")
         for n in W.listar_paginas(RAIZ):

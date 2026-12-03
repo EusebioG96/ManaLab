@@ -45,6 +45,7 @@ def _copiar_repositorio(destino: Path) -> None:
         if (RAIZ / _lanz).is_file():
             (destino / _lanz).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(RAIZ / _lanz, destino / _lanz)
+    shutil.copytree(RAIZ / "img", destino / "img", ignore=shutil.ignore_patterns("*.png", "*.svg", "destacados", "v22_*", "coaches_*", "og*"))   # ML-468: las capturas por idioma deciden qué cita cada portada
     (destino / "learn").mkdir()   # las páginas Learn llevan la primera página de guías de esta copia (ML-324)
     shutil.copy(RAIZ / "learn" / "guias.json", destino / "learn" / "guias.json")
 

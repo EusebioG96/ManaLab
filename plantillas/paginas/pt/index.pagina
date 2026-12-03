@@ -145,7 +145,7 @@
 </div>
 <div class="novedades dos">
 <div class="novedad">
-<div class="ventana"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img alt="Painel do ManaLab com o Arena escutando e o Magic Online em partida, lendo o mtgo.log, e os últimos matches com a tag MTGO" height="860" loading="lazy" src="/img/en_mtgo_panel.jpg" width="1366"/></picture><p class="pie-captura">As imagens mostram o app em inglês. O app está disponível em português.</p></div>
+<div class="ventana"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img alt="Painel do ManaLab com o Arena escutando e o Magic Online em partida, lendo o mtgo.log, e os últimos matches com a tag MTGO" height="860" loading="lazy" src="/img/en_mtgo_panel.jpg" width="1366"/></picture><p class="pie-captura">Capturas de tela com dados de exemplo.</p></div>
 <div><div class="eti">Painel</div>
 <h3>Arena e <span style="white-space:nowrap">Magic Online</span>, lado a lado</h3>
 <p>O Painel mostra o estado de cada partida e seus últimos matches, com uma pequena tag MTGO nos que você jogou no <span style="white-space:nowrap">Magic Online</span>.</p></div>
