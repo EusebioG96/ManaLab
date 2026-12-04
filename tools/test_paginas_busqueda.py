@@ -73,7 +73,7 @@ class TestPaginas(unittest.TestCase):
 
     def test_sitemap_con_las_cuatro_urls_y_sus_alternates(self):
         sm = leer("sitemap.xml")
-        self.assertEqual(sm.count("<url>"), 41)   # + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sm.count("<url>"), 43)   # + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
         for k, p, _ in self.paginas():
             bloque = re.search(r"<url>\s*<loc>%s%s</loc>.*?</url>" % (SITIO, re.escape(p["url"])), sm, re.S)
             self.assertIsNotNone(bloque)

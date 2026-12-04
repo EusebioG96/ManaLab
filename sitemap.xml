@@ -219,6 +219,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-match-history/"/>
   </url>
   <url>
+    <loc>https://manalab.es/mtg-arena-draft-tracker/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-draft-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-draft-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-draft-tracker/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/ja/mtg-arena-draft-tracker/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-draft-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-draft-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-draft-tracker/"/>
+  </url>
+  <url>
     <loc>https://manalab.es/mtgo-match-history/</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtgo-match-history/"/>
