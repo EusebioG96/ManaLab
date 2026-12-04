@@ -32,7 +32,7 @@ CON_ANUNCIO = {
 SIN_ANUNCIO = ("404.html", "anuncio/index.html", "no-contar/index.html", "privacy/index.html", "safety/index.html", "es/seguridad/index.html", "google8d4ac26b3d7a5735.html",
               "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
               "player-log/index.html", "es/player-log/index.html",
-              "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
+              "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
               "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
               "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
 ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告"}

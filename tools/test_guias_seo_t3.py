@@ -102,10 +102,10 @@ TITULOS_H2 = {
     G2: ["What Magic Online saves", "Where to find them", "Turning the files into stats", "What's worth checking in Magic Online"],
 }
 ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides» / «Guías» / «ガイド»
-    "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtgo-match-history/", "Magic Online match history"),
+    "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtg-arena-draft-tracker/", "MTG Arena draft tracker"), ("/mtgo-match-history/", "Magic Online match history"),
            ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker")],
     "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado")],
-    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方")],
+    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
 

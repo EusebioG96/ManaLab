@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>MTGアリーナのドラフト記録｜ピックを振り返る方法</title>
+<meta content="MTGアリーナはドラフトのピックも過去のドラフトも残しません。17LandsやManaLabでの記録方法と、ドラフト後に見るべきポイントをまとめました。" name="description"/>
+<link href="https://manalab.es/ja/mtg-arena-draft-tracker/" rel="canonical"/>
+<link href="https://manalab.es/mtg-arena-draft-tracker/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-arena-draft-tracker/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/mtg-arena-draft-tracker/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="MTGアリーナのドラフト記録｜ピックを振り返る方法" property="og:title"/>
+<meta content="MTGアリーナはドラフトのピックも過去のドラフトも残しません。17LandsやManaLabでの記録方法と、ドラフト後に見るべきポイントをまとめました。" property="og:description"/>
+<meta content="https://manalab.es/ja/mtg-arena-draft-tracker/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="MTGアリーナのドラフト記録｜ピックを振り返る方法" name="twitter:title"/>
+<meta content="MTGアリーナはドラフトのピックも過去のドラフトも残しません。17LandsやManaLabでの記録方法と、ドラフト後に見るべきポイントをまとめました。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/ja/mtg-arena-draft-tracker/#article", "headline": "MTGアリーナのドラフトを記録して振り返る方法", "description": "MTGアリーナはドラフトのピックも過去のドラフトも残しません。17LandsやManaLabでの記録方法と、ドラフト後に見るべきポイントをまとめました。", "inLanguage": "ja", "mainEntityOfPage": "https://manalab.es/ja/mtg-arena-draft-tracker/", "datePublished": "{{FECHA_GUIA_DRAFT}}", "dateModified": "{{FECHA_GUIA_DRAFT}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab"]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "昨日のドラフトをトラッカーなしで見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "イベントが開いていればデッキだけは見られます。ピックは残っていません。"}}, {"@type": "Question", "name": "クイックドラフト、シールド、ピック・ツー・ドラフトにも対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。クイックドラフトとピック・ツー・ドラフトのピックも、ほかのドラフトと同じように記録されます。シールドにはピックがないため、プールと組んだデッキを保存します。"}}, {"@type": "Question", "name": "Magic Onlineのドラフトも記録できますか？", "acceptedAnswer": {"@type": "Answer", "text": "ManaLabでは、ドラフトは今のところアリーナのみです。Magic Onlineの構築の対戦は、これまでどおり記録されます。"}}, {"@type": "Question", "name": "ドラフト補助ツールは使ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ログを読んで公開情報を表示するだけのツールは広く使われています。参加するイベントについては、Wizardsのルールを確認してください。"}}]}, {"@type": "HowTo", "name": "ManaLabでドラフトを記録する手順", "inLanguage": "ja", "step": [{"@type": "HowToStep", "position": 1, "name": "アリーナで「詳細ログ（プラグインサポート）」をオンにして、再起動します。", "text": "アリーナで「詳細ログ（プラグインサポート）」をオンにして、再起動します。"}, {"@type": "HowToStep", "position": 2, "name": "ドラフトに参加する前にManaLabを起動します。", "text": "ドラフトに参加する前にManaLabを起動します。"}, {"@type": "HowToStep", "position": 3, "name": "いつもどおりドラフトして対戦します。イベントが終わると、ManaLabが自動でドラフトを閉じます。", "text": "いつもどおりドラフトして対戦します。イベントが終わると、ManaLabが自動でドラフトを閉じます。"}, {"@type": "HowToStep", "position": 4, "name": "「ドラフト」タブを開きます。「パックとピック」で各ピックのパックの中身と選んだカード、「デッキ」タブで組んだデッキと使わなかったカード、「ゲーム」タブでそのデッキの対戦を確認できます。", "text": "「ドラフト」タブを開きます。「パックとピック」で各ピックのパックの中身と選んだカード、「デッキ」タブで組んだデッキと使わなかったカード、「ゲーム」タブでそのデッキの対戦を確認できます。"}, {"@type": "HowToStep", "position": 5, "name": "必要なら、「レポートを作成」で選んだドラフトの統計レポート（PDFまたはCSV）を作成したり、「デッキ画像を作成」でデッキを画像として保存したりできます。", "text": "必要なら、「レポートを作成」で選んだドラフトの統計レポート（PDFまたはCSV）を作成したり、「デッキ画像を作成」でデッキを画像として保存したりできます。"}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=i}}</style></head>
+<body>
+{{> cabecera_ja_interior 1=c}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">MTGアリーナ · ドラフト</div>
+<h1>MTGアリーナのドラフトを記録して振り返る方法</h1>
+<p class="sub">ドラフトが終わると、MTGアリーナではピックをもう一度見ることはできず、過去のドラフトとその結果も残りません。ピックごとに振り返るには、ドラフト中に記録するツールが必要です。主な選択肢は、全ユーザーのデータからカード評価も作っている17Landsと、ManaLabやUntapped.ggのような総合トラッカーです。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="arena">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">アリーナに残るもの</div>
+<h2>ドラフト後に見られること</h2>
+</div>
+<div class="mtgo-caja sola">
+<p>イベント参加中は、プール、デッキ、勝ち数と負け数が見られます。ピックの順番、流したカード、それ以前のドラフトは見られません。</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="opciones">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">方法</div>
+<h2>ドラフトを記録する方法</h2>
+</div>
+<div class="mtgo-caja sola">
+<p><b>1. 17Lands。</b>専用のクライアントを入れて、17Landsのアカウントと連携します。ピック履歴、デッキ、結果がサイトに保存され、全ユーザーのデータからカード評価が公開されています。リミテッド中心なら定番です。</p>
+<p><b>2. 総合トラッカー。</b>ManaLab（バージョン3.1以降）は、アリーナのドラフトをピックごとに、構築の対戦と一緒に記録し、すべてPCに保存します。Untapped.ggは有料のプレミアム版の機能（Draftsmith）でピックの提案やデッキ構築を手伝い、リミテッドの統計をサイトで見られます。</p>
+<p><b>3. 手でメモする。</b>最初の5ピック、色、成績を書きます。何もないよりは良いですが、パックの中盤のピックは残りません。勝敗を分けるのは、そこであることも多いです。</p>
+<p>どの方法でも、オプション › アカウント の「詳細ログ（プラグインサポート）」をオンにする必要があります。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="manalab">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">ManaLabの場合</div>
+<h2>ManaLabでドラフトを記録する手順</h2>
+</div>
+<ol class="pasos-reg">
+<li><span>アリーナで「詳細ログ（プラグインサポート）」をオンにして、再起動します。</span></li>
+<li><span>ドラフトに参加する前にManaLabを起動します。</span></li>
+<li><span>いつもどおりドラフトして対戦します。イベントが終わると、ManaLabが自動でドラフトを閉じます。</span></li>
+<li><span>「ドラフト」タブを開きます。「パックとピック」で各ピックのパックの中身と選んだカード、「デッキ」タブで組んだデッキと使わなかったカード、「ゲーム」タブでそのデッキの対戦を確認できます。</span></li>
+<li><span>必要なら、「レポートを作成」で選んだドラフトの統計レポート（PDFまたはCSV）を作成したり、「デッキ画像を作成」でデッキを画像として保存したりできます。</span></li>
+</ol>
+<div style="max-width:900px">
+<div class="ventana" style="margin-top:18px"><img style="display:block;width:100%;height:auto" alt="ManaLabでMTGアリーナのドラフトのパック2・ピック2を表示した画面" height="800" loading="lazy" src="/img/guias/draft_packs_picks_ja.webp" width="1696"/></div>
+<div class="ventana" style="margin-top:18px"><img style="display:block;width:100%;height:auto" alt="ManaLabのデッキタブ：40枚のデッキ、各カードのピック、マナカーブ" height="1050" loading="lazy" src="/img/guias/draft_deck_tab_ja.webp" width="1696"/></div>
+<div class="ventana" style="margin-top:18px"><img style="display:block;width:100%;height:auto" alt="ManaLabが作成した40枚のドラフトデッキの画像" height="924" loading="lazy" src="/img/guias/draft_deck_image_ja.webp" width="1200"/></div>
+</div>
+<p class="enlace-seccion"><a href="/ja/mtg-arena-match-history/">MTGアリーナで戦績と勝率を確認する方法 →</a></p>
+</div>
+</section>
+<section class="seccion franja" id="mirar">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">見るべきポイント</div>
+<h2>10分でできるドラフトの振り返り</h2>
+</div>
+<ol class="pasos-reg">
+<li><span><b>いつ色を決めたか。</b>2パック目以降なら、サインが出ていたピックを探しましょう。</span></li>
+<li><span><b>デッキに入らなかったピックは？</b>使わなかった色に強いカードが3〜4枚あれば、色を決めるのが遅かったサインです。</span></li>
+<li><span><b>マナカーブと除去。</b>2マナ域と除去の枚数を、勝った試合で必要だったものと比べます。</span></li>
+<li><span><b>色の組み合わせごとの成績を、複数のドラフトで。</b>1回の7勝や0勝3敗では、ほとんど何もわかりません。</span></li>
+</ol>
+</div>
+</section>
+<section class="seccion" id="preguntas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">FAQ</div><h2>よくある質問</h2></div>
+<div class="preguntas">
+<details open><summary>昨日のドラフトをトラッカーなしで見られますか？</summary>
+<p>イベントが開いていればデッキだけは見られます。ピックは残っていません。</p></details>
+<details open><summary>クイックドラフト、シールド、ピック・ツー・ドラフトにも対応していますか？</summary>
+<p>はい。クイックドラフトとピック・ツー・ドラフトのピックも、ほかのドラフトと同じように記録されます。シールドにはピックがないため、プールと組んだデッキを保存します。</p></details>
+<details open><summary>Magic Onlineのドラフトも記録できますか？</summary>
+<p>ManaLabでは、ドラフトは今のところアリーナのみです。Magic Onlineの構築の対戦は、これまでどおり記録されます。</p></details>
+<details open><summary>ドラフト補助ツールは使ってもいいですか？</summary>
+<p>ログを読んで公開情報を表示するだけのツールは広く使われています。参加するイベントについては、Wizardsのルールを確認してください。</p></details>
+</div>
+<p class="actualizado">更新日 {{FECHA_GUIA_DRAFT:texto}} · ManaLab</p>
+</div>
+</section>
+<section class="seccion franja" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">次のステップ</div>
+<h2>ManaLabでドラフトを記録する</h2>
+<p>ManaLabはアリーナのドラフトをピックごとに、構築の対戦と一緒に記録し、すべてPCに保存します。</p>
+<p>アプリは無料。有料はAI分析のみです。</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
+<p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/mtg-arena-draft-tracker/" type="button"><span>リンクを自分に送る</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Windows 10 / 11。ZIPを展開して、ManaLab.exeを開きます。インストールは不要です。</p>
+<p class="nota-smartscreen" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
+<p class="nota-smartscreen"><a href="/ja/safety/">安全ですか？ご自身で確認できます→</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_ja_learn}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

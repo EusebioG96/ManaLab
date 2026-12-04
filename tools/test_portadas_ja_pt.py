@@ -175,7 +175,7 @@ class TestPunto5SeparacionBajoLaCaja(unittest.TestCase):
 class TestSitemap(unittest.TestCase):
     def test_dos_urls_nuevas_con_alternates(self):
         sm = leer(RAIZ / "sitemap.xml")
-        self.assertEqual(sm.count("<url>"), 41)   # + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sm.count("<url>"), 43)   # + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
         for c in ("ja", "pt"):
             bloque = re.search(r"<url>\s*<loc>https://manalab.es/%s/</loc>.*?</url>" % c, sm, re.S).group(0)
             self.assertEqual(sorted(re.findall(r'hreflang="([^"]*)"', bloque)), sorted(["en", "es", "pt-BR", "ja", "x-default"]))
