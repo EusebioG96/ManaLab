@@ -12,7 +12,7 @@ import construir_web
 RAIZ = construir_web.RAIZ
 ASUNTO_ES = "Prueba gratis de la IA"   # igual que ASUNTO_ES de Codigo.gs y el mailto de la app
 ASUNTO_EN = "Free AI trial"            # igual que ASUNTO_EN de Codigo.gs y el mailto de la app
-CONTACTO = ("privacy/", "safety/", "es/seguridad/", "ja/safety/")   # páginas cuyo correo es de contacto, no de prueba
+CONTACTO = ("privacy/", "safety/", "es/seguridad/", "ja/safety/", "logs/")   # páginas cuyo correo es de contacto, no de prueba
 ENLACE = re.compile(r'href="mailto:manalab\.app@gmail\.com([^"]*)"')
 
 

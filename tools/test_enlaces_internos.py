@@ -144,7 +144,7 @@ class TestDetectaRotos(unittest.TestCase):
 
 
 # Páginas que nadie enlaza a propósito: redirecciones, comprobación de Google, páginas técnicas y el anuncio que carga la app
-SIN_ENLACE_ENTRANTE = ("/404.html", "/anuncio/", "/no-contar/", "/google8d4ac26b3d7a5735.html", "/sorteo/", "/sorteo/en/", "/es/sorteo/")
+SIN_ENLACE_ENTRANTE = ("/404.html", "/anuncio/", "/logs/", "/no-contar/", "/google8d4ac26b3d7a5735.html", "/sorteo/", "/sorteo/en/", "/es/sorteo/")
 
 
 def url_de_pagina(pagina: Path, raiz: Path = RAIZ) -> str:
