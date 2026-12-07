@@ -5,6 +5,7 @@ import tempfile
 import time
 import unittest
 import zipfile
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,6 +47,32 @@ class TestEscribirSiCambia(unittest.TestCase):
         self.ruta.write_bytes(PDF_A)
         self.assertTrue(G.escribir_si_cambia(self.ruta, PDF_C, G.quitar_fechas))
         self.assertEqual(self.ruta.read_bytes(), PDF_C)
+
+
+class TestEscrituraAtomica(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.ruta = Path(self.dir.name) / "a.pdf"
+
+    def test_si_falla_el_reemplazo_queda_el_original_y_no_sobra_temporal(self):
+        self.ruta.write_bytes(PDF_A)
+        with mock.patch.object(G.os, "replace", side_effect=OSError("disco")):
+            with self.assertRaises(OSError):
+                G.escribir_si_cambia(self.ruta, PDF_C, G.quitar_fechas)
+        self.assertEqual(self.ruta.read_bytes(), PDF_A)
+        self.assertEqual([p.name for p in Path(self.dir.name).iterdir()], ["a.pdf"])
+
+    def test_escribe_pasando_por_un_temporal_en_la_misma_carpeta(self):
+        vistos = []
+        real = G.os.replace
+        G.os.replace = lambda o, d: (vistos.append((Path(o), Path(d))), real(o, d))[1]
+        self.addCleanup(setattr, G.os, "replace", real)
+        G.escribir_si_cambia(self.ruta, PDF_A)
+        self.assertEqual(len(vistos), 1)
+        self.assertEqual(vistos[0][0].parent, self.ruta.parent)
+        self.assertEqual(vistos[0][1], self.ruta)
+        self.assertEqual([p.name for p in Path(self.dir.name).iterdir()], ["a.pdf"])
 
 
 class TestZipDeterminista(unittest.TestCase):
