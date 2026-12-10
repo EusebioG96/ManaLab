@@ -91,7 +91,7 @@
     <h2>7. Cuánto tiempo guardamos los datos</h2>
     <p>Los datos de la suscripción se guardan mientras esté activa. Si no renuevas en Metafy, el código caduca y deja de funcionar. Si quieres que borremos tus datos del servidor (nombre, huella del correo y contadores), escríbenos a <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>. Lo haremos en un plazo máximo de 30 días.</p>
 
-    <p>Código de miembro: la huella del código, mientras sea válido y <!-- PENDIENTE: plazo --><span data-falta="plazo-codigo-miembro" hidden></span> después.</p>
+    <p>Código de miembro: la huella del código, mientras sea válido y 12 meses después.</p>
 
     <h2>8. Tus derechos</h2>
     <p>Puedes pedir acceso, rectificación, supresión, limitación, oposición y portabilidad de tus datos escribiendo a <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>. Si consideras que no tratamos tus datos correctamente, puedes presentar una reclamación ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
@@ -176,7 +176,7 @@
     <h2>7. How long we keep data</h2>
     <p>Subscription data is kept while the subscription is active. If you do not renew on Metafy, the code expires and stops working. If you want us to delete your data from the server (name, hash of your email, and counters), write to <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>. We will do it within 30 days at most.</p>
 
-    <p>Member code: the code fingerprint, while it's valid and <!-- PENDIENTE: plazo --><span data-falta="plazo-codigo-miembro" hidden></span> after that.</p>
+    <p>Member code: the code fingerprint, while it's valid and for 12 months after that.</p>
 
     <h2>8. Your rights</h2>
     <p>You can ask for access, rectification, erasure, restriction, objection and portability of your data by writing to <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>. If you believe we are not handling your data correctly, you can lodge a complaint with the <a href="https://www.aepd.es" rel="noopener">Spanish Data Protection Agency (AEPD)</a>.</p>
