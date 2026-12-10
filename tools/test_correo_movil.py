@@ -94,6 +94,10 @@ class TestCorreoMovil(unittest.TestCase):
                 self.assertEqual(bloque.count("data-compartir"), 1)
                 self.assertLess(bloque.index("data-compartir"), bloque.index("<form"))   # compartir primero, correo debajo
                 self.assertLess(bloque.index('<p class="movil-txt">'), bloque.index("data-compartir"))   # y el párrafo, antes del botón
+                self.assertEqual(bloque.count('class="movil-estado"'), 1)
+                self.assertLess(bloque.index("data-compartir"), bloque.index('class="movil-estado"'))   # la confirmación, junto al botón...
+                self.assertLess(bloque.index('class="movil-estado"'), bloque.index("<form"))   # ...y antes del formulario, en la primera pantalla
+                self.assertLess(bloque.index('class="movil-estado"'), bloque.index('class="movil-zip"'))
                 self.assertIn('data-titulo="compartir-movil-portada-%s"' % idioma, bloque)
                 self.assertIn('data-url="%s"' % URL_PORTADA[idioma], bloque)
                 self.assertIn("data-correo-url", bloque)

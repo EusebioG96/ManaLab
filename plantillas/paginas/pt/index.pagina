@@ -214,8 +214,8 @@
 <h4 class="movil-tit">O ManaLab funciona no computador</h4>
 {{CORREO_MOVIL txt="Envie o link para você e baixe por lá."}}
 <p><button class="boton prim" data-compartir data-copiado="Link copiado" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/pt/" type="button"><span>Enviar o link para mim</span></button></p>
-<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Baixar o ZIP mesmo assim</a></p>
 <p aria-live="polite" class="movil-estado" role="status"></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Baixar o ZIP mesmo assim</a></p>
 </div></template>
 <p class="nota-smartscreen destacado" data-solo-pc>Antes de extrair, clique com o botão direito no ZIP › Propriedades › marque <b>Desbloquear</b> › OK: assim o Windows não mostra «O Windows protegeu o computador» nem bloqueia os arquivos do programa. Se o aviso ainda aparecer, clique em <b>Mais informações › Executar assim mesmo</b>.</p>
 <details data-solo-pc><summary>Já usa o ManaLab?</summary>

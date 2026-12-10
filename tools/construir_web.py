@@ -133,7 +133,7 @@ TEXTOS_CORREO = {
 }
 # {{CORREO_MOVIL txt="…"}}: en la plantilla del bloque móvil de las portadas; sin servidor, el párrafo de siempre (txt); con él, el campo.
 # La marca y, justo debajo, el botón «Enviarme el enlace» (compartir) de la plantilla: con el campo activo, solo las portadas lo conservan (ML-490).
-_BLOQUE_CORREO = re.compile(r'\{\{CORREO_MOVIL((?: \w+="[^"]*")*)\}\}(\n<p><button class="boton prim" data-compartir [^\n]*</button></p>)?')
+_BLOQUE_CORREO = re.compile(r'\{\{CORREO_MOVIL((?: \w+="[^"]*")*)\}\}(\n<p><button class="boton prim" data-compartir [^\n]*</button></p>(?:\n<p aria-live="polite" class="movil-estado" role="status"></p>)?)?')
 
 
 def _leer(ruta: Path) -> str:
@@ -341,7 +341,7 @@ def bloque_correo(idioma: str, url: str, texto_actual: str, clave_texto: str = "
 def aplicar_correo(fuente: str, relativa: Path, url: str | None = None) -> str:
     """Resuelve los ``{{CORREO_MOVIL txt="…"}}`` de una portada (ver ``bloque_correo``); el idioma sale de la ruta.
     Sin ``url`` se usa ``URL_ENLACE_CORREO`` (leída al llamar, para que los tests puedan cambiarla). Sin dirección queda todo como estaba, el
-    botón de compartir incluido. Con ella, las portadas llevan párrafo, botón de compartir y formulario, en ese orden (ML-490); el resto de
+    botón de compartir incluido. Con ella, las portadas llevan párrafo, botón de compartir, su confirmación y formulario, en ese orden (ML-490); el resto de
     páginas, solo el formulario (ML-296)."""
     pagina, idioma = pagina_e_idioma(relativa)
     url = URL_ENLACE_CORREO if url is None else url

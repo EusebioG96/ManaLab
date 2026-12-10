@@ -214,8 +214,8 @@
 <h4 class="movil-tit">ManaLabはパソコンで使います</h4>
 {{CORREO_MOVIL txt="自分にリンクを送って、パソコンでダウンロードしてください。"}}
 <p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/" type="button"><span>リンクを自分に送る</span></button></p>
-<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
 <p aria-live="polite" class="movil-estado" role="status"></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
 </div></template>
 <p class="nota-smartscreen destacado" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。こうすると、Windowsに「WindowsによってPCが保護されました」と表示されず、プログラムのファイルもブロックされません。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
 <details data-solo-pc><summary>すでにManaLabをお使いですか？</summary>
