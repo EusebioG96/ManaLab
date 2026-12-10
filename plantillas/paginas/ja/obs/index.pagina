@@ -59,6 +59,7 @@
 </div>
 </div>
 </section>
+{{HUECO_MDN}}
 <section class="seccion" id="paso-2">
 <div class="envoltura">
 <div class="dos-col">
@@ -80,7 +81,7 @@
 <h2>OBSにブラウザソースを追加する</h2>
 </div>
 <div class="mtgo-caja sola"><p>「ソース」の <b>+</b> を押して <b>ブラウザ</b> を選びます。名前は「ManaLab」などで大丈夫です。</p></div>
-<!-- PENDIENTE: captura de OBS del paso 3 (cuadro Fuentes, botón + y opción Navegador). No hay OBS en este entorno: la pone Eusebio. Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_fuente_ja.webp y .jpg -->
+<!-- PENDIENTE: captura de OBS del paso 3 (cuadro Fuentes, botón + y opción Navegador). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_fuente_ja.webp y .jpg -->
 </div>
 </section>
 <section class="seccion" id="paso-4">
@@ -90,7 +91,7 @@
 <h2>貼り付けてサイズを決める</h2>
 </div>
 <div class="mtgo-caja sola"><p><b>URL</b> にアドレスを貼り付け、<b>幅</b> を1920、<b>高さ</b> を1080にします（720pなら1280×720）。<b>OK</b> を押します。</p></div>
-<!-- PENDIENTE: captura de OBS del paso 4 (ventana de propiedades con URL, Ancho y Alto). No hay OBS en este entorno: la pone Eusebio. Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_propiedades_ja.webp y .jpg -->
+<!-- PENDIENTE: captura de OBS del paso 4 (ventana de propiedades con URL, Ancho y Alto). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_propiedades_ja.webp y .jpg -->
 </div>
 </section>
 <section class="seccion franja" id="paso-5">
@@ -119,7 +120,7 @@
 <li>スコアボードをオンにしたままManaLabを再起動すると、自動でオンに戻ります。</li>
 <li>ポートが変わったら（他のプログラムが使っていた場合）、アドレスをコピーし直してソースのURLに貼り付けてください。</li>
 <li>一時的に隠すときはOBSでソースを非表示に、止めるときはManaLabでオフにします。</li>
-<!-- Línea redactada por Desarrollo (MON-42), no es texto aprobado: la revisa Marketing -->
+<!-- PENDIENTE: línea sin texto aprobado, por revisar -->
 <li>同じ場所で、<b>デザイン</b>（バー、コーナー、最小）と<b>連続</b>（常に表示、連勝のみ、表示しない）を選べます。どちらかを変えたら、アドレスをコピーし直してください。</li>
 </ul></div>
 </div>

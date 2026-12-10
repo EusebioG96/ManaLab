@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Add your ManaLab scoreboard to OBS in 2 minutes · ManaLab</title>
-<meta content="Show your record, today's win rate, deck colors and streak on stream. It updates by itself a few seconds after each match, on Arena and Magic Online." name="description"/>
+<meta content="Show your record, today's win rate, your deck colors and your streak on stream." name="description"/>
 <link href="https://manalab.es/obs/" rel="canonical"/>
 <link href="https://manalab.es/obs/" hreflang="en" rel="alternate"/>
 <link href="https://manalab.es/es/obs/" hreflang="es" rel="alternate"/>
@@ -19,7 +19,7 @@
 <meta content="ManaLab" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="Add your ManaLab scoreboard to OBS in 2 minutes · ManaLab" property="og:title"/>
-<meta content="Show your record, today's win rate, deck colors and streak on stream. It updates by itself a few seconds after each match, on Arena and Magic Online." property="og:description"/>
+<meta content="Show your record, today's win rate, your deck colors and your streak on stream." property="og:description"/>
 <meta content="https://manalab.es/obs/" property="og:url"/>
 <meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -28,9 +28,9 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@ManaLabApp" name="twitter:site"/>
 <meta content="Add your ManaLab scoreboard to OBS in 2 minutes · ManaLab" name="twitter:title"/>
-<meta content="Show your record, today's win rate, deck colors and streak on stream. It updates by itself a few seconds after each match, on Arena and Magic Online." name="twitter:description"/>
+<meta content="Show your record, today's win rate, your deck colors and your streak on stream." name="twitter:description"/>
 <meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/obs/#webpage", "url": "https://manalab.es/obs/", "name": "Add your ManaLab scoreboard to OBS in 2 minutes · ManaLab", "description": "Show your record, today's win rate, deck colors and streak on stream. It updates by itself a few seconds after each match, on Arena and Magic Online.", "inLanguage": "en", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}, {"@type": "HowTo", "@id": "https://manalab.es/obs/#howto", "name": "Add your ManaLab scoreboard to OBS in 2 minutes", "inLanguage": "en", "description": "Show your record, today's win rate, deck colors and streak on stream. It updates by itself a few seconds after each match, on Arena and Magic Online.", "step": [{"@type": "HowToStep", "position": 1, "name": "Turn it on", "text": "In ManaLab, go to Settings › Overlay › “Scoreboard for OBS” and switch on “Turn on the scoreboard”."}, {"@type": "HowToStep", "position": 2, "name": "Copy the address", "text": "Click “Copy address”. It looks like http://127.0.0.1:47163/marcador."}, {"@type": "HowToStep", "position": 3, "name": "Add a browser source in OBS", "text": "In the Sources box, click + and choose Browser. Give it a name, for example “ManaLab”."}, {"@type": "HowToStep", "position": 4, "name": "Paste and set the size", "text": "Paste the address in URL. Set Width to 1920 and Height to 1080 (or 1280 × 720 if your canvas is 720p). Click OK."}, {"@type": "HowToStep", "position": 5, "name": "Place it", "text": "The background is transparent: drag the bar wherever it fits your layout."}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/obs/#webpage", "url": "https://manalab.es/obs/", "name": "Add your ManaLab scoreboard to OBS in 2 minutes · ManaLab", "description": "Show your record, today's win rate, your deck colors and your streak on stream.", "inLanguage": "en", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}, {"@type": "HowTo", "@id": "https://manalab.es/obs/#howto", "name": "Add your ManaLab scoreboard to OBS in 2 minutes", "inLanguage": "en", "description": "Show your record, today's win rate, your deck colors and your streak on stream.", "step": [{"@type": "HowToStep", "position": 1, "name": "Turn it on", "text": "In ManaLab, go to Settings › Overlay › “Scoreboard for OBS” and switch on “Turn on the scoreboard”."}, {"@type": "HowToStep", "position": 2, "name": "Copy the address", "text": "Click “Copy address”. It looks like http://127.0.0.1:47163/marcador."}, {"@type": "HowToStep", "position": 3, "name": "Add a browser source in OBS", "text": "In the Sources box, click + and choose Browser. Give it a name, for example “ManaLab”."}, {"@type": "HowToStep", "position": 4, "name": "Paste and set the size", "text": "Paste the address in URL. Set Width to 1920 and Height to 1080 (or 1280 × 720 if your canvas is 720p). Click OK."}, {"@type": "HowToStep", "position": 5, "name": "Place it", "text": "The background is transparent: drag the bar wherever it fits your layout."}]}]}</script>
 <link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style></head>
 <body>
 {{> cabecera_en 1=o}}
@@ -59,6 +59,7 @@
 </div>
 </div>
 </section>
+{{HUECO_MDN}}
 <section class="seccion" id="paso-2">
 <div class="envoltura">
 <div class="dos-col">
@@ -80,7 +81,7 @@
 <h2>Add a browser source in OBS</h2>
 </div>
 <div class="mtgo-caja sola"><p>In the Sources box, click <b>+</b> and choose <b>Browser</b>. Give it a name, for example “ManaLab”.</p></div>
-<!-- PENDIENTE: captura de OBS del paso 3 (cuadro Fuentes, botón + y opción Navegador). No hay OBS en este entorno: la pone Eusebio. Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_fuente_en.webp y .jpg -->
+<!-- PENDIENTE: captura de OBS del paso 3 (cuadro Fuentes, botón + y opción Navegador). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_fuente_en.webp y .jpg -->
 </div>
 </section>
 <section class="seccion" id="paso-4">
@@ -90,7 +91,7 @@
 <h2>Paste and set the size</h2>
 </div>
 <div class="mtgo-caja sola"><p>Paste the address in <b>URL</b>. Set <b>Width</b> to 1920 and <b>Height</b> to 1080 (or 1280 × 720 if your canvas is 720p). Click <b>OK</b>.</p></div>
-<!-- PENDIENTE: captura de OBS del paso 4 (ventana de propiedades con URL, Ancho y Alto). No hay OBS en este entorno: la pone Eusebio. Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_propiedades_en.webp y .jpg -->
+<!-- PENDIENTE: captura de OBS del paso 4 (ventana de propiedades con URL, Ancho y Alto). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_propiedades_en.webp y .jpg -->
 </div>
 </section>
 <section class="seccion franja" id="paso-5">
@@ -119,7 +120,7 @@
 <li>If you restart ManaLab with the scoreboard on, it comes back on its own.</li>
 <li>If the port changes (because another program was using it), copy the address again and paste it in the source's URL.</li>
 <li>To hide it for a moment, hide the source in OBS. To stop it, switch it off in ManaLab.</li>
-<!-- Línea redactada por Desarrollo (MON-42), no es texto aprobado: la revisa Marketing -->
+<!-- PENDIENTE: línea sin texto aprobado, por revisar -->
 <li>In the same place you can pick the <b>Layout</b> (Bar, Corner or Minimal) and the <b>Streak</b> (Always, Wins only or Hide). If you change either one, copy the address again.</li>
 </ul></div>
 </div>
