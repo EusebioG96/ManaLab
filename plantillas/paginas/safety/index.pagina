@@ -55,6 +55,7 @@
 <p>Only if you use them: AI analysis, bug reports (both go to a ManaLab server on Cloudflare Workers, <code>workers.dev</code>) and team mode (a shared folder you choose).</p>
 <p>When you press the AI analysis button on a lost game, it sends that game's data (result, deck, hands, cards seen and timeline), with no player names (the name you give your deck is included).</p>
 <p>When you send a bug report from Settings, our server receives what you write, your email if you add one, the app version, your system and language, whether Arena and Magic Online are in use, an anonymous ID of your PC and, if you tick it, the last lines of <code>registro.log</code> without your username or codes. No games or decks are sent. The server forwards it by email and does not store it. More in the <a href="/privacy/#en">privacy policy</a>.</p>
+<p>The weekly report only connects if you have AI Coach and open “Your week” with 10 or more matches. It sends a summary of numbers, with no names, cards or games.</p>
 </section>
 <section class="tarjeta" id="comprobar">
 <h2>How to check the file you downloaded</h2>
