@@ -111,27 +111,29 @@ _MARCA_CITA = re.compile(r"\{\{CITA_SALVATTO\}\}\n?")  # en la plantilla, en una
 # desplegado, se pone aquí (https, p. ej. "https://registro-ia.eusebiog76.workers.dev/enlace-descarga") y se regenera la web.
 URL_ENLACE_CORREO = "https://registro-ia.eusebiog76.workers.dev/enlace-descarga"
 # Textos del campo por idioma (W5: no se cambian sin OK de Eusebio; pt y ja, traducidos con el mismo tono y pendientes de su revisión).
+# «txt» es la línea del formulario cuando va solo (Learn); «txt_portada» es la «línea sobre el campo» de las portadas, que llevan antes el botón
+# de compartir (ML-490: el encargo pide cambiar «txt», pero eso movería también las páginas que no son portada, que no deben cambiar).
 TEXTOS_CORREO = {
-    "en": {"txt": "ManaLab runs on your PC. Email yourself the download link.", "boton": "Send", "marcador": "you@example.com",
+    "en": {"txt": "ManaLab runs on your PC. Email yourself the download link.", "txt_portada": "Or get the link by email:", "boton": "Send", "marcador": "you@example.com",
            "nota": "One email, nothing else. We don't keep your address.", "ok": "Sent! Check your inbox.",
            "correo": "That email address doesn't look right.", "limite": "Too many requests. Try again in a few minutes.",
            "red": "Couldn't send it. Check your connection and try again."},
-    "es": {"txt": "ManaLab funciona en tu PC. Envíate el enlace de descarga por correo.", "boton": "Enviar", "marcador": "tu@correo.com",
+    "es": {"txt": "ManaLab funciona en tu PC. Envíate el enlace de descarga por correo.", "txt_portada": "O recibe el enlace por correo:", "boton": "Enviar", "marcador": "tu@correo.com",
            "nota": "Un solo correo y nada más. No guardamos tu dirección.", "ok": "¡Enviado! Revisa tu bandeja de entrada.",
            "correo": "Ese correo no parece válido.", "limite": "Demasiados envíos. Inténtalo de nuevo en unos minutos.",
            "red": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."},
-    "pt": {"txt": "O ManaLab funciona no seu PC. Receba o link de download por e-mail.", "boton": "Enviar", "marcador": "voce@email.com",
+    "pt": {"txt": "O ManaLab funciona no seu PC. Receba o link de download por e-mail.", "txt_portada": "Ou receba o link por e-mail:", "boton": "Enviar", "marcador": "voce@email.com",
            "nota": "Um único e-mail e nada mais. Não guardamos o seu endereço.", "ok": "Enviado! Confira sua caixa de entrada.",
            "correo": "Esse e-mail não parece válido.", "limite": "Muitos envios. Tente de novo em alguns minutos.",
            "red": "Não foi possível enviar. Verifique sua conexão e tente de novo."},
-    "ja": {"txt": "ManaLabはPCで動きます。ダウンロードリンクをメールで送りましょう。", "boton": "送信", "marcador": "you@example.com",
+    "ja": {"txt": "ManaLabはPCで動きます。ダウンロードリンクをメールで送りましょう。", "txt_portada": "または、メールでリンクを受け取る：", "boton": "送信", "marcador": "you@example.com",
            "nota": "メールは1通だけ送ります。アドレスは保存しません。", "ok": "送信しました。受信トレイをご確認ください。",
            "correo": "メールアドレスが正しくないようです。", "limite": "送信回数が多すぎます。数分後にもう一度お試しください。",
            "red": "送信できませんでした。接続を確認して、もう一度お試しください。"},
 }
 # {{CORREO_MOVIL txt="…"}}: en la plantilla del bloque móvil de las portadas; sin servidor, el párrafo de siempre (txt); con él, el campo.
-# La marca y, justo debajo, el botón «Enviarme el enlace» (compartir) de la plantilla: con el campo de correo activo sobra (ML-296).
-_BLOQUE_CORREO = re.compile(r'\{\{CORREO_MOVIL((?: \w+="[^"]*")*)\}\}(\n<p><button class="boton prim" data-compartir [^\n]*</button></p>)?')
+# La marca y, justo debajo, el botón «Enviarme el enlace» (compartir) de la plantilla: con el campo activo, solo las portadas lo conservan (ML-490).
+_BLOQUE_CORREO = re.compile(r'\{\{CORREO_MOVIL((?: \w+="[^"]*")*)\}\}(\n<p><button class="boton prim" data-compartir [^\n]*</button></p>(?:\n<p aria-live="polite" class="movil-estado" role="status"></p>)?)?')
 
 
 def _leer(ruta: Path) -> str:
@@ -317,9 +319,9 @@ def pagina_e_idioma(relativa: Path) -> tuple[str, str]:
     return _PAGINA_DE_RUTA.get(clave, clave), idioma
 
 
-def bloque_correo(idioma: str, url: str, texto_actual: str) -> str:
+def bloque_correo(idioma: str, url: str, texto_actual: str, clave_texto: str = "txt") -> str:
     """El bloque del teléfono para pedir el enlace por correo: sin ``url`` es el párrafo de siempre (``texto_actual``); con ella, el
-    formulario con los textos de ``idioma``. Lanza ValueError si la dirección no es https o el idioma no tiene textos."""
+    formulario con los textos de ``idioma`` (``clave_texto`` elige la línea sobre el campo). Lanza ValueError si la dirección no es https o el idioma no tiene textos."""
     if not url:
         return f'<p class="movil-txt">{texto_actual}</p>'
     if not url.startswith("https://") or len(url) > MAX_ENLACE or any(c in url for c in ' "<>\r\n'):
@@ -328,7 +330,7 @@ def bloque_correo(idioma: str, url: str, texto_actual: str) -> str:
     return (f'<form class="movil-correo" data-correo-url="{html.escape(url, quote=True)}" data-idioma="{idioma}" '
             f'data-evento="{{{{EVENTO:correo-movil}}}}" data-ok="{t["ok"]}" data-e-correo="{t["correo"]}" '
             f'data-e-limite="{t["limite"]}" data-e-red="{t["red"]}" novalidate>\n'
-            f'<p class="movil-txt" id="movil-correo-txt">{t["txt"]}</p>\n'
+            f'<p class="movil-txt" id="movil-correo-txt">{t[clave_texto]}</p>\n'
             f'<div class="movil-correo-fila"><input aria-labelledby="movil-correo-txt" autocapitalize="off" autocomplete="email" '
             f'inputmode="email" maxlength="120" name="correo" placeholder="{t["marcador"]}" required type="email"/>'
             f'<button class="boton prim" type="submit"><span>{t["boton"]}</span></button></div>\n'
@@ -338,11 +340,20 @@ def bloque_correo(idioma: str, url: str, texto_actual: str) -> str:
 
 def aplicar_correo(fuente: str, relativa: Path, url: str | None = None) -> str:
     """Resuelve los ``{{CORREO_MOVIL txt="…"}}`` de una portada (ver ``bloque_correo``); el idioma sale de la ruta.
-    Sin ``url`` se usa ``URL_ENLACE_CORREO`` (leída al llamar, para que los tests puedan cambiarla). Con dirección, el formulario sustituye
-    también al botón de compartir que sigue a la marca (ML-296); sin ella queda todo como estaba, el botón incluido."""
-    _, idioma = pagina_e_idioma(relativa)
+    Sin ``url`` se usa ``URL_ENLACE_CORREO`` (leída al llamar, para que los tests puedan cambiarla). Sin dirección queda todo como estaba, el
+    botón de compartir incluido. Con ella, las portadas llevan párrafo, botón de compartir, su confirmación y formulario, en ese orden (ML-490); el resto de
+    páginas, solo el formulario (ML-296)."""
+    pagina, idioma = pagina_e_idioma(relativa)
     url = URL_ENLACE_CORREO if url is None else url
-    return _BLOQUE_CORREO.sub(lambda m: bloque_correo(idioma, url, _atributos(m.group(1))["txt"]) + ("" if url else m.group(2) or ""), fuente)
+
+    def resolver(m: re.Match) -> str:
+        texto, compartir = _atributos(m.group(1))["txt"], m.group(2) or ""
+        if not url:
+            return bloque_correo(idioma, url, texto) + compartir
+        if pagina != "portada" or not compartir:
+            return bloque_correo(idioma, url, texto)
+        return bloque_correo(idioma, "", texto) + compartir + "\n" + bloque_correo(idioma, url, texto, "txt_portada")
+    return _BLOQUE_CORREO.sub(resolver, fuente)
 
 
 def aplicar_eventos(fuente: str, relativa: Path) -> str:

@@ -128,7 +128,8 @@ class TestSuscripcionIa(unittest.TestCase):
             with self.subTest(idioma=idioma):
                 html = _texto(self.sin / ruta)
                 self.assertEqual(html.count(f'<span class="pronto">{PRONTO[idioma]}</span>'), 2)  # tarjeta de funciones y sección de IA
-                self.assertNotIn("metafy.gg/@", html)
+                # el perfil de Metafy de «sameAs» del JSON-LD es un dato de identidad de la marca, no un enlace de la página (ML-490)
+                self.assertNotIn("metafy.gg/@", re.sub(r'<script type="application/ld\+json">.*?</script>', "", html, flags=re.S))
                 self.assertEqual(botones_muertos(html), [])
                 self.assertFalse([a for a in _anclas(html) if "metafy-ia" in a or "metafy-funciones" in a])
 

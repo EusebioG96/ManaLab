@@ -75,7 +75,7 @@
       var url = boton.getAttribute("data-url");
       copiar(url).then(function () { decir(boton.getAttribute("data-copiado")); }, function () { decir(url); });
     }
-    // con el campo de correo activo el bloque no trae el botón de compartir (ML-296)
+    // el bloque puede traer el botón de compartir, el campo de correo o los dos; las páginas que no son portada solo llevan el campo
     if (boton) boton.addEventListener("click", function () {
       contar(boton.getAttribute("data-titulo"), boton.getAttribute("data-titulo"));
       var url = boton.getAttribute("data-url"), p;
