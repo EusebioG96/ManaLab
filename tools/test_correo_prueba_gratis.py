@@ -27,10 +27,11 @@ class TestCorreoPruebaGratis(unittest.TestCase):
         self.assertGreaterEqual(vistos, 5)   # los correos de contacto siguen ahí
 
     def test_la_web_no_ofrece_ya_la_prueba_por_correo(self):
-        frases = ("Ask for a free trial", "Pide una prueba gratis", "Peça um teste grátis", "無料トライアルを申し込めます")
+        frases = ("Ask for a free trial", "Pide una prueba gratis", "Peça um teste grátis", "無料トライアルを申し込めます",
+                  # botones de pedir la prueba que describían las guías (en, es, pt, ja, ko, fr, it, zh, de)
+                  "Pedir prueba gratis", "Pedir teste grátis", "無料トライアルを申し込む", "무료 체험 신청", "Demander un essai gratuit",
+                  "Richiedi la prova gratuita", "申请免费试用", "Gratis-Test anfragen")
         for pagina in construir_web.listar_paginas(RAIZ):
-            if pagina.as_posix().startswith("guia/"):
-                continue   # las guías copian los botones de la app (3.1); se cambian con la versión de la app y sus PDF
             texto = (RAIZ / pagina).read_text(encoding="utf-8")
             for frase in frases:
                 with self.subTest(pagina=pagina.as_posix(), frase=frase):
