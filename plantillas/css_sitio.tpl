@@ -233,7 +233,7 @@ footer .legal { max-width: 80ch; line-height: 1.6; }
 .movil-correo { margin: 0 0 14px; }
 .movil-correo .movil-txt { margin-bottom: 10px; }
 /* en las portadas el botón de compartir va antes del formulario: una línea los separa */
-.movil-caja p:has(> [data-compartir]) + .movil-correo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea2); }
+.movil-caja p:has(> [data-compartir]) ~ .movil-correo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea2); }
 .movil-correo-fila { display: flex; gap: 8px; align-items: stretch; }
 .movil-correo-fila input { flex: 1 1 auto; min-width: 0; font: 16px var(--f-texto); color: var(--texto); background: var(--panel2); border: 1px solid var(--linea2); border-radius: 8px; padding: 10px 12px; }
 .movil-correo-fila input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
