@@ -224,14 +224,15 @@ class TestConNavegador(unittest.TestCase):
                 with self.subTest(idioma=idioma, tamano=f"{ancho}x{alto}"):
                     contexto, pagina = self.abrir(ruta, ancho, alto, movil=True)
                     m = pagina.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect();
-                      const f = r('.movil-correo'), b = r('.movil-correo button'), h = r('h1'), s = r('p.sub');
-                      return { fTop: f.top, bBottom: b.bottom, hBottom: h.bottom, sTop: s.top, ancho: document.documentElement.scrollWidth,
+                      const c = r('.movil-caja'), k = r('[data-compartir]'), f = r('.movil-correo'), b = r('.movil-correo button'), h = r('h1'), s = r('p.sub');
+                      return { cTop: c.top, kBottom: k.bottom, fTop: f.top, bBottom: b.bottom, hBottom: h.bottom, sTop: s.top, ancho: document.documentElement.scrollWidth,
                                titulo: getComputedStyle(document.querySelector('.movil-tit')).display }; }""")
                     self.assertLessEqual(m["bBottom"], alto - 120, "el botón de enviar debe verse aun con las barras del navegador")   # ~120 px de barras
-                    self.assertGreaterEqual(m["fTop"], m["hBottom"], "el bloque va después del título")
-                    self.assertLessEqual(m["fTop"] - m["hBottom"], 40, "el bloque va justo tras el título")
+                    self.assertGreaterEqual(m["cTop"], m["hBottom"], "la caja va después del título")
+                    self.assertLessEqual(m["cTop"] - m["hBottom"], 40, "la caja va justo tras el título")
+                    self.assertLessEqual(m["kBottom"], m["fTop"], "ML-490: el botón de compartir va antes del formulario de correo")
                     self.assertLessEqual(m["bBottom"], m["sTop"], "el bloque va antes de la frase de la portada")
-                    self.assertEqual(m["titulo"], "none", "el título duplicado de la caja se oculta con el campo de correo")
+                    self.assertNotEqual(m["titulo"], "none", "ML-490: con el botón de compartir delante, el título de la caja se ve")
                     self.assertLessEqual(m["ancho"], ancho)
                     contexto.close()
 
