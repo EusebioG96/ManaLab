@@ -106,8 +106,8 @@ class TestPortadasNuevas(unittest.TestCase):
                 faq = [x for x in ld["@graph"] if x["@type"] == "FAQPage"][0]
                 self.assertEqual(faq["inLanguage"], "ja" if c == "ja" else "pt-BR")
                 det = re.findall(r"<details[^>]*><summary>(.*?)</summary>\s*<p>(.*?)</p>", html[html.index('id="preguntas"'):], re.S)
-                self.assertEqual(len(det), 9)
-                self.assertEqual(len(faq["mainEntity"]), 9)
+                self.assertEqual(len(det), 10)
+                self.assertEqual(len(faq["mainEntity"]), 10)
                 for (q, a), e in zip(det, faq["mainEntity"]):
                     self.assertEqual(texto(q), e["name"])
                     self.assertEqual(texto(a), e["acceptedAnswer"]["text"])
