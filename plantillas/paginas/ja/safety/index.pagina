@@ -56,6 +56,11 @@
 <p>負けたゲームでAI分析のボタンを押すと、そのゲームのデータ（結果、デッキ、手札、見えたカード、経過）を送ります。プレイヤー名は含みません（デッキに付けた名前は含まれます）。</p>
 <p>設定から「バグを報告」で不具合を送ると、サーバーが受け取るのは、あなたが書いた内容、追加した場合はメールアドレス、アプリのバージョン、システムと言語、アリーナとMagic Onlineを使っているかどうか、PCの匿名ID、そしてチェックを入れた場合は <code>registro.log</code> の最後の数行（ユーザー名やコードは除く）です。対戦やデッキは送られません。サーバーはそれをメールで転送し、保存しません。詳しくは<a href="/privacy/#en">プライバシーポリシー（英語）</a>をご覧ください。</p>
 </section>
+<section class="tarjeta" id="marcador">
+<h2>OBS用スコアボード</h2>
+<p>スコアボードは、「設定」›「オーバーレイ」でオンにするまで動きません。オンにすると、ManaLabはあなたのPCからだけ見られるページを開きます。インターネットには出ず、他のPCからは開けません。閲覧中のWebサイトがあなたの数字を読むこともできません。表示するのは、セッションの戦績、今日の勝率、デッキの色（デッキ名は表示しません）、連勝・連敗で、終わった試合だけを数えます。手札やカード、対戦中のデータは表示しません。オフにするとページは閉じます。</p>
+<p><a href="/ja/obs/">2分でできる：ManaLabのスコアボードをOBSに表示 →</a></p>
+</section>
 <section class="tarjeta" id="comprobar">
 <h2>ダウンロードしたファイルの確認方法</h2>
 <ol><li>各リリースには<a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">SHA-256</a>と<a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">VirusTotalの検査結果</a>があります。</li><li>ZIPのあるフォルダーで、PowerShellに次のように入力します：<div class="cmd"><code>Get-FileHash .\ManaLab*.zip -Algorithm SHA256</code></div>結果が、公開している値と一致するはずです。</li><li>ご自身で <a href="https://www.virustotal.com/" rel="noopener">virustotal.com</a> にZIPをアップロードしても確認できます。</li></ol>
