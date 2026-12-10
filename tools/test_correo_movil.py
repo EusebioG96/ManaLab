@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ML-295 (RED-10): «Envíate el enlace de descarga por correo» en la primera pantalla de las portadas en teléfono. Sin red.
+"""ML-295 (RED-10), ML-490 (compartir primero): «Envíate el enlace de descarga por correo» en la primera pantalla de las portadas en teléfono. Sin red.
 
 Con ``URL_ENLACE_CORREO`` vacía (hasta que Eusebio despliegue el servidor) no se pinta el campo y queda el bloque de siempre; con valor,
-el campo va dentro de ``<template id="bloque-movil">`` (solo lo monta descarga.js en teléfono) en las cuatro portadas, con los textos W5.
+la caja lleva el botón de compartir y, debajo, el campo; va dentro de ``<template id="bloque-movil">`` (solo lo monta descarga.js en teléfono) en las cuatro portadas, con los textos W5.
 La dirección de correo nunca llega a GoatCounter ni a una URL: se comprueba sobre descarga.js.
 
 Uso:  python3 tools/test_correo_movil.py
@@ -20,10 +20,19 @@ import construir_web  # noqa: E402
 RAIZ = construir_web.RAIZ
 URL = "https://registro-ia.eusebiog76.workers.dev/enlace-descarga"
 PORTADAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html"}
-W5 = {  # textos de Eusebio: no se cambian
-    "en": ("ManaLab runs on your PC. Email yourself the download link.", "Send", "One email, nothing else. We don&#x27;t keep your address."),
-    "es": ("ManaLab funciona en tu PC. Envíate el enlace de descarga por correo.", "Enviar", "Un solo correo y nada más. No guardamos tu dirección."),
+W5 = {  # textos de Eusebio: no se cambian (ML-490: la línea sobre el campo de las portadas, «txt_portada»)
+    "en": ("Or get the link by email:", "Send", "One email, nothing else. We don&#x27;t keep your address."),
+    "es": ("O recibe el enlace por correo:", "Enviar", "Un solo correo y nada más. No guardamos tu dirección."),
+    "pt": ("Ou receba o link por e-mail:", "Enviar", "Um único e-mail e nada mais. Não guardamos o seu endereço."),
+    "ja": ("または、メールでリンクを受け取る：", "送信", "メールは1通だけ送ります。アドレスは保存しません。"),
 }
+TEXTOS_COMPARTIR = {  # párrafo, botón y confirmación sobre/del botón de compartir de cada portada
+    "en": ("Send yourself the link and download it there.", "Send me the link", "Link copied"),
+    "es": ("Envíate el enlace y descárgalo allí.", "Enviarme el enlace", "Enlace copiado"),
+    "ja": ("自分にリンクを送って、パソコンでダウンロードしてください。", "リンクを自分に送る", "リンクをコピーしました"),
+    "pt": ("Envie o link para você e baixe por lá.", "Enviar o link para mim", "Link copiado"),
+}
+URL_PORTADA = {"en": "https://manalab.es/", "es": "https://manalab.es/es/", "pt": "https://manalab.es/pt/", "ja": "https://manalab.es/ja/"}
 EVENTO = re.compile(r"correo-movil-portada-(en|es|pt|ja)")
 
 
@@ -77,19 +86,31 @@ class TestCorreoMovil(unittest.TestCase):
                 self.assertIn('data-idioma="%s"' % idioma, _plantilla(html))
                 self.assertNotIn("{{", html)
 
-    def test_con_valor_no_hay_boton_de_compartir_en_el_bloque_movil_y_si_campo_y_descarga(self):
+    def test_con_valor_la_caja_lleva_parrafo_compartir_formulario_y_zip_en_ese_orden(self):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
                 html = (self.con_url / ruta).read_text(encoding="utf-8")
                 bloque = _plantilla(html)
-                self.assertNotIn("data-compartir", bloque)
-                self.assertNotIn("compartir-movil", html)          # ni el evento queda huérfano en la portada
+                self.assertEqual(bloque.count("data-compartir"), 1)
+                self.assertLess(bloque.index("data-compartir"), bloque.index("<form"))   # compartir primero, correo debajo
+                self.assertLess(bloque.index('<p class="movil-txt">'), bloque.index("data-compartir"))   # y el párrafo, antes del botón
+                self.assertIn('data-titulo="compartir-movil-portada-%s"' % idioma, bloque)
+                self.assertIn('data-url="%s"' % URL_PORTADA[idioma], bloque)
                 self.assertIn("data-correo-url", bloque)
                 self.assertIn('type="email"', bloque)
                 self.assertIn('class="movil-zip"', bloque)         # «Descargar el ZIP igualmente»
                 self.assertIn("data-descarga", bloque[bloque.index('class="movil-zip"'):])
-                self.assertEqual(bloque.count("<button"), 1)       # solo el «Enviar» del formulario
+                self.assertGreater(bloque.index('class="movil-zip"'), bloque.index("</form>"))
+                self.assertEqual(bloque.count("<button"), 2)       # el de compartir y el «Enviar» del formulario
                 self.assertNotIn("{{", html)
+
+    def test_con_valor_otras_paginas_con_la_caja_siguen_solo_con_el_formulario(self):
+        for ruta in ("learn/index.html", "es/aprender/index.html", "ja/learn/index.html", "pt/aprender/index.html"):
+            with self.subTest(ruta=ruta):
+                bloque = _plantilla((self.con_url / ruta).read_text(encoding="utf-8"))
+                self.assertNotIn("data-compartir", bloque)
+                self.assertEqual(bloque.count("<button"), 1)
+                self.assertIn("data-correo-url", bloque)
 
     def test_con_la_constante_vacia_el_boton_de_compartir_sigue_en_las_cuatro_portadas(self):
         for idioma, ruta in PORTADAS.items():
@@ -108,16 +129,23 @@ class TestCorreoMovil(unittest.TestCase):
     def test_descarga_js_tolera_un_bloque_sin_boton_de_compartir(self):
         self.assertIn("if (boton) boton.addEventListener", (RAIZ / "descarga.js").read_text(encoding="utf-8"))
 
-    def test_los_textos_w5_en_ingles_y_espanol_y_hay_los_cuatro_idiomas_completos(self):
+    def test_los_textos_de_la_caja_de_las_portadas_son_los_del_encargo_en_los_cuatro_idiomas(self):
         for idioma, (txt, boton, nota) in W5.items():
             html = _plantilla((self.con_url / PORTADAS[idioma]).read_text(encoding="utf-8"))
             with self.subTest(idioma=idioma):
                 self.assertIn(">%s</p>" % txt, html)
                 self.assertIn("<span>%s</span></button>" % boton, html)
                 self.assertIn(">%s</p>" % nota, html)
+                parrafo, boton_compartir, copiado = TEXTOS_COMPARTIR[idioma]
+                self.assertIn('<p class="movil-txt">%s</p>' % parrafo, html)
+                self.assertIn("<span>%s</span></button></p>" % boton_compartir, html)
+                self.assertIn('data-copiado="%s"' % copiado, html)
+                for viejo in ("Email yourself the download link", "Envíate el enlace de descarga por correo", "Receba o link de download por e-mail",
+                              "ダウンロードリンクをメールで送りましょう"):
+                    self.assertNotIn(viejo, html)
         for idioma, textos in construir_web.TEXTOS_CORREO.items():
             html = _plantilla((self.con_url / PORTADAS[idioma]).read_text(encoding="utf-8"))
-            for clave in ("txt", "boton", "nota", "ok", "correo", "limite", "red"):
+            for clave in ("txt_portada", "boton", "nota", "ok", "correo", "limite", "red"):
                 with self.subTest(idioma=idioma, clave=clave):
                     self.assertTrue(textos[clave].strip())
                     self.assertIn(construir_web.html.escape(textos[clave], quote=True), html)   # incluidos éxito y los tres errores

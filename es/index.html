@@ -340,6 +340,8 @@ footer .legal { max-width: 80ch; line-height: 1.6; }
 /* campo «envíate el enlace por correo» (solo si hay servidor; ML-295): 16 px en el campo para que iOS no amplíe la página al enfocarlo */
 .movil-correo { margin: 0 0 14px; }
 .movil-correo .movil-txt { margin-bottom: 10px; }
+/* en las portadas el botón de compartir va antes del formulario: una línea los separa */
+.movil-caja p:has(> [data-compartir]) + .movil-correo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea2); }
 .movil-correo-fila { display: flex; gap: 8px; align-items: stretch; }
 .movil-correo-fila input { flex: 1 1 auto; min-width: 0; font: 16px var(--f-texto); color: var(--texto); background: var(--panel2); border: 1px solid var(--linea2); border-radius: 8px; padding: 10px 12px; }
 .movil-correo-fila input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
@@ -763,8 +765,10 @@ html.movil .hero-cta { margin-top: 16px; }
 <p class="nota-descarga">Versión <span data-version>3.1.1</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">otras versiones</a></p>
 <template id="bloque-movil"><div class="movil-caja">
 <h4 class="movil-tit">ManaLab se usa en el ordenador</h4>
+<p class="movil-txt">Envíate el enlace y descárgalo allí.</p>
+<p><button class="boton prim" data-compartir data-copiado="Enlace copiado" data-titulo="compartir-movil-portada-es" data-url="https://manalab.es/es/" type="button"><span>Enviarme el enlace</span></button></p>
 <form class="movil-correo" data-correo-url="https://registro-ia.eusebiog76.workers.dev/enlace-descarga" data-idioma="es" data-evento="correo-movil-portada-es" data-ok="¡Enviado! Revisa tu bandeja de entrada." data-e-correo="Ese correo no parece válido." data-e-limite="Demasiados envíos. Inténtalo de nuevo en unos minutos." data-e-red="No se pudo enviar. Revisa tu conexión e inténtalo de nuevo." novalidate>
-<p class="movil-txt" id="movil-correo-txt">ManaLab funciona en tu PC. Envíate el enlace de descarga por correo.</p>
+<p class="movil-txt" id="movil-correo-txt">O recibe el enlace por correo:</p>
 <div class="movil-correo-fila"><input aria-labelledby="movil-correo-txt" autocapitalize="off" autocomplete="email" inputmode="email" maxlength="120" name="correo" placeholder="tu@correo.com" required type="email"/><button class="boton prim" type="submit"><span>Enviar</span></button></div>
 <p class="movil-correo-nota">Un solo correo y nada más. No guardamos tu dirección.</p>
 <p aria-live="polite" class="movil-correo-estado" role="status"></p>

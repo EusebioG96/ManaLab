@@ -340,6 +340,8 @@ footer .legal { max-width: 80ch; line-height: 1.6; }
 /* campo «envíate el enlace por correo» (solo si hay servidor; ML-295): 16 px en el campo para que iOS no amplíe la página al enfocarlo */
 .movil-correo { margin: 0 0 14px; }
 .movil-correo .movil-txt { margin-bottom: 10px; }
+/* en las portadas el botón de compartir va antes del formulario: una línea los separa */
+.movil-caja p:has(> [data-compartir]) + .movil-correo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea2); }
 .movil-correo-fila { display: flex; gap: 8px; align-items: stretch; }
 .movil-correo-fila input { flex: 1 1 auto; min-width: 0; font: 16px var(--f-texto); color: var(--texto); background: var(--panel2); border: 1px solid var(--linea2); border-radius: 8px; padding: 10px 12px; }
 .movil-correo-fila input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
@@ -703,8 +705,10 @@ html.movil .hero-cta { margin-top: 16px; }
 <p class="nota-descarga">バージョン <span data-version>3.1.1</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
 <template id="bloque-movil"><div class="movil-caja">
 <h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="compartir-movil-portada-ja" data-url="https://manalab.es/ja/" type="button"><span>リンクを自分に送る</span></button></p>
 <form class="movil-correo" data-correo-url="https://registro-ia.eusebiog76.workers.dev/enlace-descarga" data-idioma="ja" data-evento="correo-movil-portada-ja" data-ok="送信しました。受信トレイをご確認ください。" data-e-correo="メールアドレスが正しくないようです。" data-e-limite="送信回数が多すぎます。数分後にもう一度お試しください。" data-e-red="送信できませんでした。接続を確認して、もう一度お試しください。" novalidate>
-<p class="movil-txt" id="movil-correo-txt">ManaLabはPCで動きます。ダウンロードリンクをメールで送りましょう。</p>
+<p class="movil-txt" id="movil-correo-txt">または、メールでリンクを受け取る：</p>
 <div class="movil-correo-fila"><input aria-labelledby="movil-correo-txt" autocapitalize="off" autocomplete="email" inputmode="email" maxlength="120" name="correo" placeholder="you@example.com" required type="email"/><button class="boton prim" type="submit"><span>送信</span></button></div>
 <p class="movil-correo-nota">メールは1通だけ送ります。アドレスは保存しません。</p>
 <p aria-live="polite" class="movil-correo-estado" role="status"></p>
