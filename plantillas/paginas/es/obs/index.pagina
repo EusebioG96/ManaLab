@@ -76,22 +76,30 @@
 </section>
 <section class="seccion franja" id="paso-3">
 <div class="envoltura">
+<div class="dos-col">
+<div>
 <div class="cab-sec">
 <div class="eti">Paso 3</div>
 <h2>Añade una fuente de navegador en OBS</h2>
 </div>
 <div class="mtgo-caja sola"><p>En el cuadro Fuentes, pulsa <b>+</b> y elige <b>Navegador</b>. Ponle un nombre, por ejemplo «ManaLab».</p></div>
-<!-- PENDIENTE: captura de OBS del paso 3 (cuadro Fuentes, botón + y opción Navegador). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_fuente_es.webp y .jpg -->
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_fuente_es.webp" type="image/webp"><img alt="Menú + del cuadro Fuentes de OBS con la opción Navegador marcada" height="567" loading="lazy" src="/img/obs_fuente_es.jpg" width="613"/></picture></div>
+</div>
 </div>
 </section>
 <section class="seccion" id="paso-4">
 <div class="envoltura">
+<div class="dos-col">
+<div>
 <div class="cab-sec">
 <div class="eti">Paso 4</div>
 <h2>Pega la dirección y ajusta el tamaño</h2>
 </div>
 <div class="mtgo-caja sola"><p>Pega la dirección en <b>URL</b>. Pon <b>Ancho</b> 1920 y <b>Alto</b> 1080 (o 1280 × 720 si tu lienzo es de 720p). Pulsa <b>Aceptar</b>.</p></div>
-<!-- PENDIENTE: captura de OBS del paso 4 (ventana de propiedades con URL, Ancho y Alto). Para añadirla, envolver el texto de este paso y una <div class="ventana"><picture> con la captura</picture></div> en un <div class="dos-col"> (como el paso 1), con las imágenes img/obs_propiedades_es.webp y .jpg -->
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_propiedades_es.webp" type="image/webp"><img alt="Propiedades de la fuente de navegador de OBS con la dirección del marcador, ancho 1920 y alto 1080" height="599" loading="lazy" src="/img/obs_propiedades_es.jpg" width="721"/></picture></div>
+</div>
 </div>
 </section>
 <section class="seccion franja" id="paso-5">
