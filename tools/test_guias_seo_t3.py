@@ -103,9 +103,9 @@ TITULOS_H2 = {
 }
 ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides» / «Guías» / «ガイド»
     "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtg-arena-draft-tracker/", "MTG Arena draft tracker"), ("/mtgo-match-history/", "Magic Online match history"),
-           ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker")],
-    "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado")],
-    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録")],
+           ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker"), ("/obs/", "Scoreboard for OBS")],
+    "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado"), ("/es/obs/", "Marcador para OBS")],
+    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"), ("/ja/obs/", "OBS用スコアボード")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
 

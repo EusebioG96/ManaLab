@@ -27,12 +27,12 @@ CON_ANUNCIO = {
     **{f"{p}coaches/index.html": 2 for p in ("", "es/", "pt/")},
     **{ruta: 1 for ruta in ("magic-online/index.html", "es/magic-online/index.html", "overlay/index.html", "es/overlay/index.html",
                             "novedades/index.html", "es/novedades/index.html", "detailed-logs/index.html", "es/registro-detallado/index.html")},
+    **{f"{p}obs/index.html": 1 for p in ("", "es/", "pt/", "ja/")},   # guía del marcador: 1 hueco tras la primera sección, como detailed-logs
     **{f"{p}/index.html": 2 for p in ("learn", "es/aprender", "pt/aprender", "ja/learn")},
 }
 SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-contar/index.html", "privacy/index.html", "safety/index.html", "es/seguridad/index.html", "google8d4ac26b3d7a5735.html",
               "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
-              "player-log/index.html", "es/player-log/index.html",
-              "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
+              "player-log/index.html", "es/player-log/index.html", "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
               "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
               "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
 ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告"}
@@ -182,7 +182,7 @@ class TestPaginasConAnuncio(unittest.TestCase):
             if Path(ruta).parent.name in ("learn", "aprender"):
                 continue   # Learn: el segundo va tras el paginador (test propio abajo)
             with self.subTest(ruta):
-                largas = len(e.secciones) - 1 >= 7    # siete secciones o más, sin contar la primera (la cabecera de la página)
+                largas = len(e.secciones) - 1 >= 7 and Path(ruta).parent.name != "obs"    # obs: guía de pasos sin preguntas, 1 hueco como detailed-logs (Eusebio, 10/12). siete secciones o más, sin contar la primera (la cabecera de la página)
                 self.assertEqual(len(e.huecos), 2 if largas else 1)
                 if largas:
                     self.assertEqual(e.siguiente_seccion_tras_hueco[1], "preguntas")
@@ -289,7 +289,7 @@ class TestEstilosSoloDondeHayHueco(unittest.TestCase):
 class TestEventoDelAnuncioDeCasa(unittest.TestCase):
     """ML-329: el clic en el anuncio de casa (el que lleva a Learn cuando MDN no pone nada) cuenta como evento en GoatCounter, con nombre
     propio por página, idioma y posición del hueco, como los botones de descarga."""
-    PATRON = re.compile(r"anuncio-casa-(portada|coaches|magic-online|overlay|logs|novedades|learn)-(en|es|pt|ja)-([12])")
+    PATRON = re.compile(r"anuncio-casa-(portada|coaches|magic-online|overlay|logs|novedades|learn|obs)-(en|es|pt|ja)-([12])")
 
     def test_cada_anuncio_de_casa_lleva_un_evento_unico_de_su_pagina_e_idioma(self):
         for ruta in CON_ANUNCIO:
