@@ -1,10 +1,10 @@
 {
   "esquema": 1,
-  "tag": "v3.1.1",
-  "version": "3.1.1",
-  "fecha": "2026-12-04",
-  "url": "https://github.com/EusebioG96/ManaLab/releases/tag/v3.1.1",
-  "descarga": "https://github.com/EusebioG96/ManaLab/releases/download/v3.1.1/ManaLab-3.1.1-portable.zip",
-  "sha256": "80b11e9bf90cd422171861408d88650eebf955374239516dd7c0c5cd2ad359e8",
-  "notas": "## ManaLab 3.1.1\n\nImagen del mazo de los drafts con todas las cartas.\n*Draft deck image with every card.*\n\n### Novedades / What's new\n\n- **Imagen del mazo** — la imagen del mazo de un draft ya sale con todas las fotos de las cartas: las que faltan se descargan antes de dibujarla, y al empezar un draft o un sellado ManaLab baja en segundo plano las imágenes del set. La fecha de la cabecera es la de inicio del evento, como en la lista.\n  *Deck image: a draft's deck image now comes out with every card picture: missing ones are downloaded before drawing it, and when a draft or sealed event starts ManaLab downloads the set's images in the background. The date in the header is the event's start date, as in the list.*"
+  "tag": "v3.1.2",
+  "version": "3.1.2",
+  "fecha": "2026-12-11",
+  "url": "https://github.com/EusebioG96/ManaLab/releases/tag/v3.1.2",
+  "descarga": "https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip",
+  "sha256": "aef2b184e9c0a422ea6c22632a5c1c3a01fa672a38c1f794253bc0fdfa2753e7",
+  "notas": "## ManaLab 3.1.2\n\nLos eventos especiales de Limitado ya salen en Drafts.\n*Special Limited events now show up in Drafts.*"
 }
