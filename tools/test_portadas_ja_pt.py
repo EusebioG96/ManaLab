@@ -134,8 +134,20 @@ class TestPortadasNuevas(unittest.TestCase):
         nota = {"ja": "画面は英語版です。アプリは日本語に対応しています。", "pt": "As imagens mostram o app em inglês. O app está disponível em português."}
         for c, ruta in NUEVAS.items():
             with self.subTest(c=c):
-                # ja: portada, motivos y mtgo. pt: solo portada y motivos (vídeos en inglés); sus capturas del mtgo ya son en portugués (ML-468)
-                self.assertEqual(leer(ruta).count(nota[c]), 2 if c == "pt" else 3)
+                # ja: solo el héroe (en inglés); los vídeos 02, 03 y 05 y las capturas del mtgo ya son en japonés (ML-500).
+                # pt: solo portada y motivos (vídeos en inglés); sus capturas del mtgo ya son en portugués (ML-468)
+                self.assertEqual(leer(ruta).count(nota[c]), 2 if c == "pt" else 1)
+
+    def test_portada_ja_usa_los_videos_de_funciones_en_japones(self):
+        """ML-500: los vídeos 02, 03 y 05 de /ja/ (con su póster) son los japoneses y existen; la portada inglesa sigue con los suyos."""
+        html, ingles = leer(NUEVAS["ja"]), leer(RAIZ / "index.html")
+        for n in ("02-replay", "03-opening-hand-mulligans", "05-statistics"):
+            for ext in ("mp4", "jpg"):
+                self.assertIn(f"/video/funciones/{n}-ja.{ext}", html)
+                self.assertTrue((RAIZ / "video" / "funciones" / f"{n}-ja.{ext}").is_file())
+            self.assertNotIn(f"/video/funciones/{n}.", html)
+            self.assertIn(f"/video/funciones/{n}.mp4", ingles)
+            self.assertNotIn(f"{n}-ja", ingles)
 
     def test_enlaces_a_paginas_solo_en_ingles_van_marcados(self):
         marca = {"ja": "（英語）", "pt": "(em inglês)"}
