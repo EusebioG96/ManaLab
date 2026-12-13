@@ -363,6 +363,7 @@
 {{APOYO_METAFY eti="Support the project" titulo="Help keep ManaLab going" texto="ManaLab is made in spare time. The program stays free." boton="Support on Metafy" medicion="metafy-apoyo-en"}}
 </div>
 </section>
+{{CITAS_CREADORES}}
 <section class="seccion franja" id="final">
 <div class="envoltura final-caja">
 <div class="cab-sec">

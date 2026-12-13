@@ -29,6 +29,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizar_sitemap import actualizar as actualizar_lastmod  # noqa: E402
+from construir_citas import aplicar_citas_creadores, leer_citas  # noqa: E402
 from construir_accesibilidad import aplicar_saltar_contenido, aplicar_script_menu  # noqa: E402
 from construir_learn import aplicar_learn  # noqa: E402
 from construir_mdn import aplicar_mdn  # noqa: E402
@@ -447,6 +448,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     carpeta = raiz / CARPETA_PLANTILLAS
     version = leer_version(raiz)
     enlaces = leer_enlaces(raiz)
+    citas = leer_citas(raiz)   # MON-16: falla aquí, antes de escribir nada, si una cita no vale
     escritas = []
     for relativa in listar_paginas(raiz):
         fuente = _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
@@ -455,6 +457,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         pagina = aplicar_fecha_blog(pagina, relativa)   # ML-345: fecha única del blog
         pagina = aplicar_mdn(pagina, relativa, pagina_e_idioma(relativa)[1], raiz)   # ML-325: huecos de anuncio de MDN (antes de los eventos: el anuncio de casa lleva el suyo)
         pagina = aplicar_video_lanzamiento(aplicar_cita(aplicar_eventos(pagina, relativa), relativa), relativa, raiz)
+        pagina = aplicar_citas_creadores(pagina, relativa, citas)   # MON-16: bloque de citas de creadores (nada sin citas)
         pagina = aplicar_capturas_idioma(pagina, relativa, raiz)   # ML-468: capturas de la app en el idioma de la página (antes del JSON-LD, que las cita)
         pagina = aplicar_datos_estructurados(pagina, relativa, raiz)   # ML-341: migas y vídeos en JSON-LD (después del vídeo de lanzamiento)
         pagina = aplicar_script_menu(aplicar_saltar_contenido(pagina))   # ML-412: «Saltar al contenido» y menu.js
