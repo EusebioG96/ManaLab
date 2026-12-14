@@ -55,6 +55,7 @@ p{color:var(--muted);margin:14px 0 23px}
 .cap svg{width:16px}
 .caption{padding:14px 0 0}
 .caption button{color:var(--paper)}
+#toggle{min-height:32px;min-width:44px;padding:4px 10px;margin:-4px 0 -4px -10px}
 .screen>button.expand{position:absolute;right:8px;top:6px;width:30px;height:28px;display:grid;place-items:center;color:var(--muted);z-index:1}
 video,.frame img,dialog img{width:100%;display:block;height:auto}
 #intro{aspect-ratio:16/9;background:#111613;cursor:pointer}

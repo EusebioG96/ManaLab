@@ -62,8 +62,9 @@
 {{CITA_SALVATTO}}
 <div class="meta"><span>Windows 10 和 11 · ZIP 便携版 · 无需注册</span> · <span>版本 <span data-version>{{VERSION}}</span></span> · <a href="/safety/" hreflang="en">验证下载文件 (EN)</a></div><button class="copy" type="button" data-copiar data-copiado="链接已复制" data-texto-copia="复制链接">复制电脑端下载链接</button></div>
 <div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>应用界面</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="15 秒了解 ManaLab" aria-label="放大演示"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
-<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="metadata" autoplay muted playsinline loop aria-label="15 秒了解 ManaLab"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
-<script>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="15 秒了解 ManaLab"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+</div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 播放" data-pause="Ⅱ 暂停">Ⅱ 暂停</button><span>15 秒演示 &nbsp; / &nbsp; 示例数据</span></div><script>
 (function () {
   /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
   var v = document.getElementById("intro"), t = document.getElementById("toggle");
@@ -83,13 +84,13 @@
   var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
   if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
   if (telefono) sinReproducir();
+  else { v.preload = "auto"; var arranque = v.play(); if (arranque && arranque.catch) arranque.catch(function () {}); }
   t.hidden = false; etiqueta();
   v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
   t.addEventListener("click", arrancar);
   v.addEventListener("click", arrancar);
 })();
-</script></div>
-<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 播放" data-pause="Ⅱ 暂停">Ⅱ 暂停</button><span>15 秒演示 &nbsp; / &nbsp; 示例数据</span></div></div></section></div>
+</script></div></section></div>
 <div class="band numbers"><div class="wrap totals">
 <div><strong>515</strong> <span>ZIP 下载次数</span> <span class="corte">(截至2026年12月14日)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
 <div><strong>9</strong> <span>支持的语言</span></div>

@@ -110,6 +110,7 @@ p{color:var(--muted);margin:14px 0 23px}
 .cap svg{width:16px}
 .caption{padding:14px 0 0}
 .caption button{color:var(--paper)}
+#toggle{min-height:32px;min-width:44px;padding:4px 10px;margin:-4px 0 -4px -10px}
 .screen>button.expand{position:absolute;right:8px;top:6px;width:30px;height:28px;display:grid;place-items:center;color:var(--muted);z-index:1}
 video,.frame img,dialog img{width:100%;display:block;height:auto}
 #intro{aspect-ratio:16/9;background:#111613;cursor:pointer}
@@ -379,8 +380,9 @@ footer .fila{gap:0 20px}}
 <div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-es-hero" data-goatcounter-title="descarga-portada-es-hero" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descargar ManaLab gratis</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="ManaLab en 15 segundos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Ver demo de 15 s</a></div>
 <div class="meta"><span>Windows 10 y 11 · ZIP portátil · Sin registro</span> · <span>Versión <span data-version>3.1.2</span></span> · <a href="/es/seguridad/">Cómo verificar la descarga</a></div><button class="copy" type="button" data-copiar data-copiado="Enlace copiado" data-texto-copia="Copiar enlace">Copiar enlace de descarga para el PC</button></div>
 <div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>Dentro de ManaLab</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="ManaLab en 15 segundos" aria-label="Ampliar demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
-<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="metadata" autoplay muted playsinline loop aria-label="ManaLab en 15 segundos"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
-<script>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="ManaLab en 15 segundos"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+</div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Reproducir" data-pause="Ⅱ Pausa">Ⅱ Pausa</button><span>Demo de 15 s &nbsp; / &nbsp; Datos de ejemplo</span></div><script>
 (function () {
   /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
   var v = document.getElementById("intro"), t = document.getElementById("toggle");
@@ -400,13 +402,13 @@ footer .fila{gap:0 20px}}
   var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
   if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
   if (telefono) sinReproducir();
+  else { v.preload = "auto"; var arranque = v.play(); if (arranque && arranque.catch) arranque.catch(function () {}); }
   t.hidden = false; etiqueta();
   v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
   t.addEventListener("click", arrancar);
   v.addEventListener("click", arrancar);
 })();
-</script></div>
-<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Reproducir" data-pause="Ⅱ Pausa">Ⅱ Pausa</button><span>Demo de 15 s &nbsp; / &nbsp; Datos de ejemplo</span></div></div></section></div>
+</script></div></section></div>
 <div class="band numbers"><div class="wrap totals">
 <div><strong>515</strong> <span>Descargas del ZIP</span> <span class="corte">(a 14 de diciembre de 2026)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
 <div><strong>9</strong> <span>Idiomas</span></div>

@@ -240,14 +240,43 @@ class TestPortadasNavegador(unittest.TestCase):
         self.assertFalse(pg.evaluate("document.getElementById('intro').paused"))
         ctx.close()
 
+    def test_video_del_heroe_en_ordenador_se_reproduce_y_tiene_boton_de_pausa(self):
+        # el script del héroe va detrás de su botón: si fuera antes, no lo encuentra y no hace nada (fallo de QA, 14/12/2026)
+        for c in ("en", "ja"):
+            with self.subTest(c):
+                ctx, pg, pedidas = self.abrir(c, ancho=1440)
+                pg.wait_for_timeout(700)
+                self.assertTrue(pg.is_visible("#toggle"), "falta el botón de pausa")
+                self.assertFalse(pg.evaluate("document.getElementById('intro').paused"), "el vídeo no arranca solo en ordenador")
+                pg.click("#toggle")
+                self.assertTrue(pg.evaluate("document.getElementById('intro').paused"))
+                ctx.close()
+
+    def test_en_telefono_tactil_el_video_del_heroe_no_se_descarga_hasta_tocarlo(self):
+        ctx = self.nav.new_context(**self.pw.devices["Pixel 7"])
+        for patron in ("**/gc.zgo.at/**", "**/goatcounter.com/**", "**/mdn.metafy.gg/**"):
+            ctx.route(patron, lambda r: r.abort())
+        pg = ctx.new_page()
+        pedidas = []
+        pg.on("request", lambda r: pedidas.append(r.url))
+        pg.goto(self.base + IDIOMAS["es"]["ruta"], wait_until="load")
+        pg.wait_for_timeout(800)
+        self.assertFalse([u for u in pedidas if u.endswith(".mp4")], "el teléfono no debe bajar el vídeo al entrar (ML-154)")
+        self.assertTrue(pg.evaluate("!!document.querySelector('[data-movil-aqui] .movil-caja')"), "falta la caja de móvil")
+        pg.tap("#toggle")
+        pg.wait_for_timeout(800)
+        self.assertTrue([u for u in pedidas if u.endswith("manalab-3.0.mp4")])
+        ctx.close()
+
     def test_menu_de_telefono_funciona_y_se_cierra_con_escape(self):
         ctx, pg, _ = self.abrir("de", ancho=390)
         pg.click("details.menu > summary")
         self.assertTrue(pg.evaluate("document.querySelector('details.menu').open"))
-        self.assertEqual(pg.get_attribute("details.menu > summary", "aria-expanded"), "true")
+        # aria-expanded se pone en el evento «toggle», que llega después del clic: se espera a él
+        pg.wait_for_selector("details.menu > summary[aria-expanded='true']", timeout=2000)
         pg.keyboard.press("Escape")
-        pg.wait_for_timeout(100)
-        self.assertFalse(pg.evaluate("document.querySelector('details.menu').open"))
+        pg.wait_for_function("!document.querySelector('details.menu').open", timeout=2000)
+        self.assertEqual(pg.get_attribute("details.menu > summary", "aria-expanded"), "false")
         ctx.close()
 
     def test_sin_desbordamiento_horizontal_en_las_nueve(self):

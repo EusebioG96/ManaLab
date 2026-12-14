@@ -84,9 +84,12 @@ class TestPortadas(unittest.TestCase):
                 h = leer(idioma)
                 self.assertEqual(len(h.videos), 1, "debe haber un solo <video> en el hero")
                 v = h.videos[0]
-                for attr in ("autoplay", "muted", "loop", "playsinline"):
+                for attr in ("muted", "loop", "playsinline"):
                     self.assertIn(attr, v, f"falta {attr}")
-                self.assertEqual(v.get("preload"), "metadata")
+                # sin autoplay ni precarga en el HTML: si no, el teléfono baja el vídeo antes de que el script lo pare (ML-154);
+                # el script lo arranca solo en ordenador
+                self.assertNotIn("autoplay", v)
+                self.assertEqual(v.get("preload"), "none")
                 self.assertGreater(len(v.get("aria-label", "")), 10, "falta una descripción accesible (aria-label)")
                 self.assertNotRegex(v.get("aria-label", ""), r"(?i)windows")
                 # portada V3: el hero usa el vídeo del lanzamiento (solo MP4) con rutas absolutas, igual en todos los idiomas
@@ -113,6 +116,7 @@ class TestPortadas(unittest.TestCase):
                 self.assertIn("prefers-reduced-motion", bloque)
                 self.assertIn("saveData", bloque)
                 self.assertRegex(bloque, r'removeAttribute\("autoplay"\)')
+                self.assertRegex(bloque, r"else \{ v\.preload = \"auto\"; var arranque = v\.play\(\)")
                 self.assertRegex(bloque, r"querySelectorAll\(\"source\"\)")
                 # en móvil también se reproduce: ninguna regla oculta el vídeo por anchura
                 self.assertIsNone(re.search(r"@media[^{]*max-width[^{]*\{[^}]*#intro[^}]*display:\s*none", t))

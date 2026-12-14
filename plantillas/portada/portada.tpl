@@ -15,8 +15,9 @@
 {{CITA_SALVATTO}}
 <div class="meta"><span>{{t:requirements}}{{v:idiomas_meta}}</span> · <span>{{t:version}} <span data-version>{{VERSION}}</span></span> · <a href="{{v:seguridad}}"{{v:seguridad_attr}}>{{t:verify}}{{v:marca_seguridad}}</a></div><button class="copy" type="button" data-copiar data-copiado="{{a:copied}}" data-texto-copia="{{a:copy}}">{{t:copyPC}}</button></div>
 <div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>{{t:inside}}</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="{{a:overview}}" aria-label="{{a:expand}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
-<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="metadata" autoplay muted playsinline loop aria-label="{{a:overview}}"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
-<script>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="{{a:overview}}"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+</div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ {{a:play}}" data-pause="Ⅱ {{a:pause}}">Ⅱ {{t:pause}}</button><span>{{t:duration}} &nbsp; / &nbsp; {{t:sampleData}}</span></div><script>
 (function () {
   /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
   var v = document.getElementById("intro"), t = document.getElementById("toggle");
@@ -36,13 +37,13 @@
   var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
   if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
   if (telefono) sinReproducir();
+  else { v.preload = "auto"; var arranque = v.play(); if (arranque && arranque.catch) arranque.catch(function () {}); }
   t.hidden = false; etiqueta();
   v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
   t.addEventListener("click", arrancar);
   v.addEventListener("click", arrancar);
 })();
-</script></div>
-<div class="caption"><button type="button" id="toggle" hidden data-play="▷ {{a:play}}" data-pause="Ⅱ {{a:pause}}">Ⅱ {{t:pause}}</button><span>{{t:duration}} &nbsp; / &nbsp; {{t:sampleData}}</span></div></div></section></div>
+</script></div></section></div>
 {{#franja}}<div class="band numbers"><div class="wrap totals">
 <div><strong>{{v:descargas}}</strong> <span>{{t:downloads}}</span> <span class="corte">({{v:corte}})</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
 <div><strong>9</strong> <span>{{t:languages}}</span></div>
