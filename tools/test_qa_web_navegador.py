@@ -116,7 +116,7 @@ class QaWebNavegador(unittest.TestCase):
                 contexto.close()
                 self.assertLessEqual(medidas["desborde"], 0, f"{ruta} a {ancho}px desplaza la página en horizontal")
                 self.assertTrue(all(derecha <= 0 for derecha in medidas["chips"]), f"{ruta} a {ancho}px: un chip sale de la pantalla")
-        contexto, pagina = self.pagina(self.rapido, "/es/", 1366)
+        contexto, pagina = self.pagina(self.rapido, paginas[0], 1366)
         alto = pagina.evaluate("[...document.querySelectorAll('.ruta')].map(e => e.getBoundingClientRect().height)")
         contexto.close()
         self.assertTrue(alto and all(a < 30 for a in alto), "en escritorio el chip debe seguir en una sola línea")

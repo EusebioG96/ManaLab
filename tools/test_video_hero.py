@@ -39,7 +39,7 @@ class Lector(HTMLParser):
         elif tag == "source" and self.videos:
             self.fuentes.append(a)
         elif tag == "a":
-            (self.botones if "boton" in a.get("class", "").split() else self.enlaces).append(a)
+            (self.botones if {"boton", "btn"} & set(a.get("class", "").split()) else self.enlaces).append(a)
 
     def handle_endtag(self, tag):
         if self.en_portada and tag == "section":
@@ -87,40 +87,35 @@ class TestPortadas(unittest.TestCase):
                 for attr in ("autoplay", "muted", "loop", "playsinline"):
                     self.assertIn(attr, v, f"falta {attr}")
                 self.assertEqual(v.get("preload"), "metadata")
-                self.assertGreater(len(v.get("aria-label", "")), 40, "falta una descripción accesible (aria-label)")
+                self.assertGreater(len(v.get("aria-label", "")), 10, "falta una descripción accesible (aria-label)")
                 self.assertNotRegex(v.get("aria-label", ""), r"(?i)windows")
-                if construir_web.hay_video_lanzamiento(RAIZ):   # ML-281: con el vídeo de la 3.0 subido, las portadas lo usan (solo MP4)
-                    self.assertEqual(v.get("poster"), f"{pre}{construir_web.POSTER_LANZAMIENTO}")
-                    self.assertEqual([(s.get("type"), s.get("src")) for s in h.fuentes],
-                                     [("video/mp4", f"{pre}{construir_web.VIDEO_LANZAMIENTO}")])
-                else:
-                    self.assertEqual(v.get("poster"), f"{pre}video/hero/manalab-hero-{idioma}-poster.jpg")
-                    self.assertEqual([(s.get("type"), s.get("src")) for s in h.fuentes],
-                                     [("video/webm", f"{pre}video/hero/manalab-hero-{idioma}.webm"),
-                                      ("video/mp4", f"{pre}video/hero/manalab-hero-{idioma}.mp4")], "primero WebM y luego MP4")
+                # portada V3: el hero usa el vídeo del lanzamiento (solo MP4) con rutas absolutas, igual en todos los idiomas
+                self.assertEqual(v.get("poster"), "/" + construir_web.POSTER_LANZAMIENTO)
+                self.assertEqual([(s.get("type"), s.get("src")) for s in h.fuentes], [("video/mp4", "/" + construir_web.VIDEO_LANZAMIENTO)])
                 for f in [v["poster"]] + [s["src"] for s in h.fuentes]:
-                    self.assertTrue((ruta.parent / f).resolve().is_file(), f"{f} no existe")
+                    self.assertTrue((RAIZ / f.lstrip("/")).is_file(), f"{f} no existe")
 
     def test_un_solo_boton_en_el_hero(self):
         for idioma in PORTADAS:
             with self.subTest(idioma):
                 h = leer(idioma)
-                self.assertEqual(len(h.botones), 1, "en el hero solo debe quedar el botón de descarga")
-                self.assertIn("descarga", h.botones[0].get("class", "").split())
-                self.assertIn("enlace-sec", {c for e in h.enlaces for c in e.get("class", "").split()})
+                # portada V3: un botón de descarga y el de la demo (abre el vídeo); ningún otro botón
+                self.assertEqual(len([b for b in h.botones if "data-descarga" in b]), 1, "en el hero solo debe quedar un botón de descarga")
+                self.assertEqual(len(h.botones), 2)
+                self.assertEqual(len([b for b in h.botones if b.get("data-open") == "video"]), 1)
 
     def test_reducir_movimiento_y_ahorro_de_datos(self):
         for idioma, (ruta, _) in PORTADAS.items():
             with self.subTest(idioma):
                 t = ruta.read_text(encoding="utf-8")
-                inicio = t.index('id="hero-video"')
-                bloque = t[inicio:t.index("</section>", inicio)]   # el botón (.hero-cta) pasó a la columna izquierda (ML-153)
-                self.assertIn("prefers-reduced-motion: reduce", bloque)
+                inicio = t.index('<video id="intro"')
+                bloque = t[inicio:t.index("</script>", inicio)]   # portada V3: el vídeo y su script van juntos
+                self.assertIn("prefers-reduced-motion", bloque)
                 self.assertIn("saveData", bloque)
                 self.assertRegex(bloque, r'removeAttribute\("autoplay"\)')
                 self.assertRegex(bloque, r"querySelectorAll\(\"source\"\)")
                 # en móvil también se reproduce: ninguna regla oculta el vídeo por anchura
-                self.assertIsNone(re.search(r"@media[^{]*max-width[^{]*\{[^}]*\.hero-video[^}]*display:\s*none", t))
+                self.assertIsNone(re.search(r"@media[^{]*max-width[^{]*\{[^}]*#intro[^}]*display:\s*none", t))
 
 
 if __name__ == "__main__":

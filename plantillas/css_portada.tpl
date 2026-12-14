@@ -209,6 +209,7 @@ header .wrap{position:relative}
 html.movil .aviso-version,html.movil .hero .actions .btn[data-a-bloque]{display:none}
 html.movil .hero .actions{margin-top:16px}
 @media(scripting:enabled) and (max-width:767px) and (pointer:coarse){.aviso-version,.hero .actions .btn[data-a-bloque]{display:none}.hero h1+div[data-movil-aqui]:empty{min-height:200px;margin-top:14px}}
+@media(scripting:enabled) and (max-width:480px) and (pointer:coarse){.hero h1+div[data-movil-aqui]:empty{min-height:240px}}
 .dlg-muestra{padding:10px 15px}
 @media(max-width:1210px){header .bar{gap:12px}header .bar>nav{display:none}.menu{display:block}.menu .menu-caja{width:100vw;left:calc(50% - 50vw)}}
 @media(max-width:1160px){.hero .btn{padding:0 10px;font-size:13px}
@@ -249,6 +250,7 @@ small{font-size:10px;letter-spacing:1px}
 .totals:has(>div:only-child){grid-template-columns:1fr}
 strong{font-size:28px}
 h2{font-size:35px}
+.price h2{font-size:31px}
 .cap,.caption,.meta{font-size:10px}
 .caption{gap:6px}.caption span{text-align:right}
 .meta{line-height:1.7}
