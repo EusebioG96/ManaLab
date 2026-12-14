@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ManaLab — 适用于 MTG Arena 和 Magic Online 的免费记牌工具</title>
+<meta content="起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。" name="description"/>
+<link href="https://manalab.es/zh/" rel="canonical"/>
+<link href="https://manalab.es/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/fr/" hreflang="fr" rel="alternate"/>
+<link href="https://manalab.es/de/" hreflang="de" rel="alternate"/>
+<link href="https://manalab.es/it/" hreflang="it" rel="alternate"/>
+<link href="https://manalab.es/ko/" hreflang="ko" rel="alternate"/>
+<link href="https://manalab.es/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://manalab.es/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="ManaLab — 适用于 MTG Arena 和 Magic Online 的免费记牌工具" property="og:title"/>
+<meta content="起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。" property="og:description"/>
+<meta content="https://manalab.es/zh/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="ManaLab — 适用于 MTG Arena 和 Magic Online 的免费记牌工具" name="twitter:title"/>
+<meta content="起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/zh/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/zh/", "inLanguage": "zh-Hans", "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/zh/", "description": "起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "{{VERSION}}", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/zh/#app", "isPartOf": {"@id": "https://manalab.es/zh/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/zh/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "真的免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "对局记录、回放、轮抽复盘、统计和教练工具都免费。只有可选的 AI 分析收费。"}}, {"@type": "Question", "name": "需要账户吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。无需注册或提供邮箱就能记录对局。"}}, {"@type": "Question", "name": "支持 Magic Online 吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。ManaLab 读取游戏生成的文件。回合阶段等推算出的信息在回放中会用 ≈ 标出。"}}, {"@type": "Question", "name": "数据存在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "对局记录保存在电脑上。使用 AI 分析时会发送所选对局的数据。其他联网功能请参阅 隐私政策 。"}}, {"@type": "Question", "name": "怎样验证下载的文件？", "acceptedAnswer": {"@type": "Answer", "text": "打开 ZIP 前，请先阅读 验证指南 (EN) 和版本说明。"}}, {"@type": "Question", "name": "支持 Mac 或 Linux 吗？", "acceptedAnswer": {"@type": "Answer", "text": "目前只支持 Windows 10 和 11。"}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/video/manalab-3.0-poster.jpg"><style>{{> css_portada}}</style></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="/zh/"><img src="/img/logo-claro.png" width="37" height="37" alt="">ManaLab</a>
+<nav id="nav" aria-label="菜单"><a href="#funciones">功能</a><a href="#empezar">使用方法</a><a href="#mtgo">MTGO</a><a href="#preguntas">常见问题</a><a href="/learn/" hreflang="en">攻略 ↗</a></nav>
+<details class="idiomas"><summary aria-label="语言: ZH">ZH</summary><ul>
+<li><a href="/" hreflang="en" lang="en">English</a></li>
+<li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+<li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+<li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li>
+</ul></details>
+<a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:cabecera}}" data-goatcounter-title="{{EVENTO:descarga:cabecera}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a>
+<details class="menu"><summary aria-label="菜单" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div class="menu-caja"><nav aria-label="菜单"><a href="#funciones">功能</a><a href="#empezar">使用方法</a><a href="#mtgo">MTGO</a><a href="#preguntas">常见问题</a><a href="/learn/" hreflang="en">攻略 ↗</a></nav></div></details></div></header>
+
+<main id="inicio"><div class="sky">
+<section class="wrap hero portada"><div><small>适用于 MTG Arena 和 Magic Online 的免费记牌工具</small>
+<h1>每打一局，<br><em>就多学<br>一招。</em></h1>
+<div data-movil-aqui></div>
+<p class="lead">起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。</p>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载 ManaLab</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="15 秒了解 ManaLab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>观看 15 秒演示</a></div>
+{{CITA_SALVATTO}}
+<div class="meta"><span>Windows 10 和 11 · ZIP 便携版 · 无需注册</span> · <span>版本 <span data-version>{{VERSION}}</span></span> · <a href="/safety/" hreflang="en">验证下载文件 (EN)</a></div><button class="copy" type="button" data-copiar data-copiado="链接已复制" data-texto-copia="复制链接">复制电脑端下载链接</button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>应用界面</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="15 秒了解 ManaLab" aria-label="放大演示"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="metadata" autoplay muted playsinline loop aria-label="15 秒了解 ManaLab"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+<script>
+(function () {
+  /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
+  var v = document.getElementById("intro"), t = document.getElementById("toggle");
+  if (!v || !t) return;
+  var c = navigator.connection || {}, fuentes = null;
+  function etiqueta() { t.textContent = v.paused ? t.getAttribute("data-play") : t.getAttribute("data-pause"); }
+  function sinReproducir() {
+    v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none";
+    fuentes = Array.prototype.map.call(v.querySelectorAll("source"), function (s) { s.remove(); return s; });
+    v.load();
+  }
+  function arrancar() {
+    if (fuentes) { fuentes.forEach(function (s) { v.appendChild(s); }); fuentes = null; v.preload = "auto"; v.load(); }
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }
+  var quieto = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || c.saveData === true;
+  var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+  if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
+  if (telefono) sinReproducir();
+  t.hidden = false; etiqueta();
+  v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
+  t.addEventListener("click", arrancar);
+  v.addEventListener("click", arrancar);
+})();
+</script></div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 播放" data-pause="Ⅱ 暂停">Ⅱ 暂停</button><span>15 秒演示 &nbsp; / &nbsp; 示例数据</span></div></div></section></div>
+<div class="band numbers"><div class="wrap totals">
+<div><strong>515</strong> <span>ZIP 下载次数</span> <span class="corte">(截至2026年12月14日)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
+<div><strong>9</strong> <span>支持的语言</span></div>
+</div></div>
+{{HUECO_MDN}}
+<section class="wrap center" id="funciones"><h2>回顾昨晚的对局</h2><p>以前要边打边记的细节，ManaLab 都替你记下来了。</p><div class="grid">
+<article><a class="frame" href="/video/funciones/03-opening-hand-mulligans.mp4" data-open="video" data-titulo="起手与再调度"><img src="/video/funciones/03-opening-hand-mulligans.jpg" width="1280" height="720" loading="lazy" alt="起手与再调度"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>01 &nbsp; / &nbsp; 再调度</small><h3>第二局我留了什么起手？</h3><p>对照最初的七张牌和最后留下的手牌，看看再调度之后的胜率。</p></article>
+<article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="对阵统计"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="对阵统计"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>02 &nbsp; / &nbsp; 统计</small><h3>我打底密尔胜率怎么样？</h3><p>先看看这套牌对阵底密尔的战绩。只看后手的对局，结果又如何？</p></article>
+<article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="逐回合回放"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="逐回合回放"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>03 &nbsp; / &nbsp; 回放</small><h3>那张去除是不是交早了？</h3><p>往后看一个回合，看看对手接着出了什么牌。把这一手标出来，下次和牌友一起复盘。</p></article></div><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:funciones}}" data-goatcounter-title="{{EVENTO:descarga:funciones}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费开始记录</a></section>
+<div class="band">
+<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="Arena 与 MTGO 的统一面板"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="Arena 与 MTGO 的统一面板"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>两个平台都玩？</h2><p>Magic Online 的联赛和昨晚的 Arena 对局都在同一份记录里。找联赛时，认准旁边的 MTGO 标记就行。</p><p><b>Arena</b> · 开启一次详细日志即可。<br><b>MTGO</b> · 无需额外设置。</p><a href="/magic-online/" hreflang="en">查看 MTGO 记录内容 (EN) →</a></div></section></div>
+
+<section class="wrap split reverse" id="draft"><div><small>Arena 轮抽</small><h2>那一包里还有什么？</h2><p>回到你决定换色的那一抓，看看当时传走了什么牌，再看哪些牌进了最终的 40 张。</p><a href="/mtg-arena-draft-tracker/" hreflang="en">查看轮抽记录 (EN) →</a></div><a class="frame" href="/img/guias/draft_packs_picks_en.webp" data-open="imagen" data-titulo="第二包第二抓"><img src="/img/guias/draft_packs_picks_en.webp" width="1696" height="800" loading="lazy" alt="第二包第二抓"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a></section>
+<div class="band">
+<section class="wrap center" id="empezar"><div id="descargar"><small>快速上手</small><h2>开始匹配前</h2></div><div class="grid steps">
+
+<article><em>01</em><h3>下载 ManaLab</h3><p>在 Windows 10 或 11 上解压 ZIP，打开 ManaLab.exe。无需注册。</p></article>
+
+<article><em>02</em><h3>设置游戏</h3><p>在 Arena 的“选项 → 账户”中开启<a href="/detailed-logs/" hreflang="en">详细日志 (EN)</a>。Magic Online 可以直接开始。</p></article>
+
+<article><em>03</em><h3>打完再复盘</h3><p>开始记录后，保持 ManaLab 运行。比赛结束时，结果就会出现在首页。</p></article></div>
+<p class="paso-descarga"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:descargar}}" data-goatcounter-title="{{EVENTO:descarga:descargar}}" id="enlace-descarga" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载 ManaLab</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">复制电脑端下载链接</h4>
+<p><button class="btn" data-compartir data-copiado="链接已复制" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/zh/" type="button"><span>复制链接</span></button></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">免费下载 ManaLab</a></p>
+</div></template>
+<p class="meta"><a href="/guia/guia_manalab_zh.html" hreflang="zh-Hans">入门指南</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">验证下载文件 (EN)</a></p></section></div>
+
+<section class="wrap split price" id="ia"><div><small>可选的 AI 分析</small><h2>输掉的那局，还有别的打法吗？</h2><p>把这局发给 AI，看看还有哪些选择。自己看回放始终免费。</p></div><div class="plans">
+<article><h3>ManaLab</h3><em>$0</em> 永久免费<p>对局记录、统计、回放、轮抽和教练工具。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a></article>
+<article><h3>ManaLab + AI</h3><em>$6</em> / 月<p>全部免费功能，另含每天最多 30 次 AI 分析。</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-zh" texto="了解 AI 分析 ↗" pronto="了解 AI 分析"}}</article></div></section>
+{{HUECO_MDN}}
+<section class="wrap" id="preguntas"><small>常见问题</small><h2>下载前常见问题</h2>
+<div class="preguntas">
+<details><summary>真的免费吗？</summary><p>对局记录、回放、轮抽复盘、统计和教练工具都免费。只有可选的 AI 分析收费。</p></details>
+<details><summary>需要账户吗？</summary><p>不需要。无需注册或提供邮箱就能记录对局。</p></details>
+<details id="magic-online"><summary>支持 Magic Online 吗？</summary><p>支持。ManaLab 读取游戏生成的文件。回合阶段等推算出的信息在回放中会用 ≈ 标出。</p></details>
+<details><summary>数据存在哪里？</summary><p>对局记录保存在电脑上。使用 AI 分析时会发送所选对局的数据。其他联网功能请参阅<a href="/privacy/">隐私政策</a>。</p></details>
+<details><summary>怎样验证下载的文件？</summary><p>打开 ZIP 前，请先阅读<a href="/safety/" hreflang="en">验证指南 (EN)</a>和版本说明。</p></details>
+<details><summary>支持 Mac 或 Linux 吗？</summary><p>目前只支持 Windows 10 和 11。</p></details>
+</div>
+</section>
+
+<section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>从下一场开始记录。</h2><p>开打前先打开 ManaLab，记录就保存在你的电脑上。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载 ManaLab</a><div class="meta">永久免费 · Windows 10 和 11 · 支持 9 种语言</div><button class="copy" type="button" data-copiar data-copiado="链接已复制" data-texto-copia="复制链接">复制电脑端下载链接</button></div></section>
+</main>
+
+<footer>
+<div class="envoltura">
+<div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>{{VERSION}}</span></span>
+<a href="/learn/" hreflang="en">攻略 (EN)</a>
+<a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener" target="_blank">Meta list</a>
+<a data-manual href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-manual-en.pdf" rel="noopener">User manual (PDF, English)</a>
+<a href="/novedades/" hreflang="en">更新日志 (EN)</a>
+<a href="/magic-online/">Magic Online tracker</a>
+<a href="/detailed-logs/">How to enable detailed logs</a>
+<a href="/overlay/">Overlay and deck tracker</a>
+<a href="/coaches/" hreflang="en">教练专区 (EN)</a>
+<a href="#preguntas">常见问题</a>
+<a href="/privacy/">隐私</a>
+<a href="/safety/" hreflang="en">安全说明 (EN)</a>
+<a href="/#contacto" hreflang="en">联系我们 (EN)</a>
+<a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
+<nav class="fila guias" aria-label="入门指南"><b>入门指南</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
+<nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtg-arena-draft-tracker/">MTG Arena draft tracker</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a></nav>
+<p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC. 环境数据来自 MTGGoldfish，卡牌数据来自 Scryfall。</p>
+</div>
+</footer>
+
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="关闭" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">示例数据</div></dialog>
+
+<script defer src="/descarga.js"></script>
+<script defer src="/portada.js"></script>
+<script defer src="/origen.js"></script>
+<script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

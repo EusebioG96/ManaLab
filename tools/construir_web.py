@@ -32,6 +32,7 @@ from actualizar_sitemap import actualizar as actualizar_lastmod  # noqa: E402
 from construir_accesibilidad import aplicar_saltar_contenido, aplicar_script_menu  # noqa: E402
 from construir_learn import aplicar_learn  # noqa: E402
 from construir_mdn import aplicar_mdn  # noqa: E402
+import construir_portada  # noqa: E402
 from datos_estructurados import aplicar_datos_estructurados  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -61,7 +62,7 @@ _PARAMETRO = re.compile(r'(\w+)="([^"]*)"')
 # {{EVENTO:tipo}} o {{EVENTO:tipo:posicion}}: nombre del evento de GoatCounter de un botón (ML-280).
 # Esquema único: <tipo>-<pagina>-<idioma>[-<posicion>]; página e idioma salen de la ruta de la página que se genera.
 TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa")
-IDIOMAS_RUTA = ("es", "pt", "ja")  # carpetas de idioma; el resto de rutas son inglés
+IDIOMAS_RUTA = ("es", "pt", "ja", "fr", "de", "it", "ko", "zh")  # carpetas de idioma; el resto de rutas son inglés
 _EVENTO = re.compile(r"\{\{EVENTO:([a-z-]+)(?::([a-z0-9]+))?\}\}")
 _PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado": "logs", "aprender": "learn"}  # lo demás: su carpeta
 
@@ -436,7 +437,8 @@ def aplicar_capturas_idioma(pagina: str, relativa: Path, raiz: Path) -> str:
 def listar_paginas(raiz: Path) -> list[Path]:
     """Rutas (relativas a la raíz) de los .html que se generan, ordenadas."""
     base = raiz / CARPETA_PLANTILLAS / CARPETA_PAGINAS
-    return sorted(p.relative_to(base).with_suffix(".html") for p in base.rglob("*" + SUFIJO_PAGINA))
+    en_disco = {p.relative_to(base).with_suffix(".html") for p in base.rglob("*" + SUFIJO_PAGINA)}
+    return sorted(en_disco | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
 
 
 def construir(raiz: Path, destino: Path) -> list[Path]:
@@ -447,9 +449,12 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     carpeta = raiz / CARPETA_PLANTILLAS
     version = leer_version(raiz)
     enlaces = leer_enlaces(raiz)
+    portadas = construir_portada.generar(raiz)
     escritas = []
     for relativa in listar_paginas(raiz):
-        fuente = _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
+        # las nueve portadas salen de plantillas/portada/ (tools/construir_portada.py), no de lo que haya en disco
+        en_memoria = portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
+        fuente = en_memoria if en_memoria is not None else _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
         pagina = aplicar_correo(aplicar_enlaces(expandida, enlaces), relativa)
         pagina = aplicar_fecha_blog(pagina, relativa)   # ML-345: fecha única del blog
@@ -509,7 +514,12 @@ def principal(argumentos: list[str] | None = None) -> int:
             distintas = paginas_distintas(RAIZ, Path(temporal))
         for relativa in distintas:
             print(f"desactualizada: {relativa.as_posix()}")
-        return 1 if distintas else 0
+        pendientes = construir_portada.distintas(RAIZ)
+        for ruta in pendientes:
+            print(f"desactualizada: {ruta.as_posix()}")
+        return 1 if distintas or pendientes else 0
+    if opciones.salida is None:
+        construir_portada.escribir(RAIZ)   # las .pagina de las nueve portadas salen de plantillas/portada/
     escritas = construir(RAIZ, opciones.salida or RAIZ)
     print(f"{len(escritas)} páginas generadas")
     if opciones.salida is None:

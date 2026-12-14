@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ManaLab — MTG 아레나와 Magic Online 무료 트래커</title>
+<meta content="첫 손과 멀리건, 승패를 ManaLab이 자동으로 기록해요. 경기가 끝나면 자꾸 마음에 걸리는 그 턴으로 돌아가 보세요." name="description"/>
+<link href="https://manalab.es/ko/" rel="canonical"/>
+<link href="https://manalab.es/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/fr/" hreflang="fr" rel="alternate"/>
+<link href="https://manalab.es/de/" hreflang="de" rel="alternate"/>
+<link href="https://manalab.es/it/" hreflang="it" rel="alternate"/>
+<link href="https://manalab.es/ko/" hreflang="ko" rel="alternate"/>
+<link href="https://manalab.es/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://manalab.es/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ko_KR" property="og:locale"/>
+<meta content="ManaLab — MTG 아레나와 Magic Online 무료 트래커" property="og:title"/>
+<meta content="첫 손과 멀리건, 승패를 ManaLab이 자동으로 기록해요. 경기가 끝나면 자꾸 마음에 걸리는 그 턴으로 돌아가 보세요." property="og:description"/>
+<meta content="https://manalab.es/ko/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="ManaLab — MTG 아레나와 Magic Online 무료 트래커" name="twitter:title"/>
+<meta content="첫 손과 멀리건, 승패를 ManaLab이 자동으로 기록해요. 경기가 끝나면 자꾸 마음에 걸리는 그 턴으로 돌아가 보세요." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/ko/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/ko/", "inLanguage": "ko", "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/ko/", "description": "첫 손과 멀리건, 승패를 ManaLab이 자동으로 기록해요. 경기가 끝나면 자꾸 마음에 걸리는 그 턴으로 돌아가 보세요.", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "{{VERSION}}", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/ko/#app", "isPartOf": {"@id": "https://manalab.es/ko/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/ko/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 기록, 리플레이, 드래프트 복기, 통계와 코칭 도구는 무료예요. 선택 사항인 AI 분석만 유료예요."}}, {"@type": "Question", "name": "계정이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 가입이나 이메일 주소 없이 경기를 기록할 수 있어요."}}, {"@type": "Question", "name": "Magic Online에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 게임이 생성하는 파일을 읽어요. 턴 단계 등 추정한 정보는 리플레이에 ≈ 기호로 표시돼요."}}, {"@type": "Question", "name": "데이터는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기록은 내 PC에 남아요. AI 분석을 요청하면 선택한 게임의 데이터가 전송돼요. 그 밖의 통신은 개인정보 처리방침 을 확인하세요."}}, {"@type": "Question", "name": "다운로드한 파일은 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "ZIP을 열기 전에 파일 확인 가이드 (EN) 와 릴리스 정보를 확인하세요."}}, {"@type": "Question", "name": "Mac이나 Linux에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "현재는 Windows 10과 11만 지원해요."}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/video/manalab-3.0-poster.jpg"><style>{{> css_portada}}</style></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="/ko/"><img src="/img/logo-claro.png" width="37" height="37" alt="">ManaLab</a>
+<nav id="nav" aria-label="메뉴"><a href="#funciones">기능</a><a href="#empezar">시작하기</a><a href="#mtgo">MTGO</a><a href="#preguntas">자주 묻는 질문</a><a href="/learn/" hreflang="en">가이드 ↗</a></nav>
+<details class="idiomas"><summary aria-label="언어: KO">KO</summary><ul>
+<li><a href="/" hreflang="en" lang="en">English</a></li>
+<li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+<li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+<li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="/ko/" hreflang="ko" lang="ko" aria-current="true">한국어</a></li>
+<li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+</ul></details>
+<a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:cabecera}}" data-goatcounter-title="{{EVENTO:descarga:cabecera}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>무료 다운로드</a>
+<details class="menu"><summary aria-label="메뉴" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div class="menu-caja"><nav aria-label="메뉴"><a href="#funciones">기능</a><a href="#empezar">시작하기</a><a href="#mtgo">MTGO</a><a href="#preguntas">자주 묻는 질문</a><a href="/learn/" hreflang="en">가이드 ↗</a></nav></div></details></div></header>
+
+<main id="inicio"><div class="sky">
+<section class="wrap hero portada"><div><small>MTG 아레나와 Magic Online 무료 트래커</small>
+<h1>한 판씩,<br><em>더 나은<br>플레이로.</em></h1>
+<div data-movil-aqui></div>
+<p class="lead">첫 손과 멀리건, 승패를 ManaLab이 자동으로 기록해요. 경기가 끝나면 자꾸 마음에 걸리는 그 턴으로 돌아가 보세요.</p>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab 무료 다운로드</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="15초로 보는 ManaLab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>15초 영상 보기</a></div>
+{{CITA_SALVATTO}}
+<div class="meta"><span>Windows 10 및 11 · ZIP 버전 · 가입 불필요</span> · <span>버전 <span data-version>{{VERSION}}</span></span> · <a href="/safety/" hreflang="en">파일 확인 방법 (EN)</a></div><button class="copy" type="button" data-copiar data-copiado="링크 복사 완료" data-texto-copia="링크 복사">PC용 다운로드 링크 복사</button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>실제 화면</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="15초로 보는 ManaLab" aria-label="영상 확대"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="metadata" autoplay muted playsinline loop aria-label="15초로 보는 ManaLab"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+<script>
+(function () {
+  /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
+  var v = document.getElementById("intro"), t = document.getElementById("toggle");
+  if (!v || !t) return;
+  var c = navigator.connection || {}, fuentes = null;
+  function etiqueta() { t.textContent = v.paused ? t.getAttribute("data-play") : t.getAttribute("data-pause"); }
+  function sinReproducir() {
+    v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none";
+    fuentes = Array.prototype.map.call(v.querySelectorAll("source"), function (s) { s.remove(); return s; });
+    v.load();
+  }
+  function arrancar() {
+    if (fuentes) { fuentes.forEach(function (s) { v.appendChild(s); }); fuentes = null; v.preload = "auto"; v.load(); }
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }
+  var quieto = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || c.saveData === true;
+  var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+  if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
+  if (telefono) sinReproducir();
+  t.hidden = false; etiqueta();
+  v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
+  t.addEventListener("click", arrancar);
+  v.addEventListener("click", arrancar);
+})();
+</script></div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 재생" data-pause="Ⅱ 일시 정지">Ⅱ 일시 정지</button><span>15초 영상 &nbsp; / &nbsp; 예시 데이터</span></div></div></section></div>
+<div class="band numbers"><div class="wrap totals">
+<div><strong>515</strong> <span>ZIP 다운로드</span> <span class="corte">(2026년 12월 14일 기준)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
+<div><strong>9</strong> <span>지원 언어</span></div>
+</div></div>
+{{HUECO_MDN}}
+<section class="wrap center" id="funciones"><h2>어젯밤 경기를 다시 볼까요?</h2><p>플레이하면서 일일이 적지 않아도 ManaLab이 기록해 둬요.</p><div class="grid">
+<article><a class="frame" href="/video/funciones/03-opening-hand-mulligans.mp4" data-open="video" data-titulo="첫 손과 멀리건"><img src="/video/funciones/03-opening-hand-mulligans.jpg" width="1280" height="720" loading="lazy" alt="첫 손과 멀리건"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>01 &nbsp; / &nbsp; 멀리건</small><h3>두 번째 게임에서 어떤 손을 킵했더라?</h3><p>처음 받은 일곱 장과 킵한 손을 비교하고 멀리건 후 승률도 확인해 보세요.</p></article>
+<article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="매치업별 전적"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="매치업별 전적"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>02 &nbsp; / &nbsp; 통계</small><h3>디미르 상대로 얼마나 이겼지?</h3><p>이 덱으로 디미르를 만났을 때의 전적을 확인해 보세요. 후공인 게임만 보면 결과가 어떻게 달라질까요?</p></article>
+<article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="턴별 리플레이"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="턴별 리플레이"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>03 &nbsp; / &nbsp; 리플레이</small><h3>제거기를 너무 일찍 썼나?</h3><p>한 턴 넘겨서 상대가 다음에 뭘 냈는지 살펴보세요. 연습 상대와 얘기하고 싶은 장면은 표시해 둘 수 있어요.</p></article></div><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:funciones}}" data-goatcounter-title="{{EVENTO:descarga:funciones}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>무료로 기록하기</a></section>
+<div class="band">
+<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="아레나와 MTGO 통합 화면"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="아레나와 MTGO 통합 화면"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>두 곳에서 다 플레이하세요?</h2><p>Magic Online 리그와 어젯밤 아레나 경기가 한 목록에 나와요. 리그 경기 옆에는 MTGO 표시가 붙어요.</p><p><b>Arena</b> · 상세 로그를 한 번만 켜 주세요.<br><b>MTGO</b> · 따로 설정할 필요가 없어요.</p><a href="/magic-online/" hreflang="en">MTGO에서 기록되는 내용 (EN) →</a></div></section></div>
+
+<section class="wrap split reverse" id="draft"><div><small>아레나 드래프트</small><h2>그 팩에 또 뭐가 있었지?</h2><p>색을 바꾼 순간으로 돌아가 어떤 카드를 넘겼는지 확인하세요. 고른 카드 중 최종 40장에 무엇이 남았는지도 볼 수 있어요.</p><a href="/mtg-arena-draft-tracker/" hreflang="en">드래프트 돌아보기 (EN) →</a></div><a class="frame" href="/img/guias/draft_packs_picks_en.webp" data-open="imagen" data-titulo="두 번째 팩 두 번째 픽"><img src="/img/guias/draft_packs_picks_en.webp" width="1696" height="800" loading="lazy" alt="두 번째 팩 두 번째 픽"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a></section>
+<div class="band">
+<section class="wrap center" id="empezar"><div id="descargar"><small>시작하기</small><h2>매칭을 누르기 전에</h2></div><div class="grid steps">
+
+<article><em>01</em><h3>다운로드</h3><p>Windows 10 또는 11에서 ZIP 압축을 풀고 ManaLab.exe를 실행하세요. 가입은 필요 없어요.</p></article>
+
+<article><em>02</em><h3>게임 설정</h3><p>아레나의 옵션 → 계정에서<a href="/detailed-logs/" hreflang="en">상세 로그 (EN)</a>를 켜세요. Magic Online은 바로 시작할 수 있어요.</p></article>
+
+<article><em>03</em><h3>플레이하고 복기하기</h3><p>기록을 시작하고 ManaLab을 켜 둔 채 플레이하세요. 경기가 끝나면 대시보드에 결과가 떠요.</p></article></div>
+<p class="paso-descarga"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:descargar}}" data-goatcounter-title="{{EVENTO:descarga:descargar}}" id="enlace-descarga" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab 무료 다운로드</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">PC용 다운로드 링크 복사</h4>
+<p><button class="btn" data-compartir data-copiado="링크 복사 완료" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ko/" type="button"><span>링크 복사</span></button></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">ManaLab 무료 다운로드</a></p>
+</div></template>
+<p class="meta"><a href="/guia/guia_manalab_ko.html" hreflang="ko">시작 가이드</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">파일 확인 방법 (EN)</a></p></section></div>
+
+<section class="wrap split price" id="ia"><div><small>선택 사항 · AI 분석</small><h2>다른 수가 있었을까요?</h2><p>진 게임을 AI에 보내 다른 플레이를 제안받을 수 있어요. 직접 리플레이를 보는 건 언제나 무료예요.</p></div><div class="plans">
+<article><h3>ManaLab</h3><em>$0</em> 계속 무료<p>경기 기록, 통계, 리플레이, 드래프트, 코칭 도구.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>무료 다운로드</a></article>
+<article><h3>ManaLab + AI</h3><em>$6</em> / 월<p>무료 기능 전체와 하루 최대 30회 AI 분석.</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-ko" texto="AI 분석 알아보기 ↗" pronto="AI 분석 알아보기"}}</article></div></section>
+{{HUECO_MDN}}
+<section class="wrap" id="preguntas"><small>자주 묻는 질문</small><h2>다운로드하기 전에</h2>
+<div class="preguntas">
+<details><summary>정말 무료인가요?</summary><p>네. 기록, 리플레이, 드래프트 복기, 통계와 코칭 도구는 무료예요. 선택 사항인 AI 분석만 유료예요.</p></details>
+<details><summary>계정이 필요한가요?</summary><p>아니요. 가입이나 이메일 주소 없이 경기를 기록할 수 있어요.</p></details>
+<details id="magic-online"><summary>Magic Online에서도 되나요?</summary><p>네. 게임이 생성하는 파일을 읽어요. 턴 단계 등 추정한 정보는 리플레이에 ≈ 기호로 표시돼요.</p></details>
+<details><summary>데이터는 어디에 저장되나요?</summary><p>기록은 내 PC에 남아요. AI 분석을 요청하면 선택한 게임의 데이터가 전송돼요. 그 밖의 통신은<a href="/privacy/">개인정보 처리방침</a>을 확인하세요.</p></details>
+<details><summary>다운로드한 파일은 어떻게 확인하나요?</summary><p>ZIP을 열기 전에<a href="/safety/" hreflang="en">파일 확인 가이드 (EN)</a>와 릴리스 정보를 확인하세요.</p></details>
+<details><summary>Mac이나 Linux에서도 쓸 수 있나요?</summary><p>현재는 Windows 10과 11만 지원해요.</p></details>
+</div>
+</section>
+
+<section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>다음 경기부터 기록해 보세요.</h2><p>플레이 전에 ManaLab을 켜세요. 기록은 내 PC에 남아요.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab 무료 다운로드</a><div class="meta">계속 무료 · Windows 10 및 11 · 9개 언어 지원</div><button class="copy" type="button" data-copiar data-copiado="링크 복사 완료" data-texto-copia="링크 복사">PC용 다운로드 링크 복사</button></div></section>
+</main>
+
+<footer>
+<div class="envoltura">
+<div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>{{VERSION}}</span></span>
+<a href="/learn/" hreflang="en">가이드 (EN)</a>
+<a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener" target="_blank">Meta list</a>
+<a data-manual href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-manual-en.pdf" rel="noopener">User manual (PDF, English)</a>
+<a href="/novedades/" hreflang="en">업데이트 (EN)</a>
+<a href="/magic-online/">Magic Online tracker</a>
+<a href="/detailed-logs/">How to enable detailed logs</a>
+<a href="/overlay/">Overlay and deck tracker</a>
+<a href="/coaches/" hreflang="en">코치용 (EN)</a>
+<a href="#preguntas">자주 묻는 질문</a>
+<a href="/privacy/">개인정보</a>
+<a href="/safety/" hreflang="en">안전 정보 (EN)</a>
+<a href="/#contacto" hreflang="en">문의 (EN)</a>
+<a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
+<nav class="fila guias" aria-label="시작 가이드"><b>시작 가이드</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
+<nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtg-arena-draft-tracker/">MTG Arena draft tracker</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a></nav>
+<p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC. 메타 정보 제공 MTGGoldfish. 카드 정보 제공 Scryfall.</p>
+</div>
+</footer>
+
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="닫기" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">예시 데이터</div></dialog>
+
+<script defer src="/descarga.js"></script>
+<script defer src="/portada.js"></script>
+<script defer src="/origen.js"></script>
+<script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

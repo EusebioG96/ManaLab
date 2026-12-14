@@ -1,0 +1,13 @@
+{
+ "title": "ManaLab: tracker grátis para MTG Arena e Magic Online",
+ "description": "ManaLab é um tracker grátis que registra sozinho suas partidas de MTG Arena e Magic Online: mãos iniciais, mulligans, deck do oponente e winrate por matchup.",
+ "og_locale": "pt_BR",
+ "og_image_alt": "Painel do ManaLab com a sessão de hoje, a sequência de vitórias e uma partida em andamento",
+ "app_subcategory": "Tracker de partidas para MTG Arena e Magic Online",
+ "screenshot": [
+  "https://manalab.es/img/v22_repeticion.jpg",
+  "https://manalab.es/img/en_panel.jpg",
+  "https://manalab.es/img/en_partida.jpg",
+  "https://manalab.es/img/en_estadisticas.jpg"
+ ]
+}
