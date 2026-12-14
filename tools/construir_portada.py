@@ -127,7 +127,7 @@ def _txt(valor: str) -> str:
 
 
 def _attr(valor: str) -> str:
-    return html.escape(valor, quote=True)
+    return html.escape(valor, quote=True).replace("&#x27;", "'")   # los atributos van entre comillas dobles
 
 
 _BLOQUE = re.compile(r"\{\{([#^])(\w+)\}\}(.*?)\{\{/\2\}\}", re.S)
@@ -239,7 +239,7 @@ def _html_preguntas(items: list[tuple[str, str, str]]) -> str:
 
 
 def _texto_plano(fragmento: str) -> str:
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragmento)).split())
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragmento.replace("</p>", "</p> "))).split())
 
 
 def _pie(raiz: Path, codigo: str, t: dict) -> str:
@@ -319,7 +319,8 @@ def _cabecera_actual(raiz: Path, codigo: str, t: dict) -> dict:
     ruta = raiz / CARPETA / "actuales" / codigo / "cabecera.json"
     if ruta.is_file():
         return json.loads(_leer(ruta))
-    return {"title": f"ManaLab — {t['category']}", "description": t["lead"], "og_image_alt": "",
+    alt = raiz / CARPETA / "actuales" / codigo / "og_image_alt.txt"   # el texto alternativo que ya tiene la guía de ese idioma
+    return {"title": f"ManaLab — {t['category']}", "description": t["lead"], "og_image_alt": _leer(alt).strip() if alt.is_file() else t["mtgoAlt"],
             "app_subcategory": "MTG Arena and Magic Online match tracker",
             "screenshot": [SITIO + "/img/v22_repeticion.jpg", SITIO + "/img/en_panel.jpg", SITIO + "/img/en_partida.jpg", SITIO + "/img/en_estadisticas.jpg"]}
 
@@ -387,7 +388,7 @@ def construir_pagina(raiz: Path, codigo: str) -> str:
         "nota_descarga": nota, "bloque_movil": movil, "smartscreen": smart, "codigo_guia": codigo, "html_lang": d["html"],
         "suscripcion_ia": _suscripcion_ia(raiz, codigo, t), "apoyo": apoyo,
         "preguntas": '<div class="preguntas">\n' + _html_preguntas(items) + "</div>\n",
-        "enlaces_extra": _actual(raiz, codigo, "enlaces_extra.frag"),
+        "enlaces_extra": _actual(raiz, codigo, "enlaces_extra.frag"), "enlaces_empezar": _actual(raiz, codigo, "enlaces_empezar.frag"),
         "contacto": contacto, "pie": _pie(raiz, codigo, t),
     }
     banderas = {"franja": descargas is not None, "apoyo": bool(apoyo), "formulario": bool(contacto)}

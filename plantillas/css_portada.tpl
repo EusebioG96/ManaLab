@@ -1,9 +1,9 @@
 {{> css_fuentes}}
-/* Portada V3 (maqueta aprobada: style.css + local.css). Paleta: fondo #0d100f, paneles #111513, texto #ece6d6, acento #e2b45c.
+/* Portada V3 (diseño aprobado). Paleta: fondo #0d100f, paneles #111513, texto #ece6d6, acento #e2b45c.
    Marcellus en titulares, Geist en texto y Geist Mono en etiquetas; japonés, coreano y chino, con fuentes del sistema. */
 :root{color-scheme:dark;--gold:#e2b45c;--paper:#ece6d6;--line:#ece6d625;--muted:#b9b2a1;
 --fondo:#0d100f;--fondo2:#111513;--panel:#141917;--panel2:#1b211e;--linea:#ece6d625;--linea2:#ece6d651;--texto:#ece6d6;--texto2:#b9b2a1;--apagado:#9a9484;--oro:#e2b45c;
---f-display:"Marcellus","Marcellus Reserva",Georgia,"Times New Roman",serif;--f-texto:"Geist","Geist Reserva","Segoe UI",system-ui,-apple-system,sans-serif;--f-mono:"Geist Mono","Geist Mono Reserva",ui-monospace,"Cascadia Mono",Consolas,monospace}
+--f-display:"Marcellus", "Marcellus Reserva",Georgia,"Times New Roman",serif;--f-texto:"Geist", "Geist Reserva","Segoe UI",system-ui,-apple-system,sans-serif;--f-mono:"Geist Mono", "Geist Mono Reserva",ui-monospace,"Cascadia Mono",Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{margin:0;background:#0d100f;color:var(--paper);font:16px/1.6 var(--f-texto)}
@@ -106,6 +106,10 @@ h1{font-size:clamp(48px,4.65vw,67px);line-height:1.09;letter-spacing:-.036em}
 .totals:has(>div:only-child){grid-template-columns:1fr}
 strong{font:36px var(--f-display);color:var(--paper)}
 .totals a{font:12px var(--f-mono);color:var(--gold)}
+.totals a{display:inline-flex;align-items:center;min-height:24px}
+.brand{min-height:44px}
+.meta a{display:inline-flex;align-items:center;min-height:24px}
+.cap button{display:grid;place-items:center;min-width:28px;min-height:28px;margin:-6px -6px -6px 0}
 .totals .corte{font:12px var(--f-mono)}
 #funciones{text-align:left;padding-block:70px}
 #funciones>.btn{display:none}
@@ -163,6 +167,7 @@ header .wrap{position:relative}
 .ruta{font:13px var(--f-mono);background:#1b211e;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--paper);white-space:nowrap}
 @media(max-width:640px){html:not([lang="ja"]) .ruta{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:baseline}}
 .enlaces-extra p{margin:6px 0}
+.enlaces-extra a{display:inline-block;padding:3px 0;min-height:24px}
 .pronto{color:var(--muted);font-size:16px}
 .apoyo{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;background:#141917;border:1px solid var(--linea2);border-radius:8px;padding:34px}
 .apoyo h3{font-size:clamp(26px,3vw,34px);line-height:1.12;margin:12px 0}

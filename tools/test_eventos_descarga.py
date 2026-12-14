@@ -24,7 +24,7 @@ NO_PUBLICADO = {".git", "plantillas", "docs", "tools"}  # lo publicado es el HTM
 TIPOS = ("descarga", "descarga-movil", "compartir-movil")
 PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history")
 IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
-POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "final", "arriba", "abajo")
+POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "ia", "final", "arriba", "abajo")
 PATRON = re.compile(
     r"(?P<tipo>%s)-(?P<pagina>%s)-(?P<idioma>%s)(?:-(?P<posicion>%s))?" % (
         "|".join(TIPOS), "|".join(PAGINAS), "|".join(IDIOMAS), "|".join(POSICIONES)))

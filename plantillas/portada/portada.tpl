@@ -66,7 +66,8 @@
 
 <article><em>03</em><h3>{{t:step3}}</h3><p>{{t:step3Text}}</p></article></div>
 <p class="paso-descarga"><a class="btn" href="{{v:zip}}" download data-descarga data-goatcounter-click="{{EVENTO:descarga:descargar}}" data-goatcounter-title="{{EVENTO:descarga:descargar}}" id="enlace-descarga" rel="noopener">{{v:ico_descarga}}{{t:downloadFull}}</a></p>
-{{v:nota_descarga}}{{v:bloque_movil}}{{v:smartscreen}}<p class="meta"><a href="/guia/guia_manalab_{{v:codigo_guia}}.html" hreflang="{{v:html_lang}}">{{t:guide}}</a> &nbsp; · &nbsp; <a href="{{v:seguridad}}"{{v:seguridad_attr}}>{{t:verify}}{{v:marca_seguridad}}</a></p></section></div>
+{{v:nota_descarga}}{{v:bloque_movil}}{{v:smartscreen}}<p class="meta"><a href="/guia/guia_manalab_{{v:codigo_guia}}.html" hreflang="{{v:html_lang}}">{{t:guide}}</a> &nbsp; · &nbsp; <a href="{{v:seguridad}}"{{v:seguridad_attr}}>{{t:verify}}{{v:marca_seguridad}}</a></p>
+{{v:enlaces_empezar}}</section></div>
 
 <section class="wrap split price" id="ia"><div><small>{{t:optional}}</small><h2>{{t:aiHeading}}</h2><p>{{t:aiText}}</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> {{t:forever}}<p>{{t:freeFeatures}}</p><a class="btn" href="{{v:zip}}" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener">{{v:ico_descarga}}{{t:download}}</a></article>

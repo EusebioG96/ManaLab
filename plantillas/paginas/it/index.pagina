@@ -28,6 +28,7 @@
 <meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
+<meta content="Dashboard di ManaLab con la sessione di oggi, la serie di vittorie e una partita in corso" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="@ManaLabApp" name="twitter:site"/>
 <meta content="ManaLab — Tracker gratuito per MTG Arena e Magic Online" name="twitter:title"/>
@@ -117,7 +118,8 @@
 <p aria-live="polite" class="movil-estado" role="status"></p>
 <p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Scarica ManaLab gratis</a></p>
 </div></template>
-<p class="meta"><a href="/guia/guia_manalab_it.html" hreflang="it">Guida rapida</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">Verifica del file (EN)</a></p></section></div>
+<p class="meta"><a href="/guia/guia_manalab_it.html" hreflang="it">Guida rapida</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">Verifica del file (EN)</a></p>
+</section></div>
 
 <section class="wrap split price" id="ia"><div><small>Analisi IA facoltativa</small><h2>Un secondo parere sulla sconfitta?</h2><p>Invia la partita all’IA per valutare altre giocate. Puoi sempre rivederla gratis per conto tuo.</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> per sempre<p>Cronologia, statistiche, replay, draft e strumenti per il coaching.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Scarica gratis</a></article>

@@ -30,7 +30,7 @@ TITULO_SIN_MARCA = ("player-log/index.html", "es/player-log/index.html",
                     "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html")
 RE_DATOS_DE_EJEMPLO = re.compile(
     r"sample data|datos de ejemplo|dados de exemplo|サンプルデータ|示例数据|예시 데이터|Beispieldaten", re.I)
-PORTADAS = ("index.html", "es/index.html", "pt/index.html", "ja/index.html")  # sin migas
+PORTADAS = ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "fr/index.html", "de/index.html", "it/index.html", "ko/index.html", "zh/index.html")  # sin migas
 # Inicio › Novedades › post: tres migas en vez de dos (ML-345; pt y ja no tienen novedades y llevan dos)
 CON_NOVEDADES_EN_LAS_MIGAS = ("blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html")
 CON_DESC_MINIMA = ("coaches/index.html", "es/coaches/index.html", "index.html", "es/index.html")  # SEO-03
@@ -285,48 +285,27 @@ class TestEnlaceAGuia(unittest.TestCase):
 
 
 # SEO-08 (ML-342): los tres H2 nuevos de cada portada (descarga, seguridad, Arena y Magic Online) y los que sustituyen (decisión de Eusebio, 20/11)
-H2_NUEVOS = {
-    "index.html": ("Download the tracker in three steps", "A free tracker for Arena and Magic Online", "Before you start",
-                   "Your match notes, already written", "See what went wrong in each loss"),
-    "es/index.html": ("Descarga el tracker en tres pasos", "Tracker gratis para Arena y Magic Online, a la vez", "Antes de empezar",
-                      "Tus notas de cada match, ya apuntadas"),
-    "pt/index.html": ("Baixe o tracker em três passos", "Tracker grátis para Arena e Magic Online, lado a lado", "Antes de começar",
-                      "Três coisas para olhar após cada sessão", "Suas notas de cada match, já anotadas", "Veja o que deu errado em cada derrota"),
-    "ja/index.html": ("トラッカーのダウンロードは3ステップ", "アリーナとMagic Onlineに対応した無料トラッカー", "始める前に", "負けた原因がわかる"),
-}
-H2_VIEJOS = {
-    "index.html": ("Three steps, just once", "Now for Arena and Magic Online", "Is ManaLab safe? What it reads on your PC",
-                   "Everything you'd note down after each match, done for you", "Know what went wrong in every lost game"),
-    "es/index.html": ("Tres pasos, una sola vez", "Ahora para Arena y Magic Online", "¿Es seguro? Qué lee ManaLab en tu PC",
-                      "Todo lo que apuntarías después de cada match, ya apuntado"),
-    "pt/index.html": ("Três passos, uma única vez", "Agora para Arena e Magic Online", "É seguro? O que o ManaLab lê no seu PC",
-                      "Três coisas que você vai olhar depois de cada sessão", "Tudo o que você anotaria depois de cada match, já anotado",
-                      "Saiba o que deu errado em cada partida perdida"),
-    "ja/index.html": ("最初の一度だけ、3ステップ", "アリーナとMagic Onlineに対応", "安全ですか？ManaLabがPCで読むもの", "負けたゲームで、何が悪かったのかがわかる"),
-}
+# Portada V3: los H2 salen de los textos de la maqueta aprobada (plantillas/portada/textos/<código>.json) y, en en/es, del formulario de contacto.
+H2_CLAVES = ("review", "both", "draftQ", "before", "aiHeading", "questions", "final")
+H2_CONTACTO = {"en": "Write to us", "es": "Escríbenos"}
 
 
 class TestTitulosDeSeccion(unittest.TestCase):
     @staticmethod
     def h2(ruta: str) -> list[str]:
-        """El texto de cada H2 de la portada (sin etiquetas: ``<wbr>`` y el ``nowrap`` de Magic Online no cuentan)."""
+        """El texto de cada H2 de la portada (sin etiquetas)."""
         texto = (RAIZ / ruta).read_text(encoding="utf-8")
         return [" ".join(re.sub(r"<[^>]+>", "", h).split()) for h in re.findall(r"<h2>(.*?)</h2>", texto, re.S)]
 
-    def test_los_h2_nuevos_estan_y_los_viejos_no(self):
-        for ruta, nuevos in H2_NUEVOS.items():
-            titulos = self.h2(ruta)
+    def test_los_h2_de_cada_portada_son_los_de_la_maqueta_y_sin_duplicados(self):
+        import json
+        import html as _html
+        for ruta in PORTADAS:
+            codigo = "en" if ruta == "index.html" else ruta.split("/")[0]
+            textos = json.loads((RAIZ / "plantillas/portada/textos" / f"{codigo}.json").read_text(encoding="utf-8"))
+            esperados = [" ".join(textos[k].split()) for k in H2_CLAVES] + ([H2_CONTACTO[codigo]] if codigo in H2_CONTACTO else [])
             with self.subTest(ruta=ruta):
-                for nuevo in nuevos:
-                    self.assertEqual(titulos.count(nuevo), 1, nuevo)
-                for viejo in H2_VIEJOS[ruta]:
-                    self.assertNotIn(viejo, titulos)
-
-    def test_el_marcado_de_magic_online_se_conserva_en_pt_y_ja(self):
-        for ruta in ("pt/index.html", "ja/index.html"):
-            texto = (RAIZ / ruta).read_text(encoding="utf-8")
-            with self.subTest(ruta=ruta):
-                self.assertRegex(texto, r'<h2>[^<]*<span style="white-space:nowrap">Magic Online</span>[^<]*(<wbr>[^<]*)?</h2>')
+                self.assertEqual(sorted(_html.unescape(h) for h in self.h2(ruta)), sorted(esperados))
 
 
 if __name__ == "__main__":
