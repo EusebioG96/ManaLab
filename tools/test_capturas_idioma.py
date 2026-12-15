@@ -35,7 +35,7 @@ def _raiz_de_prueba(carpeta: Path, existentes: tuple[str, ...]) -> Path:
 class TestPaginasUsanSuIdioma(unittest.TestCase):
     def test_portada_pt_usa_capturas_pt(self):
         usadas = _imagenes("pt/index.html")
-        self.assertEqual({"pt_mtgo_panel", "pt_mtgo_banquillo", "pt_panel", "pt_partida", "pt_estadisticas"}, usadas)
+        self.assertEqual({"pt_mtgo_panel", "pt_panel", "pt_partida", "pt_estadisticas"}, usadas)   # portada V3: un solo visor (MTGO) + las capturas del JSON-LD
 
     def test_portada_es_usa_capturas_es(self):
         self.assertTrue(_imagenes("es/index.html") and all(n.startswith("es_") for n in _imagenes("es/index.html")))
@@ -48,11 +48,11 @@ class TestPaginasUsanSuIdioma(unittest.TestCase):
             self.assertTrue(usadas and all(n.startswith("en_") for n in usadas), ruta)
 
     def test_portada_ja_usa_las_capturas_japonesas_del_mtgo(self):
-        """ML-500: el panel y el aviso del banquillo de Magic Online de /ja/ son los japoneses; el resto sigue con las inglesas."""
+        """ML-500: el panel de Magic Online de /ja/ es el japonés (la portada V3 no enseña el aviso del banquillo); el resto sigue con las inglesas."""
         usadas = _imagenes("ja/index.html")
-        self.assertTrue({"ja_mtgo_panel", "ja_mtgo_banquillo"} <= usadas)
+        self.assertIn("ja_mtgo_panel", usadas)
         self.assertTrue(all(n.startswith(("en_", "ja_")) for n in usadas))
-        self.assertFalse({"en_mtgo_panel", "en_mtgo_banquillo"} & usadas)
+        self.assertNotIn("en_mtgo_panel", usadas)
 
     def test_todas_las_capturas_citadas_existen_en_los_dos_formatos(self):
         for ruta in ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "es/magic-online/index.html"):
@@ -71,11 +71,8 @@ class TestPaginasUsanSuIdioma(unittest.TestCase):
 
     def test_el_alt_de_cada_idioma_va_en_su_idioma_y_la_nota_de_pt_ya_no_dice_ingles(self):
         pt = (RAIZ / "pt/index.html").read_text(encoding="utf-8")
-        self.assertIn('alt="Painel do ManaLab com o Arena escutando', pt)
-        self.assertIn('alt="Painel de sideboard do ManaLab', pt)
-        # las imágenes de los motivos y del héroe son vídeos grabados en inglés: su nota se queda (2); la de las capturas ya no (ML-468)
-        self.assertEqual(2, pt.count("As imagens mostram o app em inglês."))
-        self.assertIn('class="pie-captura">Capturas de tela com dados de exemplo.</p>', pt)
+        # portada V3: el alt de la captura de MTGO sale del texto de la maqueta en portugués
+        self.assertIn('alt="Arena e MTGO no mesmo painel"', pt)
 
 
 class TestRespaldoIngles(unittest.TestCase):

@@ -5,6 +5,7 @@ Los H2 ocultos no cuentan, así que la prueba exige además que se midan los H2 
 
 Uso:  python3 -m pytest tools/test_portadas_h2_navegador.py
 """
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -22,15 +23,11 @@ ANCHOS = (390, 1366)
 MAX_LINEAS = 2  # un título de sección ocupa como mucho dos líneas (SEO-08)
 MIN_H2_VISIBLES = 7  # la portada más corta tiene 7 H2 visibles; menos significa que la medida no está viendo la página
 # Los títulos de sección cambiados por portada (decisiones de Eusebio, 20/11/2026): descarga, Arena y Magic Online, y los acortados
-TITULOS_NUEVOS = {
-    "index.html": ("Download the tracker in three steps", "A free tracker for Arena and Magic Online",
-                   "Your match notes, already written", "See what went wrong in each loss"),
-    "es/index.html": ("Descarga el tracker en tres pasos", "Tracker gratis para Arena y Magic Online, a la vez",
-                      "Tus notas de cada match, ya apuntadas"),
-    "pt/index.html": ("Baixe o tracker em três passos", "Tracker grátis para Arena e Magic Online, lado a lado",
-                      "Três coisas para olhar após cada sessão", "Suas notas de cada match, já anotadas", "Veja o que deu errado em cada derrota"),
-    "ja/index.html": ("トラッカーのダウンロードは3ステップ", "アリーナとMagic Onlineに対応した無料トラッカー", "負けた原因がわかる"),
-}
+# Portada V3 (nueve idiomas): el primer H2 de cada portada es el título de «funciones» de la maqueta (clave «review» de sus textos)
+RUTAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html", "fr": "fr/index.html", "de": "de/index.html",
+         "it": "it/index.html", "ko": "ko/index.html", "zh": "zh/index.html"}
+TITULOS_NUEVOS = {ruta: (json.loads((RAIZ / "plantillas" / "portada" / "textos" / f"{c}.json").read_text(encoding="utf-8"))["review"],)
+                  for c, ruta in RUTAS.items()}
 # H2 que YA ocupan tres líneas a 390 px y no son de este encargo (ML-342 no cambia más textos que los tres de la tabla de Eusebio). Es un tope, no un permiso: un H2
 # de tres líneas que no esté aquí falla. Quitar una entrada cuando se acorte su texto.
 TRES_LINEAS_CONOCIDOS_A_390: dict[str, tuple[str, ...]] = {}  # vacía desde el 20/11: Eusebio aprobó acortar los H2 largos

@@ -83,15 +83,13 @@ class TestPuntos1y9Descarga(unittest.TestCase):
         for idioma, ruta in PORTADAS.items():
             zip_ = href_zip(ruta)
             self.assertTrue(zip_.endswith("-portable.zip"))
-            botones = [e for e in enlaces(ruta) if "descarga" in e["attrs"].get("class", "").split()
-                       and "boton" in e["attrs"].get("class", "").split()]
-            self.assertEqual(len(botones), 5, "cabecera, hero, motivos, funciones y franja final (ML-153)")
-            for lugar, e in zip(("cabecera", "hero", "motivos", "funciones", "final"), botones):
+            botones = [e for e in enlaces(ruta) if "data-descarga" in e["attrs"] and "btn" in e["attrs"].get("class", "").split()]
+            self.assertEqual(len(botones), 6, "portada V3: cabecera, hero, funciones, paso de descarga, IA y franja final")
+            for lugar, e in zip(("cabecera", "hero", "funciones", "descargar", "ia", "final"), botones):
                 with self.subTest(idioma=idioma, lugar=lugar):
                     a = e["attrs"]
                     self.assertEqual(a["href"], zip_)
-                    self.assertEqual(a["class"].split(), ["boton", "prim", "descarga"])
-                    for atributo in ("download", "data-a-bloque", "data-descarga"):
+                    for atributo in ("download", "data-descarga") + (() if lugar in ("descargar", "ia") else ("data-a-bloque",)):
                         self.assertIn(atributo, a)
                     self.assertEqual(a.get("data-goatcounter-click"), f"descarga-portada-{idioma}-{lugar}")
                     self.assertEqual(a.get("data-goatcounter-title"), f"descarga-portada-{idioma}-{lugar}")
@@ -100,7 +98,7 @@ class TestPuntos1y9Descarga(unittest.TestCase):
     def test_el_hero_sigue_teniendo_un_solo_boton(self):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
-                hero = [e for e in enlaces(ruta) if "hero" in e["ctx"] and "boton" in e["attrs"].get("class", "").split()]
+                hero = [e for e in enlaces(ruta) if "hero" in e["ctx"] and "data-descarga" in e["attrs"]]
                 self.assertEqual(len(hero), 1)
 
     def test_descarga_js_baja_a_los_pasos_en_ordenador(self):
@@ -115,15 +113,14 @@ class TestPunto2CajaMovil(unittest.TestCase):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
                 html = leer(ruta)
-                self.assertEqual(html.count("data-movil-aqui"), 1)
-                self.assertRegex(html, r'<h1>.*?</h1>\s*<div data-movil-aqui></div>\s*<p class="sub">.*?</p>\s*<div class="hero-cta">')
+                self.assertEqual(html.count("<div data-movil-aqui></div>"), 1)
+                self.assertRegex(html, r'<h1>.*?</h1>\s*<div data-movil-aqui></div>\s*<p class="lead">.*?</p>')
 
     def test_css_y_js(self):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
                 html = leer(ruta)
-                self.assertIn("html.movil .aviso-version { display: none; }", html)
-                self.assertIn("html.movil .hero-cta .boton { display: none; }", html)
+                self.assertIn("html.movil .hero .actions", html)   # en el teléfono el botón de descarga del hero cede su sitio a la caja del correo
         js = leer(RAIZ / "descarga.js")
         self.assertIn('querySelector("[data-movil-aqui]")', js)
         self.assertIn('classList.add("movil")', js)
@@ -193,7 +190,7 @@ class TestPunto4Logo(unittest.TestCase):
             for m in re.finditer(r'<a class="marca"[^>]*><img[^>]*src="([^"]*)"', html):
                 usadas += 1
                 self.assertTrue(m.group(1).endswith("img/logo-claro.png"), f"{ruta}: {m.group(1)}")
-        self.assertEqual(usadas, 35)   # + /logs/ (envío de logs) + 4 de SEO T3 (3 guías y /ja/safety/) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 9 páginas + las dos de novedades (ML-153) + la 404 (ML-154) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157)
+        self.assertEqual(usadas, 31)   # + /logs/ (envío de logs) + 4 de SEO T3 (3 guías y /ja/safety/) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 9 páginas + las dos de novedades (ML-153) + la 404 (ML-154) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157)
         self.assertTrue((RAIZ / "img" / "logo.png").exists())
 
 
@@ -211,8 +208,8 @@ class TestPunto5Titulos(unittest.TestCase):
 
 
 class TestPunto6Faq(unittest.TestCase):
-    NUEVAS = {"en": ["Does it work on Mac or Linux?", "Does it log Draft and Sealed (Limited)?"],
-              "es": ["¿Funciona en Mac o en Linux?", "¿Registra Draft y Sellado (Limitado)?"]}
+    NUEVAS = {"en": ["Can I use ManaLab on Mac or Linux?"],
+              "es": ["¿Puedo usarlo en Mac o Linux?"]}
     VIEJAS = ["Mac or for Limited", "Does it work on Linux?", "¿Funciona en Mac o en Limitado?", "¿Funciona en Linux?"]
 
     @staticmethod
@@ -231,7 +228,7 @@ class TestPunto6Faq(unittest.TestCase):
             with self.subTest(idioma=idioma):
                 html = leer(ruta)
                 en_html, en_json = self.faq_html(html), self.faq_json(html)
-                self.assertEqual(len(en_json), 10)
+                self.assertEqual(len(en_json), 10 if idioma == "en" else 7)   # seis de la maqueta + pantalla negra; en inglés, tres más (test_llms_y_faq_ia.py)
                 for q in self.NUEVAS[idioma]:
                     r_html = [a for n, a in en_html if n == q]
                     r_json = [a for n, a in en_json if n == q]
@@ -256,7 +253,7 @@ class TestPunto7Sitemap(unittest.TestCase):
     def test_sitemap_sin_rutas_de_sorteo(self):
         sitemap = leer(RAIZ / "sitemap.xml")
         self.assertNotIn("/sorteo", sitemap)
-        self.assertEqual(sitemap.count("<loc>"), 43)   # 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 19 + novedades (ML-153) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sitemap.count("<loc>"), 48)   # 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 19 + novedades (ML-153) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
 
     def test_cada_url_del_sitemap_tiene_su_archivo(self):
         import actualizar_sitemap as u
@@ -291,12 +288,7 @@ class TestPunto8PrimeroSegundo(unittest.TestCase):
                 self.assertNotIn('<span class="g">Draw</span>', leer(ruta))
 
     def test_textos_nuevos(self):
-        portada = leer(self.ARCHIVOS[0])
-        self.assertIn('<span class="g">Primero</span>', portada)
-        self.assertIn('<span class="g">Segundo</span>', portada)
-        self.assertIn("minmax(0, 1fr) 66px 74px", portada)
-        self.assertIn("el winrate contra cada mazo", portada)
-        self.assertIn("en sus partidas: si ibas primero o segundo, resultado y mulligans", portada)
+        # la portada V3 ya no lleva la tabla de estadísticas de Primero/Segundo (vive en Magic Online y en las guías)
         mo = leer(self.ARCHIVOS[1])
         self.assertIn("<h3>Primero o segundo</h3>", mo)
         self.assertIn("entre ir primero e ir segundo", mo)

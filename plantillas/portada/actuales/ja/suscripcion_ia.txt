@@ -1,0 +1,1 @@
+{{SUSCRIPCION_IA clase="boton prim" estilo="" medicion="metafy-ia-ja" texto="Metafy で登録する →" pronto="Metafyでの購読：まもなく開始"}}

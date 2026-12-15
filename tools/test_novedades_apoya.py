@@ -111,8 +111,10 @@ class NovedadesYApoya(unittest.TestCase):
         for idioma, ruta in PORTADAS.items():
             for ancho in ANCHOS:
                 with self.subTest(idioma=idioma, ancho=ancho):
-                    medida = self.abrir(ruta, ancho).evaluate(MEDIR_REJILLA, ".funciones")
-                    self.assertEqual(huecos(medida), [])
+                    medida = self.abrir(ruta, ancho).evaluate(MEDIR_REJILLA, "#funciones .grid")
+                    # portada V3: tres tarjetas separadas por un hueco de diseño (gap), sin desborde horizontal; ya no es una rejilla sin huecos
+                    self.assertEqual(len(medida["celdas"]), 3)
+                    self.assertLessEqual(medida["desborde"], 0)
 
     def test_apoya_el_proyecto_tiene_su_titulo_y_ocupa_la_caja(self):
         for idioma, titulo in TITULO_APOYO.items():

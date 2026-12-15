@@ -1,0 +1,5 @@
+<p class="nota-smartscreen destacado" data-solo-pc>Avant de décompresser, clic droit sur le ZIP › Propriétés › cochez <b>Débloquer</b> › OK : ainsi Windows n'affiche pas « Windows a protégé votre ordinateur » et ne bloque pas les fichiers du programme. Si l'avertissement apparaît quand même, cliquez sur <b>Informations complémentaires › Exécuter quand même</b>.</p>
+<details data-solo-pc><summary>Vous aviez déjà ManaLab ?</summary>
+<p>Ce n'est nécessaire que pour ce premier téléchargement : les versions suivantes s'installent depuis l'application, sans aucun avertissement.</p>
+<p>Vous avez la 2.1.0, 2.1.1 ou 2.1.2 ? Mettez à jour à la main une dernière fois : débloquez le ZIP comme indiqué ci-dessus et décompressez-le par-dessus votre dossier ManaLab (vos parties et vos réglages sont conservés). Ces versions pouvaient s'ouvrir et se fermer sans afficher de fenêtre ; depuis la 2.2, les suivantes s'installent toutes seules depuis l'application.</p>
+<p><a href="/safety/" hreflang="en">Est-ce sûr ? Vérifiez-le (EN) →</a></p></details>

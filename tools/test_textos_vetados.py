@@ -23,7 +23,7 @@ from textos_vetados import FRASES_VETADAS  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 NO_PUBLICADO = {".git", ".github", "docs", "tools", "plantillas"}
 SUFIJOS = {".html", ".js"}
-NOMBRES = {"contenido.json", "version.json", "sitemap.xml", "robots.txt"}
+NOMBRES = {"contenido.json", "version.json", "sitemap.xml", "robots.txt", "llms.txt"}
 
 
 def publicados() -> list[Path]:
@@ -47,7 +47,7 @@ def hallazgos(ruta: Path, texto: str | None = None) -> list[str]:
 class TestTextosVetados(unittest.TestCase):
     def test_se_recorre_todo_lo_publicado(self):
         nombres = {p.relative_to(RAIZ).as_posix() for p in publicados()}
-        for esperado in ("index.html", "es/index.html", "404.html", "descarga.js", "contacto.js", "contenido.json", "version.json"):
+        for esperado in ("index.html", "es/index.html", "404.html", "descarga.js", "contacto.js", "contenido.json", "version.json", "llms.txt"):
             self.assertIn(esperado, nombres)
         self.assertGreaterEqual(len(nombres), 30)
         self.assertFalse([n for n in nombres if n.startswith(("tools/", "docs/", "plantillas/"))])
