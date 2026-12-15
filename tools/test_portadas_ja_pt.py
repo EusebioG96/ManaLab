@@ -16,7 +16,7 @@ import construir_web  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 NUEVAS = {"ja": RAIZ / "ja" / "index.html", "pt": RAIZ / "pt" / "index.html"}
 CUATRO = {"en": RAIZ / "index.html", "es": RAIZ / "es" / "index.html", **NUEVAS}
-ORDEN = ["funciones", "mtgo", "draft", "empezar", "ia", "preguntas", "final"]   # portada V3
+ORDEN = ["funciones", "mtgo", "draft", "empezar", "ia", "preguntas", "final", "contacto"]   # portada V3 (el formulario va al final desde la ronda 2)
 HREFLANG = {"en": "https://manalab.es/", "es": "https://manalab.es/es/", "pt-br": "https://manalab.es/pt/",
             "ja": "https://manalab.es/ja/", "fr": "https://manalab.es/fr/", "de": "https://manalab.es/de/", "it": "https://manalab.es/it/",
             "ko": "https://manalab.es/ko/", "zh-hans": "https://manalab.es/zh/", "x-default": "https://manalab.es/"}
@@ -51,7 +51,7 @@ class TestPortadasNuevas(unittest.TestCase):
         for c, ruta in NUEVAS.items():
             html = leer(ruta)
             with self.subTest(c=c):
-                for id_ in ("capturas", "como-funciona", "coaches", "contacto", "apoyo"):
+                for id_ in ("capturas", "como-funciona", "coaches", "apoyo"):
                     self.assertNotIn(f'id="{id_}"', html)
                 self.assertEqual(html.split("</head>")[1].count('class="aviso-version"'), 1)   # el aviso de la 3.0 (RED-06)
 

@@ -18,6 +18,8 @@ ZIP = VERSION["descarga"]
 ANCLAS = ("descargar", "preguntas", "contacto", "ia", "empezar", "mtgo", "funciones")
 PROHIBIDO = ("maqueta", "mockup", "ficticio", "Cifra de ejemplo", "Sample figure", "assets/", "<select id=\"language\"",
              "180 jugadores", "monthly players", "Notes from players")
+CON_FORMULARIO = ("en", "es", "pt", "ja")
+SIN_APOYO = ("pt", "ja")
 VETADOS = ("sin anuncios", "no ads", "ko-fi", "patreon", "no tracking", "supported by metafy")
 
 
@@ -88,15 +90,66 @@ class TestPortadasEstaticas(unittest.TestCase):
 
     def test_anclas_presentes(self):
         for c in ORDEN:
-            esperadas = [a for a in ANCLAS if not (a == "contacto" and c not in ("en", "es"))]
+            esperadas = [a for a in ANCLAS if not (a == "contacto" and c not in CON_FORMULARIO)]
             with self.subTest(c=c):
                 self.assertFalse(set(esperadas) - ids(HTML[c]))
 
-    def test_formulario_solo_donde_ya_existia(self):
+    def test_formulario_en_en_es_pt_ja_y_no_en_fr_de_it_ko_zh(self):
         for c in ORDEN:
             with self.subTest(c=c):
-                self.assertEqual('id="form-contacto"' in HTML[c], c in ("en", "es"))
-                self.assertEqual('src="/contacto.js"' in HTML[c], c in ("en", "es"))
+                self.assertEqual('id="form-contacto"' in HTML[c], c in CON_FORMULARIO)
+                self.assertEqual('src="/contacto.js"' in HTML[c], c in CON_FORMULARIO)
+                self.assertEqual('id="contacto"' in HTML[c], c in CON_FORMULARIO)
+
+    @staticmethod
+    def campos(h):
+        f = re.search(r'<form class="contacto" id="form-contacto">.*?</form>', h, re.S).group(0)
+        return {
+            "controles": re.findall(r"<(?:input|select|textarea|button)\b[^>]*>", f),
+            "valores": re.findall(r'<option value="([^"]*)"', f),
+            "ids": re.findall(r'\bid="([^"]+)"', f),
+            "privacidad": re.findall(r'href="(/privacy/)"', f),
+        }
+
+    def test_campos_del_formulario_de_pt_y_ja_identicos_a_los_de_es(self):
+        base = self.campos(HTML["es"])
+        self.assertIn('name="web"', "".join(base["controles"]))
+        for c in ("pt", "ja", "en"):
+            with self.subTest(c=c):
+                self.assertEqual(self.campos(HTML[c]), base)
+
+    def test_ningun_enlace_a_la_portada_inglesa_para_contacto_en_pt_y_ja(self):
+        for c in ("pt", "ja"):
+            with self.subTest(c=c):
+                self.assertNotIn("/#contacto", HTML[c])
+                self.assertIn('href="#contacto"', HTML[c])
+                self.assertNotIn("お問い合わせフォーム（英語）", HTML[c])
+                self.assertNotIn("fale com a gente (em inglês)", HTML[c])
+
+    def test_aviso_nota_smartscreen_y_apoyo_de_metafy_en_las_nueve(self):
+        for c in ORDEN:
+            h = HTML[c]
+            with self.subTest(c=c):
+                self.assertIn('class="aviso-version"', h)
+                self.assertIn('href="https://github.com/EusebioG96/ManaLab/releases/latest"', h)
+                self.assertIn('<p class="nota-smartscreen destacado" data-solo-pc>', h)
+                self.assertRegex(h, r'<details data-solo-pc><summary>.*?</summary>')
+                self.assertGreater(h.index('class="nota-smartscreen'), h.index('id="enlace-descarga"'))
+                if c not in ("en", "es", "pt", "ja"):
+                    detalles = re.search(r'<details data-solo-pc>.*?</details>', h, re.S).group(0)
+                    self.assertIn('<a href="/safety/" hreflang="en">', detalles)
+                    self.assertTrue(detalles.endswith("(EN) →</a></p></details>"), detalles[-60:])
+                if c in SIN_APOYO:   # pt y ja nunca tuvieron este bloque en producción y el encargo no da su texto: pendiente de Eusebio
+                    continue
+                # el bloque de apoyo se monta (hay enlace en contenido.json) con su medición propia y el utm
+                self.assertIn(f"metafy-apoyo-{c}", h)
+                bloque = re.search(r'<a class="b-metafy"[^>]*data-goatcounter-title="metafy-apoyo-' + c + r'"[^>]*href="([^"]*)"', h)
+                self.assertIsNotNone(bloque)
+                self.assertIn("utm_source=Manalab", bloque.group(1))
+
+    def test_correccion_pt_caderno(self):
+        self.assertIn("Pode deixar o caderno de lado.", HTML["pt"])
+        self.assertNotIn("Pode guardar o caderno", HTML["pt"])
 
     def test_ningun_nombre_de_evento_repetido(self):
         for c in ORDEN:
@@ -278,6 +331,36 @@ class TestPortadasNavegador(unittest.TestCase):
         pg.wait_for_function("!document.querySelector('details.menu').open", timeout=2000)
         self.assertEqual(pg.get_attribute("details.menu > summary", "aria-expanded"), "false")
         ctx.close()
+
+    def test_formulario_de_pt_y_ja_envia_con_el_worker_interceptado_y_responde_en_su_idioma(self):
+        textos = {
+            "pt": ("Obrigado! Vamos responder por e-mail.", "Não foi possível enviar. Tente mais tarde ou escreva para manalab.app@gmail.com."),
+            "ja": ("ありがとうございます。メールでお返事します。", "送信できませんでした。時間をおいて再度お試しいただくか、manalab.app@gmail.com までご連絡ください。"),
+        }
+        for c, (ok, error) in textos.items():
+            for estado_http, esperado in ((200, ok), (500, error)):
+                with self.subTest(c=c, http=estado_http):
+                    ctx, pg, _ = self.abrir(c, ancho=1220)
+                    cuerpos, reales = [], []
+
+                    def worker(ruta):
+                        cuerpos.append(json.loads(ruta.request.post_data))
+                        ruta.fulfill(status=estado_http, content_type="application/json", body='{"ok":true}' if estado_http == 200 else '{"ok":false}',
+                                     headers={"access-control-allow-origin": "*"})
+                    ctx.route("**/registro-ia.eusebiog76.workers.dev/**", worker)
+                    pg.on("request", lambda r: reales.append(r.url) if "workers.dev" in r.url else None)
+                    pg.fill("#form-contacto input[name=nombre]", "Prueba")
+                    pg.fill("#form-contacto input[name=correo]", "prueba@example.com")
+                    pg.select_option("#form-contacto select[name=tipo]", "error")
+                    pg.fill("#form-contacto textarea[name=mensaje]", "Mensaje de prueba de diez letras")
+                    pg.check("#form-contacto input[name=privacidad]")
+                    pg.click("#contacto-enviar")
+                    pg.wait_for_function("document.getElementById('contacto-estado').textContent.length > 0 && document.getElementById('contacto-estado').textContent.indexOf('…') < 0", timeout=4000)
+                    self.assertEqual(pg.inner_text("#contacto-estado"), esperado)
+                    self.assertEqual(len(cuerpos), 1)
+                    self.assertEqual(set(cuerpos[0]), {"nombre", "correo", "tipo", "mensaje", "web"})
+                    self.assertEqual(cuerpos[0]["tipo"], "error")
+                    ctx.close()
 
     def test_sin_desbordamiento_horizontal_en_las_nueve(self):
         for c in ORDEN:

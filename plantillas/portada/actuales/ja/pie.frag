@@ -9,7 +9,7 @@
 <a href="#preguntas">よくある質問</a>
 <a href="/privacy/">プライバシー（英語）</a>
 <a href="/ja/safety/">安全性</a>
-<a href="/#contacto">お問い合わせ（英語）</a>
+<a href="#contacto">お問い合わせ</a>
 <a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Xでフォロー</a></div>
 <nav class="fila guias" aria-label="ガイド"><b>使い方ガイド：</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
 <nav class="fila guias" aria-label="ウェブのガイド"><b>ガイド：</b><a href="/ja/mtg-arena-match-history/">MTGアリーナの戦績の見方</a><a href="/ja/mtg-arena-draft-tracker/">MTGアリーナのドラフト記録</a></nav>

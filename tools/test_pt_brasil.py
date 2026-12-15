@@ -130,7 +130,7 @@ class TextoBrasil(unittest.TestCase):
         for f in PAGINAS_PT:
             with self.subTest(pagina=f.name):
                 self.assertTrue(f.is_file())
-                texto = visible(f).replace("Pode guardar o caderno.", "")   # texto de la maqueta aprobada (reviewLead); pendiente de que Eusebio decida si lo cambia (la regla pide otro verbo)
+                texto = visible(f)
                 self.assertEqual(formas_europeas(texto), [], f"formas de Portugal en {f.relative_to(RAIZ)}")
 
     def test_citas_de_la_interfaz_como_en_pt_json(self):

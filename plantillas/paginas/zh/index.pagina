@@ -37,6 +37,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/zh/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/zh/", "inLanguage": "zh-Hans", "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/zh/", "description": "起手、再调度和胜负，ManaLab 都会自动记录。打完一场，随时回到让你念念不忘的那个回合。", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "{{VERSION}}", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/zh/#app", "isPartOf": {"@id": "https://manalab.es/zh/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/zh/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "mainEntity": [{"@type": "Question", "name": "真的免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "对局记录、回放、轮抽复盘、统计和教练工具都免费。只有可选的 AI 分析收费。"}}, {"@type": "Question", "name": "需要账户吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。无需注册或提供邮箱就能记录对局。"}}, {"@type": "Question", "name": "支持 Magic Online 吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。ManaLab 读取游戏生成的文件。回合阶段等推算出的信息在回放中会用 ≈ 标出。"}}, {"@type": "Question", "name": "数据存在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "对局记录保存在电脑上。使用 AI 分析时会发送所选对局的数据。其他联网功能请参阅隐私政策。"}}, {"@type": "Question", "name": "怎样验证下载的文件？", "acceptedAnswer": {"@type": "Answer", "text": "打开 ZIP 前，请先阅读验证指南 (EN)和版本说明。"}}, {"@type": "Question", "name": "支持 Mac 或 Linux 吗？", "acceptedAnswer": {"@type": "Answer", "text": "目前只支持 Windows 10 和 11。"}}]}]}</script>
 <link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/video/manalab-3.0-poster.jpg"><style>{{> css_portada}}</style></head>
 <body>
+<!-- aviso de la versión nueva: quitar o cambiar en la siguiente release -->
+<div class="aviso-version" role="note">
+<div class="envoltura">
+<span><b>ManaLab 3.1 已发布，现在可以记录你的轮抽。</b></span>
+<a href="https://github.com/EusebioG96/ManaLab/releases/latest">查看更新内容 →</a>
+</div>
+</div>
 <header><div class="wrap bar"><a class="brand" href="/zh/"><img src="/img/logo-claro.png" width="37" height="37" alt="">ManaLab</a>
 <nav id="nav" aria-label="菜单"><a href="#funciones">功能</a><a href="#empezar">使用方法</a><a href="#mtgo">MTGO</a><a href="#preguntas">常见问题</a><a href="/learn/" hreflang="en">攻略 ↗</a></nav>
 <details class="idiomas"><summary aria-label="语言: ZH">ZH</summary><ul>
@@ -119,12 +126,18 @@
 <p aria-live="polite" class="movil-estado" role="status"></p>
 <p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">免费下载 ManaLab</a></p>
 </div></template>
+<p class="nota-smartscreen destacado" data-solo-pc>解压前，右键单击 ZIP 文件 › 属性 › 勾选<b>解除锁定</b> › 确定。这样 Windows 就不会显示“Windows 已保护你的电脑”，也不会阻止程序文件。如果仍然出现提示，请点击<b>更多信息 › 仍要运行</b>。</p>
+<details data-solo-pc><summary>之前已经装过 ManaLab？</summary>
+<p>只有第一次下载需要这样做：之后的版本会在应用内自动安装，不会再弹出任何提示。</p>
+<p>还在用 2.1.0、2.1.1 或 2.1.2？请最后一次手动更新：按上面的方法解除 ZIP 的锁定，然后解压并覆盖你原来的 ManaLab 文件夹（对局记录和设置都会保留）。这些版本可能打开后又直接关闭、不显示窗口；从 2.2 起，之后的版本会在应用内自动安装。</p>
+<p><a href="/safety/" hreflang="en">安全吗？自己核实一下 (EN) →</a></p></details>
 <p class="meta"><a href="/guia/guia_manalab_zh.html" hreflang="zh-Hans">入门指南</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">验证下载文件 (EN)</a></p>
 </section></div>
 
 <section class="wrap split price" id="ia"><div><small>可选的 AI 分析</small><h2>输掉的那局，还有别的打法吗？</h2><p>把这局发给 AI，看看还有哪些选择。自己看回放始终免费。</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> 永久免费<p>对局记录、统计、回放、轮抽和教练工具。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a></article>
 <article><h3>ManaLab + AI</h3><em>$6</em> / 月<p>全部免费功能，另含每天最多 30 次 AI 分析。</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-zh" texto="了解 AI 分析 ↗" pronto="了解 AI 分析"}}</article></div></section>
+<div class="wrap">{{APOYO_METAFY eti="支持这个项目" titulo="帮助 ManaLab 继续走下去" texto="ManaLab 是利用业余时间开发的，软件会一直免费。" boton="在 Metafy 上支持" medicion="metafy-apoyo-zh"}}</div>
 {{HUECO_MDN}}
 <section class="wrap" id="preguntas"><small>常见问题</small><h2>下载前常见问题</h2>
 <div class="preguntas">
