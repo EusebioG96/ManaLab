@@ -269,11 +269,13 @@ class TestConNavegador(unittest.TestCase):
 
     def test_el_aviso_se_anuncia_con_una_region_viva_que_se_rellena_despues(self):
         contexto, pagina = self.abrir("es/")
-        pagina.evaluate("window.__vivas = []; new MutationObserver((m) => m.forEach((x) => window.__vivas.push([x.type, x.target.className, x.addedNodes.length]))).observe(document.body, {subtree: true, childList: true, characterData: true})")
+        # al insertarse la tarjeta, su región viva debe estar vacía (si llega ya con texto, muchos lectores de pantalla no la anuncian)
+        pagina.evaluate("""window.__alInsertar = null; new MutationObserver((lista) => lista.forEach((m) => m.addedNodes.forEach((n) => {
+          if (n.classList && n.classList.contains('aviso-descarga')) window.__alInsertar = n.querySelector('.ad-lector').textContent; }))).observe(document.body, {childList: true})""")
         self.primer_clic(pagina)
         lector = ".aviso-descarga [role=status][aria-live=polite]"
         esperar_hasta(pagina, lambda: pagina.inner_text(lector).strip() == construir_web.TEXTOS_AVISO["es"]["titulo"], "el texto anunciado en la región viva")
-        # la región ya estaba en el DOM, vacía, cuando se le escribió el texto
+        self.assertEqual(pagina.evaluate("window.__alInsertar"), "", "la región viva se inserta vacía y se rellena después")
         self.assertEqual(pagina.evaluate("document.querySelector('.aviso-descarga .ad-lector').childNodes.length"), 1)
         contexto.close()
 
