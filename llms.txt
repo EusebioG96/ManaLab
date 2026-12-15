@@ -1,0 +1,28 @@
+# ManaLab
+
+> ManaLab is a free match tracker for MTG Arena and Magic Online (MTGO). It runs on Windows 10 and 11, needs no account and keeps your games on your PC.
+
+- What it records: every Arena and Magic Online match, with opening hands, mulligans, play or draw, the opponent's deck, statistics and a step-by-step replay. Arena drafts are recorded pick by pick (from version 3.1).
+- Overlay: optional separate window with the cards left in your library and the odds of drawing each one. It shows only public information or what follows from cards already played, never hidden information.
+- Limited: Draft and Sealed games are recorded too.
+- Price: the tracker is free, with one free AI analysis of a lost game every week. The only paid part is the optional AI membership, $6 per month on Metafy.
+- Privacy: games, screenshots and statistics are stored on your PC. ManaLab reads the log files the games write; it doesn't modify the games, read their memory or connect to their servers.
+- Not available for Mac, Linux or phones.
+- ManaLab is unofficial and not affiliated with Wizards of the Coast.
+
+## Main pages
+- [Home and download](https://manalab.es/): what it does, how to start and FAQ
+- [Magic Online tracker](https://manalab.es/magic-online/): what it saves from MTGO and how it works
+- [MTG Arena overlay](https://manalab.es/overlay/): library, draw odds and what the opponent revealed
+- [MTG Arena draft tracker](https://manalab.es/mtg-arena-draft-tracker/): how to record and review drafts
+- [MTG Arena match history](https://manalab.es/mtg-arena-match-history/): how to see past matches and win rate
+- [Magic Online match history](https://manalab.es/mtgo-match-history/)
+- [Is ManaLab safe?](https://manalab.es/safety/): what it reads, what it sends and how to check it
+
+## Help
+- [Enable Detailed Logs in MTG Arena](https://manalab.es/detailed-logs/)
+- [Where Player.log is and why it's empty](https://manalab.es/player-log/)
+- [User guide](https://manalab.es/guia/guia_manalab_en.html)
+
+## Other languages
+- [Español](https://manalab.es/es/) · [日本語](https://manalab.es/ja/) · [Português (Brasil)](https://manalab.es/pt/) · [Français](https://manalab.es/fr/) · [Deutsch](https://manalab.es/de/) · [Italiano](https://manalab.es/it/) · [한국어](https://manalab.es/ko/) · [中文](https://manalab.es/zh/)

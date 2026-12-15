@@ -69,7 +69,9 @@ EVENTOS_PREFIJOS = ["descarga-portada", "descarga-aviso", "descarga-mtgo", "desc
                     "descarga-movil-coaches", "compartir-movil", "compartir-movil-coaches",
                     # web, tandas 1-3 (10/11): botones de portada, guías y páginas nuevas
                     "descarga-cabecera", "descarga-hero", "descarga-motivos", "descarga-funciones", "descarga-final",
-                    "guia-descarga", "descarga-logs", "descarga-overlay"]
+                    "guia-descarga", "descarga-logs", "descarga-overlay",
+                    # ML-503: «Descargar de nuevo» del aviso; prefijo propio, no suma a las descargas (son repeticiones de quien ya descargó)
+                    "descarga-repetida-portada"]
 EVENTOS_IDIOMAS = ("en", "es", "pt", "ja")
 
 
@@ -386,7 +388,8 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
                     # diferencia del grupo = suma de las diferencias de sus miembros
                     miembros = [k for k in de if (RE_IDIOMA.match(k).group(1) if RE_IDIOMA.match(k) else k) == pref]
                     dif = f" (+{sum(de[k] for k in miembros)} {periodo})"
-                L.append(f"- {pref}: **{g['total']}**{dif}" + (f" [{idiomas}]" if idiomas else ""))
+                repeticion = " (repeticiones: no son descargas nuevas)" if pref.startswith("descarga-repetida") else ""
+                L.append(f"- {pref}: **{g['total']}**{dif}{repeticion}" + (f" [{idiomas}]" if idiomas else ""))
             if not hay:
                 L.append("- Sin eventos registrados todavía.")
             if ev_motivo:

@@ -74,6 +74,7 @@ class TestRegenerarWeb(unittest.TestCase):
         shutil.copytree(RAIZ / "plantillas", self.tmp / "plantillas")
         shutil.copy(RAIZ / "version.json", self.tmp / "version.json")
         shutil.copy(RAIZ / "contenido.json", self.tmp / "contenido.json")
+        shutil.copytree(RAIZ / "datos", self.tmp / "datos")   # portada V3: cifra de descargas
         for _lanz in (W.VIDEO_LANZAMIENTO, W.POSTER_LANZAMIENTO):   # el vídeo del lanzamiento decide el héroe de las portadas
             if (RAIZ / _lanz).is_file():
                 (self.tmp / _lanz).parent.mkdir(parents=True, exist_ok=True)
@@ -109,13 +110,17 @@ class TestWorkflow(unittest.TestCase):
         self.assertEqual(self.on["release"]["types"], ["published"])
         self.assertIn("workflow_dispatch", self.on)
 
+    def test_recuento_de_descargas_cada_3_dias(self):
+        # decisión de Eusebio (15/12/2026): además de con cada release, la cifra se actualiza cada 3 días
+        self.assertEqual([c["cron"] for c in self.on["schedule"]], ["17 5 */3 * *"])
+
     def test_permisos_minimos(self):
         self.assertEqual(self.wf["permissions"], {"contents": "write"})
 
     def test_workflow_incluye_todas_las_paginas(self):
         texto = (RAIZ / ".github/workflows/version_json.yml").read_text(encoding="utf-8")
-        self.assertIn("git add version.json '*.html'", texto)
-        self.assertIn("git diff --quiet -- version.json '*.html'", texto)
+        self.assertIn("git add version.json datos/descargas.json '*.html'", texto)   # portada V3: la cifra de descargas también se commitea
+        self.assertIn("git diff --quiet -- version.json datos/descargas.json '*.html'", texto)
 
     def test_usa_token_y_hace_commit_a_main(self):
         texto = (RAIZ / ".github/workflows/version_json.yml").read_text(encoding="utf-8")

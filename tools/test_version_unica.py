@@ -41,6 +41,7 @@ def _copiar_repositorio(destino: Path) -> None:
     shutil.copytree(RAIZ / construir_web.CARPETA_PLANTILLAS, destino / construir_web.CARPETA_PLANTILLAS)
     shutil.copy(RAIZ / construir_web.ARCHIVO_VERSION, destino / construir_web.ARCHIVO_VERSION)
     shutil.copy(RAIZ / construir_web.ARCHIVO_CONTENIDO, destino / construir_web.ARCHIVO_CONTENIDO)
+    shutil.copytree(RAIZ / "datos", destino / "datos")   # portada V3: cifra de descargas
     for _lanz in (construir_web.VIDEO_LANZAMIENTO, construir_web.POSTER_LANZAMIENTO):   # el vídeo del lanzamiento decide el héroe de las portadas
         if (RAIZ / _lanz).is_file():
             (destino / _lanz).parent.mkdir(parents=True, exist_ok=True)

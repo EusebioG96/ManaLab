@@ -107,7 +107,7 @@ class QaWebNavegador(unittest.TestCase):
     def test_ningun_chip_de_ruta_desborda_a_320_y_en_escritorio_no_se_parte(self):
         paginas = sorted(f"/{p.parent.relative_to(self.raiz).as_posix()}/".replace("/./", "/")
                          for p in self.raiz.rglob("index.html") if 'class="ruta"' in p.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(paginas), 5)
+        self.assertGreaterEqual(len(paginas), 2)   # portada V3: las portadas ya no llevan chips de ruta; quedan las páginas de guía
         for ruta in paginas + ["/ja/"]:
             for ancho in (320, 390):
                 contexto, pagina = self.pagina(self.rapido, ruta, ancho)
@@ -116,7 +116,7 @@ class QaWebNavegador(unittest.TestCase):
                 contexto.close()
                 self.assertLessEqual(medidas["desborde"], 0, f"{ruta} a {ancho}px desplaza la página en horizontal")
                 self.assertTrue(all(derecha <= 0 for derecha in medidas["chips"]), f"{ruta} a {ancho}px: un chip sale de la pantalla")
-        contexto, pagina = self.pagina(self.rapido, "/es/", 1366)
+        contexto, pagina = self.pagina(self.rapido, paginas[0], 1366)
         alto = pagina.evaluate("[...document.querySelectorAll('.ruta')].map(e => e.getBoundingClientRect().height)")
         contexto.close()
         self.assertTrue(alto and all(a < 30 for a in alto), "en escritorio el chip debe seguir en una sola línea")

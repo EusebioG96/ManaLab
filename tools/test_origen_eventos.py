@@ -117,7 +117,7 @@ class TestConNavegador(unittest.TestCase):
 
     def evento_del_boton_hero(self, ruta: str, referente: str | None = None) -> str:
         contexto, pagina = self.abrir(ruta, referente=referente)
-        pagina.click(".hero-cta a[data-descarga]")
+        pagina.click(".actions a[data-descarga]")
         nombre = pagina.evaluate("window.__eventos[0].path")
         self.assertEqual(nombre, pagina.evaluate("window.__eventos[0].title"))
         contexto.close()
@@ -158,7 +158,7 @@ class TestConNavegador(unittest.TestCase):
         pagina.add_init_script("Object.defineProperty(window,'sessionStorage',{get(){throw new Error('bloqueado')}})")
         pagina.route("**/*", self.ruta_red)
         pagina.goto(f"{self.web.url}/index.html?utm_campaign=sin_almacen", wait_until="load")
-        pagina.click(".hero-cta a[data-descarga]")
+        pagina.click(".actions a[data-descarga]")
         self.assertEqual(pagina.evaluate("window.__eventos[0].path"), "descarga-portada-en-hero-utm-sin_almacen")
         contexto.close()
 
@@ -182,7 +182,7 @@ class TestConNavegador(unittest.TestCase):
     def test_con_skipgc_ni_los_eventos_propios_ni_los_de_count_js_cuentan(self):
         contexto, pagina = self.abrir("index.html")
         pagina.evaluate("localStorage.setItem('skipgc','t')")
-        pagina.click(".hero-cta a[data-descarga]")
+        pagina.click(".actions a[data-descarga]")
         self.assertEqual(pagina.evaluate("window.__eventos.length"), 0)
         contexto.close()
         contexto, pagina = self.abrir("es/index.html", 390, 844, movil=True)
@@ -224,7 +224,7 @@ class TestConNavegador(unittest.TestCase):
                 with self.subTest(idioma=idioma, tamano=f"{ancho}x{alto}"):
                     contexto, pagina = self.abrir(ruta, ancho, alto, movil=True)
                     m = pagina.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect();
-                      const c = r('.movil-caja'), k = r('[data-compartir]'), f = r('.movil-correo'), b = r('.movil-correo button'), h = r('h1'), s = r('p.sub');
+                      const c = r('.movil-caja'), k = r('[data-compartir]'), f = r('.movil-correo'), b = r('.movil-correo button'), h = r('h1'), s = r("p.lead");
                       return { cTop: c.top, kBottom: k.bottom, fTop: f.top, bBottom: b.bottom, hBottom: h.bottom, sTop: s.top, ancho: document.documentElement.scrollWidth,
                                titulo: getComputedStyle(document.querySelector('.movil-tit')).display }; }""")
                     self.assertLessEqual(m["bBottom"], alto - 120, "el botón de enviar debe verse aun con las barras del navegador")   # ~120 px de barras

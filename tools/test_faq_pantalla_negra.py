@@ -51,12 +51,10 @@ def comprobar(html, idioma):
     smartscreen, negra = PREGUNTAS[idioma]
     visibles = faq_visible(html)
     preguntas = [q for _, q, _ in visibles]
-    idx = next((i for i, q in enumerate(preguntas) if smartscreen in q), None)
-    if idx is None or idx + 1 >= len(visibles):
-        return ["no se encuentra la pregunta de SmartScreen"]
-    atributos, pregunta, respuesta = visibles[idx + 1]
+    # En la portada V3 la pregunta de SmartScreen ya no está en la FAQ (vive en /magic-online/); la de pantalla negra es la última.
+    atributos, pregunta, respuesta = visibles[-1]
     if atributos.strip() != 'id="pantalla-negra"':
-        fallos.append(f"falta details id=pantalla-negra justo después de SmartScreen: {atributos!r}")
+        fallos.append(f"falta details id=pantalla-negra como última pregunta de la FAQ: {atributos!r}")
     if pregunta != negra:
         fallos.append(f"pregunta distinta: {pregunta!r}")
     if f'href="{ENLACE_WEBVIEW2}" target="_blank" rel="noopener"' not in respuesta:
@@ -88,8 +86,10 @@ class TestFaqPantallaNegra(unittest.TestCase):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
                 html = ruta.read_text(encoding="utf-8")
-                self.assertIn("location.hash", html)
-                self.assertIn("getElementById", html)
+                self.assertIn('src="/portada.js"', html)   # el script (location.hash + getElementById) vive ahora en portada.js
+                js = (RAIZ / "portada.js").read_text(encoding="utf-8")
+                self.assertIn("location.hash", js)
+                self.assertIn("getElementById", js)
                 self.assertEqual(html.count('id="pantalla-negra"'), 1)
 
     def test_mutaciones_las_detecta_el_comprobador(self):
@@ -101,8 +101,8 @@ class TestFaqPantallaNegra(unittest.TestCase):
                 "enlace roto": html.replace(f'href="{ENLACE_WEBVIEW2}"', 'href="https://developer.microsoft.com/otra/"'),
                 "sin noopener": html.replace(f'href="{ENLACE_WEBVIEW2}" target="_blank" rel="noopener"', f'href="{ENLACE_WEBVIEW2}"'),
                 "sin ruta del log": html.replace(RUTA_LOG, "%TEMP%", 1),
-                "fuera de sitio": re.sub(r'(<details id="pantalla-negra">.*?</details>\n)(<details id="magic-online">)', r"\2", html, flags=re.S),
-                "sin la pregunta en el JSON-LD": re.sub(r'\{"@type": "Question", "name": "' + re.escape(negra) + r'".*?\}\}, ', "", html, count=1),
+                "fuera de sitio": re.sub(r'(<details><summary>)(.*?)(<details id="pantalla-negra">.*?</details>\n?)', r"\3\1\2", html.replace('<details data-solo-pc>', '<details data-solo-pc>', 1), count=1, flags=re.S),
+                "sin la pregunta en el JSON-LD": re.sub(r', \{"@type": "Question", "name": "' + re.escape(negra) + r'".*?\}\}(?=\])', "", html, count=1),
             }
             for nombre, mutado in mutaciones.items():
                 with self.subTest(idioma=idioma, mutacion=nombre):

@@ -43,8 +43,8 @@ class TestCorreoPruebaGratis(unittest.TestCase):
                             ("ja/index.html", "毎週1回、無料で分析できます。"),
                             ("pt/index.html", "O ManaLab tem uma análise grátis por semana.")):
             with self.subTest(pagina=ruta):
-                # portada: respuesta de la FAQ en HTML y en JSON-LD, y la caja de IA
-                self.assertEqual((RAIZ / ruta).read_text(encoding="utf-8").count(frase), 3)
+                # portada V3: solo en el bloque de la IA (sus preguntas son las de la maqueta)
+                self.assertEqual((RAIZ / ruta).read_text(encoding="utf-8").count(frase), 1)
 
 
 if __name__ == "__main__":

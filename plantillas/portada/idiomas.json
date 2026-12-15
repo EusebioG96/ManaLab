@@ -1,0 +1,11 @@
+{
+ "en": {"nombre": "English", "html": "en", "ruta": "/", "locale": "en_US"},
+ "es": {"nombre": "Español", "html": "es", "ruta": "/es/", "locale": "es_ES"},
+ "pt": {"nombre": "Português (Brasil)", "html": "pt-BR", "ruta": "/pt/", "locale": "pt_BR"},
+ "ja": {"nombre": "日本語", "html": "ja", "ruta": "/ja/", "locale": "ja_JP"},
+ "fr": {"nombre": "Français", "html": "fr", "ruta": "/fr/", "locale": "fr_FR"},
+ "de": {"nombre": "Deutsch", "html": "de", "ruta": "/de/", "locale": "de_DE"},
+ "it": {"nombre": "Italiano", "html": "it", "ruta": "/it/", "locale": "it_IT"},
+ "ko": {"nombre": "한국어", "html": "ko", "ruta": "/ko/", "locale": "ko_KR"},
+ "zh": {"nombre": "简体中文", "html": "zh-Hans", "ruta": "/zh/", "locale": "zh_CN"}
+}
