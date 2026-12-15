@@ -19,7 +19,7 @@ ANCLAS = ("descargar", "preguntas", "contacto", "ia", "empezar", "mtgo", "funcio
 PROHIBIDO = ("maqueta", "mockup", "ficticio", "Cifra de ejemplo", "Sample figure", "assets/", "<select id=\"language\"",
              "180 jugadores", "monthly players", "Notes from players")
 CON_FORMULARIO = ("en", "es", "pt", "ja")
-SIN_APOYO = ("pt", "ja")
+SIN_APOYO = ()   # 15/12/2026: Eusebio pidió el bloque también en pt y ja
 VETADOS = ("sin anuncios", "no ads", "ko-fi", "patreon", "no tracking", "supported by metafy")
 
 

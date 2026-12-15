@@ -51,7 +51,7 @@ class TestPortadasNuevas(unittest.TestCase):
         for c, ruta in NUEVAS.items():
             html = leer(ruta)
             with self.subTest(c=c):
-                for id_ in ("capturas", "como-funciona", "coaches", "apoyo"):
+                for id_ in ("capturas", "como-funciona", "coaches"):   # «apoyo» sí desde el 15/12/2026 (Eusebio)
                     self.assertNotIn(f'id="{id_}"', html)
                 self.assertEqual(html.split("</head>")[1].count('class="aviso-version"'), 1)   # el aviso de la 3.0 (RED-06)
 

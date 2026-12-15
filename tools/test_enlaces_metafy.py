@@ -196,9 +196,12 @@ class TestApoyoMetafy(unittest.TestCase):
                 self.assertIn('<img src="/img/metafy.svg" alt=""', botones[0])
                 self.assertEqual(botones_muertos(html), [])
 
-    def test_con_enlace_pt_y_ja_siguen_sin_bloque(self):
+    def test_con_enlace_pt_y_ja_tambien_llevan_el_bloque(self):
+        # decisión de Eusebio (15/12/2026): el bloque de apoyo va también en pt y ja, con su medición propia
         for idioma in ("pt", "ja"):
-            self.assertNotIn('id="apoyo"', _texto(self.con / PORTADAS[idioma]))
+            html = _texto(self.con / PORTADAS[idioma])
+            self.assertIn('id="apoyo"', html)
+            self.assertIn(f"metafy-apoyo-{idioma}", html)
 
     def test_logotipo_copiado_a_la_web(self):
         svg = RAIZ / "img" / "metafy.svg"

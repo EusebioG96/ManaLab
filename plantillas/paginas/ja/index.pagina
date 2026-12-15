@@ -143,6 +143,7 @@
 <section class="wrap split price" id="ia"><div><small>任意の AI 分析</small><h2>負けた場面、他にどんな手があった？</h2><p>選んだゲームを AI に送ると、別のプレイを提案してくれます。自分でリプレイを見返すのはいつでも無料です。</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> ずっと無料<p>対戦履歴、統計、リプレイ、ドラフト、コーチ向け機能。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>無料ダウンロード</a></article>
 <article><h3>ManaLab + AI</h3><em>$6</em> ／月<p>無料版の全機能と、1日30回までの AI 分析。</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-ja" texto="AI 分析の詳細 ↗" pronto="Metafyでの購読：まもなく開始"}}</article></div></section>
+<div class="wrap">{{APOYO_METAFY eti="プロジェクトを支援" titulo="ManaLabの開発を応援してください" texto="ManaLabは空いた時間で開発しています。ソフトは今後も無料です。" boton="Metafyで支援する" medicion="metafy-apoyo-ja"}}</div>
 {{HUECO_MDN}}
 <section class="wrap" id="preguntas"><small>よくある質問</small><h2>ダウンロードの前に</h2>
 <div class="preguntas">
