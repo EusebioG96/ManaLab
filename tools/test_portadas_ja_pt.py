@@ -65,7 +65,7 @@ class TestPortadasNuevas(unittest.TestCase):
                 self.assertEqual(texto(re.search(r"<h1>(.*?)</h1>", html, re.S).group(1)).replace(" ", ""), f["h1"].replace(" ", ""))
                 self.assertIn("<em>", re.search(r"<h1>(.*?)</h1>", html, re.S).group(1))
                 botones = re.findall(r'<a class="btn"[^>]*data-a-bloque[^>]*>(.*?)</a>', html)
-                self.assertEqual(len(botones), 4)   # cabecera, hero, funciones y final
+                self.assertEqual(len(botones), 5)   # cabecera, hero, funciones, bloque de la IA y final
                 self.assertIn(f["nota"], texto(html[html.index('class="nota-trad"'):]))
 
     def test_botones_de_descarga_con_titulo_del_idioma(self):
@@ -73,7 +73,7 @@ class TestPortadasNuevas(unittest.TestCase):
             html = leer(ruta)
             with self.subTest(c=c):
                 titulos = re.findall(r'data-a-bloque[^>]*data-goatcounter-title="([^"]*)"', html)
-                self.assertEqual(len(titulos), 4)
+                self.assertEqual(len(titulos), 5)
                 for t in titulos + re.findall(r'data-goatcounter-title="(descarga-portada-[^"]*)"', html):
                     self.assertTrue(t.startswith(f"descarga-portada-{c}-"), t)
                 if not construir_web.URL_ENLACE_CORREO:   # ML-296: con el campo de correo activo el bloque no trae el botón de compartir
