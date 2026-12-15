@@ -21,7 +21,7 @@ import construir_web  # noqa: E402
 
 RAIZ = construir_web.RAIZ
 NO_PUBLICADO = {".git", "plantillas", "docs", "tools"}  # lo publicado es el HTML generado, no sus fuentes
-TIPOS = ("descarga", "descarga-movil", "compartir-movil")
+TIPOS = ("descarga", "descarga-movil", "compartir-movil", "descarga-repetida")   # ML-503: «Descargar de nuevo» del aviso
 PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history")
 IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
 POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "final", "arriba", "abajo")
@@ -135,6 +135,7 @@ class TestEventosDeDescarga(unittest.TestCase):
         # el evento del teléfono es el nombre que trae el elemento, no una constante
         self.assertIn('contar(boton.getAttribute("data-titulo"), boton.getAttribute("data-titulo"))', js)
         self.assertIn('contar(zip.getAttribute("data-titulo"), zip.getAttribute("data-titulo"))', js)
+        self.assertIn("contar(nombre, nombre)", js)   # ML-503: «Descargar de nuevo» cuenta con el nombre que trae su enlace (data-titulo)
         # al volver a ordenador se devuelve el nombre guardado del botón
         self.assertIn("data-evento-original", js)
 

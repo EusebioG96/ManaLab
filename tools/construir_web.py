@@ -60,7 +60,7 @@ _PARAMETRO = re.compile(r'(\w+)="([^"]*)"')
 
 # {{EVENTO:tipo}} o {{EVENTO:tipo:posicion}}: nombre del evento de GoatCounter de un botón (ML-280).
 # Esquema único: <tipo>-<pagina>-<idioma>[-<posicion>]; página e idioma salen de la ruta de la página que se genera.
-TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa")
+TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa", "descarga-repetida")
 IDIOMAS_RUTA = ("es", "pt", "ja")  # carpetas de idioma; el resto de rutas son inglés
 _EVENTO = re.compile(r"\{\{EVENTO:([a-z-]+)(?::([a-z0-9]+))?\}\}")
 _PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado": "logs", "aprender": "learn"}  # lo demás: su carpeta
@@ -93,6 +93,34 @@ _FUENTE_WEBM_HERO = re.compile(r'<source src="(?:\.\./|/)?video/hero/manalab-her
 FORMATOS_CAPTURA = ("webp", "jpg")
 _CAPTURA_EN = re.compile(r"(?<![\w/.])((?:https://manalab\.es)?(?:\.\./)*/?img/)en_(\w+)\.(webp|jpg)")
 _FUENTE_MP4_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+\.mp4")
+
+# ML-503: aviso que aparece tras el primer clic en «Descargar» (ordenador). Plantilla única; solo se inserta en las páginas que llevan el botón de
+# descarga de ordenador (``id="enlace-descarga"``), justo antes del script de descarga.js, sin tocar ninguna ``.pagina``.
+PLANTILLA_AVISO = "aviso_descarga.tpl"
+_MARCA_AVISO = re.compile(r"\{\{AVISO:(\w+)\}\}")
+_SCRIPT_DESCARGA = re.compile(r'<script[^>]*src="/descarga\.js"[^>]*></script>')
+CLAVES_AVISO = ("titulo", "paso1", "paso2", "paso3", "enlace", "cerrar")
+# Los tres pasos son los de la portada de cada idioma, letra por letra (el paso 1 sin el punto final: en la portada sigue con dos puntos);
+# test_aviso_descarga.py lo comprueba contra las portadas. Van como HTML (llevan <b>); el resto, como texto.
+# PENDIENTE-MARKETING: título, enlace y texto de cerrar son PROVISIONALES hasta que los confirme Marketing.
+TEXTOS_AVISO = {
+    "en": {"titulo": "Your download has started", "enlace": "Didn't start? Download again", "cerrar": "Close",
+           "paso1": "Before unzipping, right-click the ZIP \u203a Properties \u203a tick <b>Unblock</b> \u203a OK.",
+           "paso2": "Unzip the file and open ManaLab.exe.",
+           "paso3": "If the warning still appears, click <b>More info \u203a Run anyway</b>."},
+    "es": {"titulo": "La descarga ha empezado", "enlace": "\u00bfNo ha empezado? Descargar de nuevo", "cerrar": "Cerrar",
+           "paso1": "Antes de descomprimir, bot\u00f3n derecho en el ZIP \u203a Propiedades \u203a marca <b>Desbloquear</b> \u203a Aceptar.",
+           "paso2": "Descomprime el ZIP y abre ManaLab.exe.",
+           "paso3": "Si aun as\u00ed sale el aviso, pulsa <b>M\u00e1s informaci\u00f3n \u203a Ejecutar de todas formas</b>."},
+    "pt": {"titulo": "O download come\u00e7ou", "enlace": "N\u00e3o come\u00e7ou? Baixar de novo", "cerrar": "Fechar",
+           "paso1": "Antes de extrair, clique com o bot\u00e3o direito no ZIP \u203a Propriedades \u203a marque <b>Desbloquear</b> \u203a OK.",
+           "paso2": "Extraia o arquivo e abra o ManaLab.exe.",
+           "paso3": "Se o aviso ainda aparecer, clique em <b>Mais informa\u00e7\u00f5es \u203a Executar assim mesmo</b>."},
+    "ja": {"titulo": "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u958b\u59cb\u3057\u307e\u3057\u305f", "enlace": "\u59cb\u307e\u3089\u306a\u3044\u5834\u5408\u306f\u3001\u3082\u3046\u4e00\u5ea6\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9", "cerrar": "\u9589\u3058\u308b",
+           "paso1": "\u5c55\u958b\u3059\u308b\u524d\u306b\u3001ZIP\u3092\u53f3\u30af\u30ea\u30c3\u30af \u203a \u30d7\u30ed\u30d1\u30c6\u30a3 \u203a <b>\u30d6\u30ed\u30c3\u30af\u306e\u89e3\u9664</b>\u306b\u30c1\u30a7\u30c3\u30af \u203a OK\u3002",
+           "paso2": "ZIP\u3092\u5c55\u958b\u3057\u3066\u3001ManaLab.exe\u3092\u958b\u304d\u307e\u3059\u3002",
+           "paso3": "\u305d\u308c\u3067\u3082\u8b66\u544a\u304c\u51fa\u308b\u5834\u5408\u306f\u3001<b>\u8a73\u7d30\u60c5\u5831 \u203a \u5b9f\u884c</b>\u3092\u30af\u30ea\u30c3\u30af\u3057\u3066\u304f\u3060\u3055\u3044\u3002"},
+}
 
 # Cita de Luis Salvatto junto al botón de descarga de las portadas en inglés y español (ML-281). Interruptor APAGADO: apagado, la cita
 # no existe en el HTML generado (no se oculta con CSS: no se escribe). Para encenderla, ponlo en True y rellena el enlace a su post.
@@ -356,6 +384,29 @@ def aplicar_correo(fuente: str, relativa: Path, url: str | None = None) -> str:
     return _BLOQUE_CORREO.sub(resolver, fuente)
 
 
+def aplicar_aviso_descarga(pagina: str, relativa: Path, raiz: Path) -> str:
+    """ML-503: inserta la plantilla del aviso de descarga, con los textos del idioma de la ruta, justo antes del script de descarga.js.
+
+    Solo actúa en las páginas con el botón de descarga de ordenador (``id="enlace-descarga"``); las demás quedan igual. Lanza ValueError si el
+    idioma no tiene textos, si falta una clave o si la página no carga descarga.js una sola vez (el aviso no tendría quien lo monte).
+    """
+    if 'id="enlace-descarga"' not in pagina:
+        return pagina
+    _, idioma = pagina_e_idioma(relativa)
+    textos = TEXTOS_AVISO.get(idioma)
+    if textos is None or any(not textos.get(clave) for clave in CLAVES_AVISO):
+        raise ValueError(f"{relativa.as_posix()}: faltan los textos del aviso de descarga en el idioma {idioma!r} (TEXTOS_AVISO en construir_web.py)")
+    etiquetas = _SCRIPT_DESCARGA.findall(pagina)
+    if len(etiquetas) != 1:
+        raise ValueError(f"{relativa.as_posix()}: tiene el botón de descarga pero carga descarga.js {len(etiquetas)} veces (debe ser 1)")
+    plantilla = _leer(raiz / CARPETA_PLANTILLAS / PLANTILLA_AVISO)
+    for clave in _MARCA_AVISO.findall(plantilla):
+        if clave not in CLAVES_AVISO:
+            raise ValueError(f"{PLANTILLA_AVISO}: clave de texto desconocida: {clave!r}")
+    aviso = _MARCA_AVISO.sub(lambda m: html.escape(textos[m.group(1)], quote=True) if m.group(1) == "cerrar" else textos[m.group(1)], plantilla)
+    return pagina.replace(etiquetas[0], aviso + etiquetas[0], 1)
+
+
 def aplicar_eventos(fuente: str, relativa: Path) -> str:
     """Resuelve los ``{{EVENTO:tipo[:posicion]}}`` de una página con su nombre de evento (tipo-pagina-idioma[-posicion])."""
     pagina, idioma = pagina_e_idioma(relativa)
@@ -452,6 +503,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         fuente = _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
         pagina = aplicar_correo(aplicar_enlaces(expandida, enlaces), relativa)
+        pagina = aplicar_aviso_descarga(pagina, relativa, raiz)   # ML-503: antes de los eventos (la plantilla lleva su {{EVENTO:descarga-repetida}})
         pagina = aplicar_fecha_blog(pagina, relativa)   # ML-345: fecha única del blog
         pagina = aplicar_mdn(pagina, relativa, pagina_e_idioma(relativa)[1], raiz)   # ML-325: huecos de anuncio de MDN (antes de los eventos: el anuncio de casa lleva el suyo)
         pagina = aplicar_video_lanzamiento(aplicar_cita(aplicar_eventos(pagina, relativa), relativa), relativa, raiz)
