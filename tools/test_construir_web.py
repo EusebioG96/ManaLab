@@ -43,6 +43,7 @@ class TestWebGeneradaDesdePlantillas(unittest.TestCase):
             shutil.copytree(RAIZ / construir_web.CARPETA_PLANTILLAS, copia / construir_web.CARPETA_PLANTILLAS)
             shutil.copy(RAIZ / construir_web.ARCHIVO_VERSION, copia / construir_web.ARCHIVO_VERSION)
             shutil.copy(RAIZ / construir_web.ARCHIVO_CONTENIDO, copia / construir_web.ARCHIVO_CONTENIDO)
+            shutil.copytree(RAIZ / "datos", copia / "datos")   # portada V3: cifra de descargas
             for _lanz in (construir_web.VIDEO_LANZAMIENTO, construir_web.POSTER_LANZAMIENTO):   # el vídeo del lanzamiento decide el héroe de las portadas
                 if (RAIZ / _lanz).is_file():
                     (copia / _lanz).parent.mkdir(parents=True, exist_ok=True)
@@ -63,7 +64,10 @@ class TestWebGeneradaDesdePlantillas(unittest.TestCase):
         fuentes = "".join(p.read_text(encoding="utf-8") for p in (carpeta / construir_web.CARPETA_PAGINAS).rglob("*.pagina"))
         fuentes += "".join(p.read_text(encoding="utf-8") for p in carpeta.glob("*.tpl"))  # una plantilla puede insertar otra (ML-329)
         for plantilla in carpeta.glob("*.tpl"):
+            if plantilla.name == construir_web.PLANTILLA_AVISO:
+                continue   # ML-503: la inserta el generador solo en las páginas con el botón de descarga, sin directiva en ninguna .pagina (ver test_aviso_descarga.py)
             self.assertIn("{{> " + plantilla.stem, fuentes, f"plantilla sin usar: {plantilla.name}")
+        self.assertIn('<template id="aviso-descarga">', (RAIZ / "index.html").read_text(encoding="utf-8"), "la plantilla del aviso sí se usa")
 
     def test_una_plantilla_inexistente_da_error(self):
         with self.assertRaises(ValueError):

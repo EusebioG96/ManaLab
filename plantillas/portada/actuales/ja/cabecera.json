@@ -1,0 +1,13 @@
+{
+ "title": "MTGアリーナ戦績トラッカー｜勝率・マリガンを自動記録 ManaLab",
+ "description": "MTGアリーナとMagic Onlineの対戦を自動で記録する無料トラッカー。初手・マリガン、先攻・後攻、相手のデッキを保存し、マッチアップ別の勝率とターンごとのリプレイで振り返れます。アカウント不要。",
+ "og_locale": "ja_JP",
+ "og_image_alt": "ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦",
+ "app_subcategory": "MTGアリーナとMagic Onlineの戦績トラッカー",
+ "screenshot": [
+  "https://manalab.es/img/v22_repeticion.jpg",
+  "https://manalab.es/img/en_panel.jpg",
+  "https://manalab.es/img/en_partida.jpg",
+  "https://manalab.es/img/en_estadisticas.jpg"
+ ]
+}

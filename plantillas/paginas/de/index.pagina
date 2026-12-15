@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ManaLab — Kostenloser Tracker für MTG Arena und Magic Online</title>
+<meta content="ManaLab hält deine Starthände, Mulligans und Ergebnisse fest. Öffne nach dem Match einfach den Zug, der dir noch durch den Kopf geht." name="description"/>
+<link href="https://manalab.es/de/" rel="canonical"/>
+<link href="https://manalab.es/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/fr/" hreflang="fr" rel="alternate"/>
+<link href="https://manalab.es/de/" hreflang="de" rel="alternate"/>
+<link href="https://manalab.es/it/" hreflang="it" rel="alternate"/>
+<link href="https://manalab.es/ko/" hreflang="ko" rel="alternate"/>
+<link href="https://manalab.es/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://manalab.es/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="ManaLab — Kostenloser Tracker für MTG Arena und Magic Online" property="og:title"/>
+<meta content="ManaLab hält deine Starthände, Mulligans und Ergebnisse fest. Öffne nach dem Match einfach den Zug, der dir noch durch den Kopf geht." property="og:description"/>
+<meta content="https://manalab.es/de/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLab-Dashboard mit der heutigen Sitzung, der Siegesserie und einem laufenden Match" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="ManaLab — Kostenloser Tracker für MTG Arena und Magic Online" name="twitter:title"/>
+<meta content="ManaLab hält deine Starthände, Mulligans und Ergebnisse fest. Öffne nach dem Match einfach den Zug, der dir noch durch den Kopf geht." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/de/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/de/", "inLanguage": "de", "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/de/", "description": "ManaLab hält deine Starthände, Mulligans und Ergebnisse fest. Öffne nach dem Match einfach den Zug, der dir noch durch den Kopf geht.", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "{{VERSION}}", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/de/#app", "isPartOf": {"@id": "https://manalab.es/de/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/de/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Ist ManaLab wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Verlauf, Replays, Drafts, Statistiken und Coaching sind kostenlos. Nur die optionale KI-Analyse kostet etwas."}}, {"@type": "Question", "name": "Brauche ich ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du brauchst weder eine Anmeldung noch eine E-Mail-Adresse."}}, {"@type": "Question", "name": "Geht das auch mit Magic Online?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. ManaLab liest die Dateien, die beim Spielen entstehen. Geschätzte Angaben wie die Zugphasen sind im Replay mit ≈ markiert."}}, {"@type": "Question", "name": "Wo bleiben meine Daten?", "acceptedAnswer": {"@type": "Answer", "text": "Der Verlauf bleibt auf deinem PC. Für eine KI-Analyse werden die Daten der gewählten Partie übertragen. In der Datenschutzerklärung findest du Näheres zu anderen Verbindungen."}}, {"@type": "Question", "name": "Wie prüfe ich den Download?", "acceptedAnswer": {"@type": "Answer", "text": "Lies die Anleitung zur Überprüfung (EN) und die Versionshinweise, bevor du die ZIP öffnest."}}, {"@type": "Question", "name": "Läuft ManaLab auf Mac oder Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Zurzeit unterstützt ManaLab nur Windows 10 und 11."}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/video/manalab-3.0-poster.jpg"><style>{{> css_portada}}</style></head>
+<body>
+<!-- aviso de la versión nueva: quitar o cambiar en la siguiente release -->
+<div class="aviso-version" role="note">
+<div class="envoltura">
+<span><b>ManaLab 3.1 ist da und speichert deine Drafts.</b></span>
+<a href="https://github.com/EusebioG96/ManaLab/releases/latest">Neuerungen ansehen →</a>
+</div>
+</div>
+<header><div class="wrap bar"><a class="brand" href="/de/"><img src="/img/logo-claro.png" width="37" height="37" alt="">ManaLab</a>
+<nav id="nav" aria-label="Menü"><a href="#funciones">Funktionen</a><a href="#empezar">Einstieg</a><a href="#mtgo">MTGO</a><a href="#preguntas">FAQ</a><a href="/learn/" hreflang="en">Tipps ↗</a></nav>
+<details class="idiomas"><summary aria-label="Sprache: DE">DE</summary><ul>
+<li><a href="/" hreflang="en" lang="en">English</a></li>
+<li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+<li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+<li><a href="/de/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+<li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+</ul></details>
+<a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:cabecera}}" data-goatcounter-title="{{EVENTO:descarga:cabecera}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Gratis laden</a>
+<details class="menu"><summary aria-label="Menü" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div class="menu-caja"><nav aria-label="Menü"><a href="#funciones">Funktionen</a><a href="#empezar">Einstieg</a><a href="#mtgo">MTGO</a><a href="#preguntas">FAQ</a><a href="/learn/" hreflang="en">Tipps ↗</a></nav></div></details></div></header>
+
+<main id="inicio"><div class="sky">
+<section class="wrap hero portada"><div><small>Kostenloser Tracker für MTG Arena und Magic Online</small>
+<h1>Spiel besser.<br><em>Mit jeder<br>Partie.</em></h1>
+<div data-movil-aqui></div>
+<p class="lead">ManaLab hält deine Starthände, Mulligans und Ergebnisse fest. Öffne nach dem Match einfach den Zug, der dir noch durch den Kopf geht.</p>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab gratis laden</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="ManaLab in 15 Sekunden"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>15 Sek. Demo</a></div>
+{{CITA_SALVATTO}}
+<div class="meta"><span>Windows 10 und 11 · Portable ZIP · Ohne Konto</span> · <span>Version <span data-version>{{VERSION}}</span></span> · <a href="/safety/" hreflang="en">Download prüfen (EN)</a></div><button class="copy" type="button" data-copiar data-copiado="Link kopiert" data-texto-copia="Link kopieren">Downloadlink für den PC kopieren</button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>In der App</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="ManaLab in 15 Sekunden" aria-label="Demo vergrößern"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="ManaLab in 15 Sekunden"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
+</div>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Abspielen" data-pause="Ⅱ Pause">Ⅱ Pause</button><span>15 Sek. Demo &nbsp; / &nbsp; Beispieldaten</span></div><script>
+(function () {
+  /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
+  var v = document.getElementById("intro"), t = document.getElementById("toggle");
+  if (!v || !t) return;
+  var c = navigator.connection || {}, fuentes = null;
+  function etiqueta() { t.textContent = v.paused ? t.getAttribute("data-play") : t.getAttribute("data-pause"); }
+  function sinReproducir() {
+    v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none";
+    fuentes = Array.prototype.map.call(v.querySelectorAll("source"), function (s) { s.remove(); return s; });
+    v.load();
+  }
+  function arrancar() {
+    if (fuentes) { fuentes.forEach(function (s) { v.appendChild(s); }); fuentes = null; v.preload = "auto"; v.load(); }
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }
+  var quieto = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || c.saveData === true;
+  var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+  if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
+  if (telefono) sinReproducir();
+  else { v.preload = "auto"; var arranque = v.play(); if (arranque && arranque.catch) arranque.catch(function () {}); }
+  t.hidden = false; etiqueta();
+  v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
+  t.addEventListener("click", arrancar);
+  v.addEventListener("click", arrancar);
+})();
+</script></div></section></div>
+<div class="band numbers"><div class="wrap totals">
+<div><strong>515</strong> <span>ZIP-Downloads</span> <span class="corte">(Stand 14. Dezember 2026)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
+<div><strong>9</strong> <span>Sprachen</span></div>
+</div></div>
+{{HUECO_MDN}}
+<section class="wrap center" id="funciones"><h2>Deine Matches von gestern Abend</h2><p>Die Notizen, die du sonst nebenbei machst, übernimmt ManaLab.</p><div class="grid">
+<article><a class="frame" href="/video/funciones/03-opening-hand-mulligans.mp4" data-open="video" data-titulo="Starthände und Mulligans"><img src="/video/funciones/03-opening-hand-mulligans.jpg" width="1280" height="720" loading="lazy" alt="Starthände und Mulligans"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>01 &nbsp; / &nbsp; Mulligans</small><h3>Was hab ich in Spiel zwei behalten?</h3><p>Vergleiche die ersten sieben Karten mit deiner tatsächlichen Starthand. Wie oft gewinnst du nach einem Mulligan?</p></article>
+<article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="Matchup-Statistiken"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="Matchup-Statistiken"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>02 &nbsp; / &nbsp; Statistiken</small><h3>Wie läuft’s gegen Dimir?</h3><p>Schau dir deine Bilanz mit diesem Deck gegen Dimir an. Wie sieht sie aus, wenn du nicht anfängst?</p></article>
+<article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="Replay Zug für Zug"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="Replay Zug für Zug"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>03 &nbsp; / &nbsp; Replays</small><h3>War das Removal zu früh?</h3><p>Geh einen Zug weiter und schau nach, was danach auf den Tisch kam. Markiere die Stelle fürs nächste Testen.</p></article></div><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:funciones}}" data-goatcounter-title="{{EVENTO:descarga:funciones}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Kostenlos loslegen</a></section>
+<div class="band">
+<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="Arena und MTGO in einer Übersicht"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="Arena und MTGO in einer Übersicht"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>Du spielst beides?</h2><p>Deine Magic-Online-Liga und die Arena-Partien von gestern stehen im selben Verlauf. Die Ligamatches erkennst du am MTGO-Kürzel.</p><p><b>Arena</b> · Detaillierte Protokolle einmal aktivieren.<br><b>MTGO</b> · Keine Einrichtung nötig.</p><a href="/magic-online/" hreflang="en">Was ManaLab in MTGO erfasst (EN) →</a></div></section></div>
+
+<section class="wrap split reverse" id="draft"><div><small>Draft in Arena</small><h2>Was war noch im Booster?</h2><p>Geh zu dem Pick zurück, bei dem du die Farben gewechselt hast. Welche Karten hast du weitergegeben und welche haben es unter die letzten 40 geschafft?</p><a href="/mtg-arena-draft-tracker/" hreflang="en">Draft ansehen (EN) →</a></div><a class="frame" href="/img/guias/draft_packs_picks_en.webp" data-open="imagen" data-titulo="Zweiter Booster, zweiter Pick"><img src="/img/guias/draft_packs_picks_en.webp" width="1696" height="800" loading="lazy" alt="Zweiter Booster, zweiter Pick"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a></section>
+<div class="band">
+<section class="wrap center" id="empezar"><div id="descargar"><small>Erste Schritte</small><h2>Vor dem ersten Match</h2></div><div class="grid steps">
+
+<article><em>01</em><h3>ManaLab laden</h3><p>Entpacke die ZIP unter Windows 10 oder 11 und öffne ManaLab.exe. Du brauchst kein Konto.</p></article>
+
+<article><em>02</em><h3>Spiel einrichten</h3><p>Aktiviere in Arena die Option <a href="/detailed-logs/" hreflang="en">„Detaillierte Protokolle“ (EN)</a> unter Optionen → Konto. In Magic Online ist alles bereit.</p></article>
+
+<article><em>03</em><h3>Losspielen</h3><p>Starte die Aufzeichnung und lass ManaLab offen. Sobald das Match vorbei ist, erscheint es in der Übersicht.</p></article></div>
+<p class="paso-descarga"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:descargar}}" data-goatcounter-title="{{EVENTO:descarga:descargar}}" id="enlace-descarga" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab gratis laden</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">Downloadlink für den PC kopieren</h4>
+<p><button class="btn" data-compartir data-copiado="Link kopiert" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/de/" type="button"><span>Link kopieren</span></button></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">ManaLab gratis laden</a></p>
+</div></template>
+<p class="nota-smartscreen destacado" data-solo-pc>Vor dem Entpacken: Rechtsklick auf die ZIP-Datei › Eigenschaften › <b>Zulassen</b> anhaken › OK. Dann zeigt Windows nicht „Der Computer wurde durch Windows geschützt“ an und blockiert die Programmdateien nicht. Erscheint die Warnung trotzdem, klicke auf <b>Weitere Informationen › Trotzdem ausführen</b>.</p>
+<details data-solo-pc><summary>Du hattest ManaLab schon?</summary>
+<p>Das ist nur beim ersten Download nötig: Spätere Versionen installiert die App selbst, ganz ohne Warnung.</p>
+<p>Du hast 2.1.0, 2.1.1 oder 2.1.2? Aktualisiere ein letztes Mal von Hand: Gib die ZIP-Datei wie oben beschrieben frei und entpacke sie über deinen ManaLab-Ordner (deine Partien und Einstellungen bleiben erhalten). Diese Versionen konnten sich öffnen und schließen, ohne ein Fenster anzuzeigen; ab 2.2 installieren sich neue Versionen von selbst über die App.</p>
+<p><a href="/safety/" hreflang="en">Ist das sicher? Prüfe es selbst (EN) →</a></p></details>
+<p class="meta"><a href="/guia/guia_manalab_de.html" hreflang="de">Kurzanleitung</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">Download prüfen (EN)</a></p>
+</section></div>
+
+<section class="wrap split price" id="ia"><div><small>Optionale KI-Analyse</small><h2>Noch eine Meinung zur Niederlage?</h2><p>Schick die Partie zur Analyse an die KI, um andere Spielzüge zu prüfen. Deine Replays kannst du jederzeit kostenlos ansehen.</p></div><div class="plans">
+<article><h3>ManaLab</h3><em>$0</em> dauerhaft<p>Verlauf, Statistiken, Replays, Drafts und Coaching-Werkzeuge.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Gratis laden</a></article>
+<article><h3>ManaLab + KI</h3><em>$6</em> / Monat<p>Alles aus der Gratisversion plus bis zu 30 Analysen täglich.</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-de" texto="Zur KI-Analyse ↗" pronto="Zur KI-Analyse"}}</article></div></section>
+<div class="wrap">{{APOYO_METAFY eti="Projekt unterstützen" titulo="Hilf mit, dass ManaLab weitergeht" texto="ManaLab entsteht in der Freizeit. Das Programm bleibt kostenlos." boton="Auf Metafy unterstützen" medicion="metafy-apoyo-de"}}</div>
+{{HUECO_MDN}}
+<section class="wrap" id="preguntas"><small>FAQ</small><h2>Vor dem Download</h2>
+<div class="preguntas">
+<details><summary>Ist ManaLab wirklich kostenlos?</summary><p>Ja. Verlauf, Replays, Drafts, Statistiken und Coaching sind kostenlos. Nur die optionale KI-Analyse kostet etwas.</p></details>
+<details><summary>Brauche ich ein Konto?</summary><p>Nein. Du brauchst weder eine Anmeldung noch eine E-Mail-Adresse.</p></details>
+<details id="magic-online"><summary>Geht das auch mit Magic Online?</summary><p>Ja. ManaLab liest die Dateien, die beim Spielen entstehen. Geschätzte Angaben wie die Zugphasen sind im Replay mit ≈ markiert.</p></details>
+<details><summary>Wo bleiben meine Daten?</summary><p>Der Verlauf bleibt auf deinem PC. Für eine KI-Analyse werden die Daten der gewählten Partie übertragen. In der <a href="/privacy/">Datenschutzerklärung</a> findest du Näheres zu anderen Verbindungen.</p></details>
+<details><summary>Wie prüfe ich den Download?</summary><p>Lies die <a href="/safety/" hreflang="en">Anleitung zur Überprüfung (EN)</a> und die Versionshinweise, bevor du die ZIP öffnest.</p></details>
+<details><summary>Läuft ManaLab auf Mac oder Linux?</summary><p>Zurzeit unterstützt ManaLab nur Windows 10 und 11.</p></details>
+</div>
+</section>
+
+<section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>Speichere dein nächstes Match.</h2><p>Öffne ManaLab vor dem Spielen. Der Verlauf bleibt auf deinem PC.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab gratis laden</a><div class="meta">Dauerhaft kostenlos · Windows 10 und 11 · 9 Sprachen</div><button class="copy" type="button" data-copiar data-copiado="Link kopiert" data-texto-copia="Link kopieren">Downloadlink für den PC kopieren</button></div></section>
+</main>
+
+<footer>
+<div class="envoltura">
+<div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>{{VERSION}}</span></span>
+<a href="/learn/" hreflang="en">Tipps (EN)</a>
+<a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener" target="_blank">Meta list</a>
+<a data-manual href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-manual-en.pdf" rel="noopener">User manual (PDF, English)</a>
+<a href="/novedades/" hreflang="en">Versionshinweise (EN)</a>
+<a href="/magic-online/">Magic Online tracker</a>
+<a href="/detailed-logs/">How to enable detailed logs</a>
+<a href="/overlay/">Overlay and deck tracker</a>
+<a href="/coaches/" hreflang="en">Coaches (EN)</a>
+<a href="#preguntas">FAQ</a>
+<a href="/privacy/">Datenschutz</a>
+<a href="/safety/" hreflang="en">Sicherheit (EN)</a>
+<a href="/#contacto" hreflang="en">Kontakt (EN)</a>
+<a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
+<nav class="fila guias" aria-label="Kurzanleitung"><b>Kurzanleitung</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
+<nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtg-arena-draft-tracker/">MTG Arena draft tracker</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a><a href="/obs/">Scoreboard for OBS</a></nav>
+<p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC. Metadaten von MTGGoldfish. Kartendaten von Scryfall.</p>
+</div>
+</footer>
+
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="Schließen" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">Beispieldaten</div></dialog>
+
+<script defer src="/descarga.js"></script>
+<script defer src="/portada.js"></script>
+<script defer src="/origen.js"></script>
+<script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

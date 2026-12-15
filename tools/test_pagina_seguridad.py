@@ -80,16 +80,16 @@ class TestPaginaSeguridad(unittest.TestCase):
             t = ruta.read_text(encoding="utf-8")
             d = destino[lang]
             with self.subTest(lang=lang):
-                # enlace bajo el botón de la cabecera y, dentro de «Cómo empezar», en el <details> del paso 1 (ML-153)
-                self.assertRegex(t, r'(?s)<p class="nota-hero">.*?<a href="%s">[^<]+→</a></p>' % re.escape(d))
+                # portada V3: enlace de seguridad en la línea bajo el botón del héroe y bajo los tres pasos de «Primeros pasos»
+                self.assertEqual(len(re.findall(r'<div class="meta">.*?<a href="%s">[^<]+</a></div>' % re.escape(d), t, re.S)), 1)
+                self.assertRegex(t, r'(?s)<p class="meta"><a href="[^"]+"[^>]*>[^<]+</a> &nbsp; · &nbsp; <a href="%s">[^<]+</a></p>' % re.escape(d))
+                # el <details> «¿Ya tienes ManaLab?» conserva su enlace (ML-153)
                 self.assertRegex(t, r'(?s)<details data-solo-pc><summary>.*?<p><a href="%s">[^<]+→</a></p></details>' % re.escape(d))
                 # pie con el enlace, junto a Privacidad
                 pie = t[t.index("<footer>"):]
                 self.assertIn('<a href="%s">' % d, pie)
-                # FAQ: «Más detalles» en las respuestas de datos y de aviso de Windows
-                # cabecera, franja de confianza, paso 1, dos de la FAQ y el pie
-                self.assertEqual(t.count('<a href="%s">' % d), 6)
-                self.assertEqual(len(re.findall(r"<p>(?:More details|Más detalles): <a href=\"%s\">" % re.escape(d), t)), 2)
+                # FAQ: respuesta de «¿Cómo puedo comprobar la descarga?» con el enlace a la guía de verificación
+                self.assertRegex(t, r'(?s)<details><summary>[^<]*</summary><p>[^<]*<a href="%s">[^<]+</a>' % re.escape(d))
         for lang in PAGINAS:
             pie = leer(lang)
             pie = pie[pie.index("<footer>"):]

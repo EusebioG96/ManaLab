@@ -52,18 +52,15 @@ VIEJAS = [
 ]
 
 # Cada página que habla del nombre del mazo de MTGO y la frase que menciona el nombre guardado en Magic Online.
+# Portada V3: las portadas (y su JSON-LD) ya no hablan de cómo se nombra el mazo de Magic Online (no hay tarjeta de «Tus mazos»); siguen vigiladas por test_ninguna_frase_vieja.
 PAGINAS = {
-    "index.html": r"saved it with in Magic Online",
     "magic-online/index.html": r"saved it with in Magic Online",
     "novedades/index.html": r"saved it with in Magic Online",
     "coaches/index.html": r"gave it in Magic Online",
-    "es/index.html": r"con el que lo guardaste en Magic Online",
     "es/magic-online/index.html": r"con el que lo guardaste en Magic Online",
     "es/novedades/index.html": r"con el que lo guardaste en Magic Online",
     "es/coaches/index.html": r"el alumno le puso en Magic Online",
-    "pt/index.html": r"nome que você salvou no Magic Online",
     "pt/coaches/index.html": r"o aluno deu a ele no Magic Online",
-    "ja/index.html": r"Magic Onlineで保存した名前",
     "guia/guia_manalab_en.html": r"saved it with in Magic Online",
     "guia/guia_manalab_es.html": r"con el que lo guardaste en Magic Online",
     "guia/guia_manalab_pt.html": r"nome que você salvou no Magic Online",
@@ -118,7 +115,7 @@ class TestNombresMtgo(unittest.TestCase):
 
     def test_el_json_ld_de_las_faq_tambien(self):
         """El texto de las FAQ (JSON-LD) de la portada y de /magic-online/ lleva la regla nueva, no solo el texto visible."""
-        for ruta in ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "magic-online/index.html", "es/magic-online/index.html"):
+        for ruta in ("magic-online/index.html", "es/magic-online/index.html"):   # las portadas V3 ya no hablan de nombres de mazo
             m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.paginas[ruta], re.S)
             self.assertIsNotNone(m, ruta)
             self.assertTrue(re.search(PAGINAS[ruta], m.group(1)), f"{ruta}: el JSON-LD no menciona el nombre guardado")

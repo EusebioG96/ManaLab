@@ -18,7 +18,7 @@ from urllib.parse import urljoin, urlparse
 
 SITIO = "https://manalab.es"
 ARCHIVO_FECHAS = "plantillas/video_fechas.json"  # fecha y hora ISO 8601 con zona (Google la exige) del último commit de cada vídeo, por ruta relativa
-PORTADAS = ("index.html", "es/index.html", "pt/index.html", "ja/index.html")  # sin migas: son el inicio de su idioma
+PORTADAS = ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "fr/index.html", "de/index.html", "it/index.html", "ko/index.html", "zh/index.html")  # sin migas: son el inicio de su idioma
 # Inicio de cada idioma de las páginas interiores: (nombre que ya usa la web, ruta)
 INICIO = {"en": ("Home", "/"), "es": ("Inicio", "/es/"), "pt": ("Início", "/pt/"), "ja": ("ホーム", "/ja/")}
 # Inicio de las guías: el enlace «← …» que la propia guía lleva arriba (ruta y nombre)

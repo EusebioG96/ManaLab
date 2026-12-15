@@ -41,6 +41,11 @@ TEXTOS = {
     "ja": {"pub": "広告", "ruta": "/ja/learn/", "casa_b": "「学ぶ」でマジックのガイドを",
            "casa_s": "Metafyのクリエイターによる、アリーナとMagic Online向け。", "casa_e": "ガイドを見る →"},
 }
+# fr, de, it, ko y zh (portada V3 en nueve idiomas): solo la etiqueta «Publicidad» está traducida; el anuncio de casa lleva a /learn/ con su texto inglés
+# y el enlace marcado lang="en".
+for _codigo, _pub in (("fr", "Publicité"), ("de", "Werbung"), ("it", "Pubblicità"), ("ko", "광고"), ("zh", "广告")):
+    TEXTOS[_codigo] = {**TEXTOS["en"], "pub": _pub}
+IDIOMAS_CASA_EN_INGLES = ("fr", "de", "it", "ko", "zh")
 
 _MARCA = re.compile(r"\{\{HUECO_MDN(:suelto)?\}\}\n?")
 
@@ -61,7 +66,8 @@ def html_hueco(idioma: str, suelto: bool = False, posicion: int = 1) -> str:
     """
     t = {clave: html.escape(valor, quote=True) for clave, valor in TEXTOS[idioma].items()}
     evento = f"{{{{EVENTO:{EVENTO_CASA}:{posicion}}}}}"
-    casa = (f'<a class="hm-casa" href="{t["ruta"]}" data-goatcounter-click="{evento}" data-goatcounter-title="{evento}"><span class="hm-t"><strong>{t["casa_b"]}</strong><span>{t["casa_s"]}</span></span>'
+    en_ingles = ' lang="en" hreflang="en"' if idioma in IDIOMAS_CASA_EN_INGLES else ""
+    casa = (f'<a class="hm-casa" href="{t["ruta"]}"{en_ingles} data-goatcounter-click="{evento}" data-goatcounter-title="{evento}"><span class="hm-t"><strong>{t["casa_b"]}</strong><span>{t["casa_s"]}</span></span>'
             f'<em>{t["casa_e"]}</em></a>')
     clase = "hueco-mdn suelto" if suelto else "hueco-mdn"
     return (f'<aside class="{clase}" aria-label="{t["pub"]}"><span class="hm-eti" aria-hidden="true">{t["pub"]}</span>'

@@ -13,13 +13,13 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://manalab.es"
 PAGINAS = {
     "logs-en": dict(ruta="detailed-logs/index.html", lang="en", url="/detailed-logs/", otra="/es/registro-detallado/",
-                    title="How to Enable Detailed Logs in MTG Arena · ManaLab", h1="How to enable detailed logs in MTG Arena",
+                    title="How to Enable Detailed Logs in MTG Arena (MTGA) · ManaLab", h1="How to enable detailed logs in MTG Arena",
                     evento="descarga-logs-en"),
     "logs-es": dict(ruta="es/registro-detallado/index.html", lang="es", url="/es/registro-detallado/", otra="/detailed-logs/",
                     title="Cómo activar el registro detallado en MTG Arena · ManaLab", h1="Cómo activar el registro detallado en MTG Arena",
                     evento="descarga-logs-es"),
     "overlay-en": dict(ruta="overlay/index.html", lang="en", url="/overlay/", otra="/es/overlay/",
-                       title="Free MTG Arena Overlay: Library &amp; Draw Odds · ManaLab", h1="A free overlay and deck tracker for MTG Arena",
+                       title="Free MTG Arena Overlay (MTGA): Library &amp; Draw Odds · ManaLab", h1="A free overlay and deck tracker for MTG Arena (MTGA)",
                        evento="descarga-overlay-en"),
     "overlay-es": dict(ruta="es/overlay/index.html", lang="es", url="/es/overlay/", otra="/overlay/",
                        title="Overlay y deck tracker gratis para MTG Arena · ManaLab", h1="Overlay y deck tracker gratis para MTG Arena",
@@ -73,7 +73,7 @@ class TestPaginas(unittest.TestCase):
 
     def test_sitemap_con_las_cuatro_urls_y_sus_alternates(self):
         sm = leer("sitemap.xml")
-        self.assertEqual(sm.count("<url>"), 47)   # + 4 de /obs/ (MON-43) + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sm.count("<url>"), 52)   # 4 de /obs/ (MON-43) + + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/) + 5 portadas nuevas (fr, de, it, ko, zh)
         for k, p, _ in self.paginas():
             bloque = re.search(r"<url>\s*<loc>%s%s</loc>.*?</url>" % (SITIO, re.escape(p["url"])), sm, re.S)
             self.assertIsNotNone(bloque)
@@ -179,26 +179,19 @@ class TestOverlay(unittest.TestCase):
 
 class TestEnlacesInternos(unittest.TestCase):
     def test_portadas_enlazan_a_las_dos_paginas_en_el_cuerpo_y_en_el_pie(self):
-        textos = {
-            "index.html": ("How to turn it on, step by step →", "Overlay and deck tracker: what it shows →"),
-            "es/index.html": ("Cómo activarlo, paso a paso →", "Overlay y deck tracker: qué muestra →"),
-        }
-        for ruta, (logs, overlay) in ENLACES_INICIO.items():
+        # Portada V3: el cuerpo enlaza al registro detallado desde el paso 2 de «Primeros pasos» (ya no hay tarjeta del overlay: la portada nueva
+        # lleva tres casos de uso) y el pie conserva los dos enlaces.
+        for ruta in ENLACES_INICIO:
             html = leer(ruta)
             with self.subTest(portada=ruta):
                 pie = html[html.index("<footer>"):]
                 cuerpo_ = html[:html.index("<footer>")]
+                cuerpo_ = re.sub(r"<details.*?</details>", "", cuerpo_, flags=re.S)   # las preguntas enlazan aparte
                 self.assertEqual(len(re.findall(r'<a [^>]*href="%s"' % re.escape(ENLACES_INICIO[ruta][0]), cuerpo_)), 1)
-                self.assertEqual(len(re.findall(r'<a [^>]*href="%s"' % re.escape(ENLACES_INICIO[ruta][1]), cuerpo_)), 1)
-                self.assertIn(">%s</a>" % textos[ruta][0], cuerpo_)
-                self.assertIn(">%s</a>" % textos[ruta][1], cuerpo_)
                 for destino in ENLACES_INICIO[ruta]:
                     self.assertIn('href="%s"' % destino, pie)
-                # el enlace del paso va dentro de «Get your game ready» y el del overlay dentro de su tarjeta
                 paso = cuerpo_[cuerpo_.index(ENLACES_INICIO[ruta][0]) - 600:cuerpo_.index(ENLACES_INICIO[ruta][0])]
-                self.assertRegex(paso, r"Detailed Logs|Registro detallado")
-                tarjeta = cuerpo_[cuerpo_.index(ENLACES_INICIO[ruta][1]) - 900:cuerpo_.index(ENLACES_INICIO[ruta][1])]
-                self.assertRegex(tarjeta, r"Overlay while you play|Overlay mientras juegas")
+                self.assertRegex(paso, r"Set up your game|Prepara el juego")
 
     def test_los_enlaces_internos_resuelven_a_un_archivo(self):
         for ruta in list(ENLACES_INICIO) + [p["ruta"] for p in PAGINAS.values()]:
