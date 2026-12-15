@@ -54,6 +54,22 @@ Cada botón de descarga envía un evento propio: `<tipo>-<página>-<idioma>[-<po
 se escribe el nombre: se pone `{{EVENTO:descarga}}` o `{{EVENTO:descarga:hero}}` (con posición si la página tiene varios botones) y
 `construir_web.py` lo completa con la página y el idioma de la ruta. `tools/test_eventos_descarga.py` vigila el patrón y que no se repita ningún nombre.
 
+### Aviso tras pulsar «Descargar» (ML-503)
+
+En ordenador, el primer clic en un botón de descarga (`a[data-descarga][data-goatcounter-click]`, sin la caja de teléfono) baja el ZIP y cuenta
+`descarga-*` como siempre, y además muestra una tarjeta fija abajo a la derecha con los pasos para abrir el programa. Los clics siguientes (en
+cualquier botón, con el aviso abierto o cerrado, también ctrl+clic y botón central) no descargan ni cuentan: devuelven el aviso, le llevan el foco y
+lo resaltan. «Descargar de nuevo», dentro de la tarjeta, baja el ZIP y envía `descarga-repetida-<página>-<idioma>` (+ origen); las repeticiones
+salen en su propio prefijo en `metricas_semanales.py` y no se suman a las descargas. El estado vive en una variable de la página: no se guarda nada.
+
+- La plantilla es `plantillas/aviso_descarga.tpl` (con su `<style>`). **No va en ninguna `.pagina`**: `construir_web.py` (`aplicar_aviso_descarga`) la
+  inserta sola, justo antes de `/descarga.js`, en toda página con `id="enlace-descarga"`; así las portadas nuevas la heredan sin tocarlas.
+- Los textos por idioma están en `TEXTOS_AVISO` (en, es, pt, ja); un idioma sin textos hace fallar la generación. Título, enlace y «cerrar» son
+  provisionales (`PENDIENTE-MARKETING`). Los pasos 1 y 2 son los de la portada y el 3 la frase final de la nota de la página interior, letra por letra.
+- La lógica está en `descarga.js` (bloque «aviso tras pulsar»). Para el segundo clic se para el evento en captura sobre `document` (`count.js` escucha en
+  el propio botón); `origen.js` también captura ahí: usar solo `stopPropagation`. Si el aviso falla, no se para ningún clic.
+- Pruebas: `tools/test_aviso_descarga.py` (estáticas y con Playwright; GitHub se intercepta).
+
 ### Enlace por correo en el teléfono (ML-295)
 
 Las cuatro portadas llevan en su `<template id="bloque-movil">` la marca `{{CORREO_MOVIL txt="…"}}`. Con `URL_ENLACE_CORREO = ""` en
