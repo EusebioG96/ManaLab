@@ -377,6 +377,19 @@ def _head(raiz: Path, codigo: str, datos: dict, t: dict, preguntas: list) -> str
 
 # --------------------------------------------------------------------------- una portada
 
+_VIDEO_FUNCION = re.compile(r"/video/funciones/([\w-]+)\.(mp4|jpg)")
+
+
+def _videos_idioma(raiz: Path, codigo: str, cuerpo: str) -> str:
+    """Cambia cada vídeo de funciones y su póster por los del idioma (``<nombre>-<idioma>``) si ese vídeo está en ``plantillas/video_fechas.json``."""
+    propios = _json(raiz, Path("plantillas") / "video_fechas.json")
+
+    def cambiar(m: re.Match) -> str:
+        nombre = f"video/funciones/{m.group(1)}-{codigo}"
+        return f"/{nombre}.{m.group(2)}" if f"{nombre}.mp4" in propios else m.group(0)
+    return _VIDEO_FUNCION.sub(cambiar, cuerpo)
+
+
 def construir_pagina(raiz: Path, codigo: str) -> str:
     """El texto de la .pagina de un idioma."""
     datos = idiomas(raiz)
@@ -411,7 +424,7 @@ def construir_pagina(raiz: Path, codigo: str) -> str:
         "contacto": contacto, "pie": _pie(raiz, codigo, t),
     }
     banderas = {"franja": descargas is not None, "apoyo": bool(apoyo), "formulario": bool(contacto)}
-    cuerpo = renderizar(_leer(raiz / CARPETA / "portada.tpl"), t, v, banderas)
+    cuerpo = _videos_idioma(raiz, codigo, renderizar(_leer(raiz / CARPETA / "portada.tpl"), t, v, banderas))
     return _head(raiz, codigo, datos, t, items) + cuerpo
 
 

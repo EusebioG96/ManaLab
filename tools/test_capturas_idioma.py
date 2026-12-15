@@ -43,9 +43,16 @@ class TestPaginasUsanSuIdioma(unittest.TestCase):
             self.assertTrue(all(n.startswith("es_") for n in _imagenes(ruta)), ruta)
 
     def test_en_y_ja_siguen_con_las_inglesas(self):
-        for ruta in ("index.html", "magic-online/index.html", "novedades/index.html", "ja/index.html"):
+        for ruta in ("index.html", "magic-online/index.html", "novedades/index.html"):
             usadas = _imagenes(ruta)
             self.assertTrue(usadas and all(n.startswith("en_") for n in usadas), ruta)
+
+    def test_portada_ja_usa_las_capturas_japonesas_del_mtgo(self):
+        """ML-500: el panel de Magic Online de /ja/ es el japonés (la portada V3 no enseña el aviso del banquillo); el resto sigue con las inglesas."""
+        usadas = _imagenes("ja/index.html")
+        self.assertIn("ja_mtgo_panel", usadas)
+        self.assertTrue(all(n.startswith(("en_", "ja_")) for n in usadas))
+        self.assertNotIn("en_mtgo_panel", usadas)
 
     def test_todas_las_capturas_citadas_existen_en_los_dos_formatos(self):
         for ruta in ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "es/magic-online/index.html"):

@@ -120,6 +120,17 @@ class TestPortadasNuevas(unittest.TestCase):
         self.assertIn('"ja": "Windows 10 / 11"', w)
         self.assertIn('"pt-br": "Windows 10 ou 11"', w)
 
+    def test_portada_ja_usa_los_videos_de_funciones_en_japones(self):
+        """ML-500: los vídeos 02, 03 y 05 de /ja/ (con su póster) son los japoneses y existen; la portada inglesa sigue con los suyos."""
+        html, ingles = leer(NUEVAS["ja"]), leer(RAIZ / "index.html")
+        for n in ("02-replay", "03-opening-hand-mulligans", "05-statistics"):
+            for ext in ("mp4", "jpg"):
+                self.assertIn(f"/video/funciones/{n}-ja.{ext}", html)
+                self.assertTrue((RAIZ / "video" / "funciones" / f"{n}-ja.{ext}").is_file())
+            self.assertNotIn(f"/video/funciones/{n}.", html)
+            self.assertIn(f"/video/funciones/{n}.mp4", ingles)
+            self.assertNotIn(f"{n}-ja", ingles)
+
     def test_enlaces_a_paginas_solo_en_ingles_van_marcados(self):
         marca = {"ja": "(EN)", "pt": "(EN)"}   # portada V3: los destinos solo en inglés llevan hreflang="en" y «(EN)"
         for c, ruta in NUEVAS.items():
