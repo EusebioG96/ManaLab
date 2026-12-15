@@ -1,0 +1,1 @@
+{{APOYO_METAFY eti="프로젝트 후원" titulo="ManaLab이 계속될 수 있도록 도와주세요" texto="ManaLab은 여가 시간에 만들고 있습니다. 프로그램은 계속 무료입니다." boton="Metafy에서 후원하기" medicion="metafy-apoyo-ko"}}

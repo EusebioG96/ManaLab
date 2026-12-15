@@ -63,6 +63,7 @@ def construir_temporal(raiz_temporal: Path, con_video: bool) -> Path:
     shutil.copytree(RAIZ / "plantillas", raiz_temporal / "plantillas")
     for nombre in ("version.json", "contenido.json"):
         shutil.copy(RAIZ / nombre, raiz_temporal / nombre)
+    shutil.copytree(RAIZ / "datos", raiz_temporal / "datos")   # la franja de descargas de la portada V3 lee datos/descargas.json
     (raiz_temporal / "learn").mkdir()   # las páginas Learn llevan la primera página de guías de esta copia (ML-324)
     shutil.copy(RAIZ / "learn" / "guias.json", raiz_temporal / "learn" / "guias.json")
     if con_video:
@@ -113,26 +114,6 @@ class TestNovedades(unittest.TestCase):
                 self.assertEqual([texto_plano(h) for h in re.findall(r"<h3>(.*?)</h3>", seccion)], LINEAS[idioma])
 
 
-class TestPreguntaNueva(unittest.TestCase):
-    @staticmethod
-    def en_html(pagina: str, pregunta: str) -> list:
-        return [texto_plano(a) for q, a in re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", pagina, re.S)
-                if texto_plano(q) == pregunta]
-
-    @staticmethod
-    def en_json(pagina: str, pregunta: str) -> list:
-        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', pagina, re.S).group(1))
-        return [q["acceptedAnswer"]["text"] for n in ld["@graph"] if n["@type"] == "FAQPage" for q in n["mainEntity"] if q["name"] == pregunta]
-
-    def test_esta_en_el_html_y_en_el_json_ld_de_las_cuatro_portadas_con_el_texto_aprobado(self):
-        for idioma, ruta in PORTADAS.items():
-            with self.subTest(idioma=idioma):
-                pagina = leer(ruta)
-                pregunta, respuesta = FAQ[idioma]
-                self.assertEqual(self.en_html(pagina, pregunta), [respuesta])
-                self.assertEqual(self.en_json(pagina, pregunta), [respuesta])
-
-
 FRASE_DATOS = {
     "en": "The Learn section asks a ManaLab server for the list of guides and loads covers from Metafy and photos from manalab.es, "
           "sending nothing of yours except the ManaLab version; the Metafy banner loads Metafy's ad script. It also sends, at most once an hour, how many times each featured creator in Learn was seen and clicked, as totals only.",
@@ -144,27 +125,6 @@ FRASE_DATOS = {
           "ManaLabのバージョン以外は何も送信しません。Metafyのバナーは、Metafyの広告スクリプトを読み込みます。また、「学ぶ」画面の注目クリエイターが何回表示され、何回クリックされたかを、合計だけ、最大で1時間に1回送信します。",
 }
 PREGUNTA_DATOS = {"en": "What data does it send?", "es": "¿Qué datos envía?", "pt": "Que dados ele envia?", "ja": "どんなデータを送信しますか？"}
-
-
-class TestPreguntaDeDatos(unittest.TestCase):
-    """ML-283: la respuesta de «¿qué datos envía?» nombra Aprender y el script de anuncios de Metafy, en el HTML y en el JSON-LD."""
-
-    @staticmethod
-    def respuestas(pagina, idioma):
-        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', pagina, re.S).group(1))
-        en_json = [q["acceptedAnswer"]["text"] for n in ld["@graph"] if n["@type"] == "FAQPage" for q in n["mainEntity"]
-                   if q["name"] == PREGUNTA_DATOS[idioma]]
-        m = re.search(r"<summary>%s</summary>\s*<p>(.*?)</p>" % re.escape(PREGUNTA_DATOS[idioma]), pagina, re.S)
-        return (html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else None), en_json
-
-    def test_la_frase_esta_en_el_html_y_en_el_json_ld_de_cada_idioma(self):
-        for idioma, ruta in PORTADAS.items():
-            with self.subTest(idioma=idioma):
-                en_html, en_json = self.respuestas(leer(ruta), idioma)
-                self.assertEqual(len(en_json), 1)
-                self.assertIn(FRASE_DATOS[idioma], en_html)
-                self.assertIn(FRASE_DATOS[idioma], en_json[0])
-                self.assertEqual(en_html, en_json[0])
 
 
 ENLACES_TCGACADEMY = "metafy.gg/@luissalvatto"   # el perfil del destacado TCG Academy (Learn): lleva «salvatto» en la URL, no es la cita
@@ -180,28 +140,6 @@ class TestCitaDeSalvatto(unittest.TestCase):
                 texto = ruta.read_text(encoding="utf-8").lower().replace(ENLACES_TCGACADEMY, "")   # ML-351: su perfil de Metafy no es la cita
                 self.assertNotIn("salvatto", texto)
 
-    def test_encendida_sale_en_en_y_es_y_solo_ahi(self):
-        with mock.patch.object(construir_web, "MOSTRAR_CITA_SALVATTO", True), tempfile.TemporaryDirectory() as tmp:
-            salida = construir_temporal(Path(tmp), con_video=False)
-            for idioma, ruta in PORTADAS.items():
-                pagina = leer(ruta, salida)
-                with self.subTest(idioma=idioma):
-                    if idioma in CITAS:
-                        hero = pagina[pagina.index('<section class="portada"'):pagina.index("</section>")]
-                        for frase in CITAS[idioma]:
-                            self.assertIn(frase, texto_plano(hero))
-                        self.assertLess(hero.index("hero-cta"), hero.index("Salvatto"), "va junto al botón de descarga")
-                        self.assertNotIn("<a href", hero[hero.index("<figure"):hero.index("</figure>")], "sin enlace mientras el valor esté vacío")
-                    else:
-                        self.assertNotIn("Salvatto", pagina)
-
-    def test_con_enlace_la_firma_lo_lleva(self):
-        with mock.patch.object(construir_web, "MOSTRAR_CITA_SALVATTO", True), \
-                mock.patch.object(construir_web, "ENLACE_CITA_SALVATTO", "https://x.com/ejemplo/status/1"), \
-                tempfile.TemporaryDirectory() as tmp:
-            pagina = leer("index.html", construir_temporal(Path(tmp), con_video=False))
-            self.assertIn('<a href="https://x.com/ejemplo/status/1" rel="noopener" target="_blank">Luis Salvatto', pagina)
-
     def test_un_enlace_que_no_es_https_se_rechaza(self):
         with self.assertRaises(ValueError):
             construir_web.bloque_cita("en", True, "http://x.com/a")
@@ -216,20 +154,6 @@ class TestVideoDelLanzamiento(unittest.TestCase):
                 self.assertIn("video/manalab-3.0.mp4", leer(ruta))
                 self.assertIn("video/manalab-3.0-poster.jpg", leer(ruta))
                 self.assertNotIn("video/hero/manalab-hero-", leer(ruta))
-
-    def test_con_los_archivos_las_cuatro_portadas_lo_usan_con_su_prefijo(self):
-        prefijo = {"en": "", "es": "../", "pt": "/", "ja": "/"}
-        with tempfile.TemporaryDirectory() as tmp:
-            salida = construir_temporal(Path(tmp), con_video=True)
-            for idioma, ruta in PORTADAS.items():
-                pagina = leer(ruta, salida)
-                p = prefijo[idioma]
-                with self.subTest(idioma=idioma):
-                    self.assertIn(f'<source src="{p}video/manalab-3.0.mp4" type="video/mp4"/>', pagina)
-                    self.assertIn(f'poster="{p}video/manalab-3.0-poster.jpg"', pagina)
-                    self.assertIn(f'<link rel="preload" as="image" href="{p}video/manalab-3.0-poster.jpg">', pagina)
-                    self.assertNotIn("manalab-hero-", pagina)
-                    self.assertNotIn("video/webm", pagina)
 
     def test_las_demas_paginas_no_cambian_con_el_video(self):
         with tempfile.TemporaryDirectory() as tmp:

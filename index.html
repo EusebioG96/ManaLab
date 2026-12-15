@@ -10,11 +10,16 @@
 <link href="https://manalab.es/es/" hreflang="es" rel="alternate"/>
 <link href="https://manalab.es/pt/" hreflang="pt-BR" rel="alternate"/>
 <link href="https://manalab.es/ja/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/fr/" hreflang="fr" rel="alternate"/>
+<link href="https://manalab.es/de/" hreflang="de" rel="alternate"/>
+<link href="https://manalab.es/it/" hreflang="it" rel="alternate"/>
+<link href="https://manalab.es/ko/" hreflang="ko" rel="alternate"/>
+<link href="https://manalab.es/zh/" hreflang="zh-Hans" rel="alternate"/>
 <link href="https://manalab.es/" hreflang="x-default" rel="alternate"/>
 <meta content="#0d100f" name="theme-color"/>
-<link href="img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
-<link href="img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
-<link href="img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
 <meta content="website" property="og:type"/>
 <meta content="ManaLab" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
@@ -30,8 +35,8 @@
 <meta content="ManaLab: Free MTG Arena &amp; Magic Online Tracker" name="twitter:title"/>
 <meta content="Free tracker for MTG Arena and Magic Online: opening hands and mulligans, win rates by matchup, opponent deck and coach tools. Download it and start today." name="twitter:description"/>
 <meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/", "inLanguage": ["en", "es"], "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/", "description": "Free tracker for MTG Arena and Magic Online: opening hands and mulligans, win rates by matchup, opponent deck and coach tools. Download it and start today.", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "3.1.2", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "fr", "de", "it", "pt-BR", "ja", "ko", "zh"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/#app", "isPartOf": {"@id": "https://manalab.es/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does it touch the game or give me an advantage in a match?", "acceptedAnswer": {"@type": "Answer", "text": "No, neither in Arena nor in Magic Online. It only reads the files the games write on your PC (Arena's Player.log; Magic Online's mtgo.log, Match_GameLog_*.dat, mtgo_game_history and grouping *.xml deck files), without modifying them. It doesn't modify Arena or Magic Online, doesn't read their memory and doesn't connect to their servers. The optional overlay is a separate window that only shows public information or what can be worked out from what has been played, never hidden information."}}, {"@type": "Question", "name": "What data does it send?", "acceptedAnswer": {"@type": "Answer", "text": "Your games, screenshots and statistics stay in a folder on your PC. The program downloads the updated meta deck lists, one per format (every 3 days), looks up card names on Scryfall (also with Magic Online ids) when it needs them, and asks GitHub once a day whether there's a new version. You can turn those three off in Settings. It also downloads a small content file from manalab.es (when it opens and every 6 hours) and shows a Metafy ad at the end of the Dashboard, which you can remove with the X or in Settings › Data and about ManaLab. The Learn section asks a ManaLab server for the list of guides and loads covers from Metafy and photos from manalab.es, sending nothing of yours except the ManaLab version; the Metafy banner loads Metafy's ad script. It also sends, at most once an hour, how many times each featured creator in Learn was seen and clicked, as totals only. Missing card images are downloaded from Scryfall. It sends data out only when you ask for something. The AI analysis sends that game's data (result, deck, hands, cards seen and timeline), never your name or the opponent's. A bug report sends what you write, your email if you add one, the ManaLab version, your system and language, whether you use Arena or Magic Online, an anonymous ID of your PC and, if you tick it, the last lines of registro.log with your user name and codes removed. It sends no games or decks."}}, {"@type": "Question", "name": "Windows says «Windows protected your PC». Is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "That warning appears for programs without a paid code-signing certificate, which is common for small free tools. Click «More info» and then «Run anyway». It only shows on the first download: new versions install with «Update now» from inside the app, with no warning. To avoid it the first time too, before unzipping right-click the ZIP › Properties › tick «Unblock» › OK. Every version is checked on VirusTotal before it's published."}}, {"@type": "Question", "name": "ManaLab opens but the window stays black. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "ManaLab draws its interface with Microsoft Edge WebView2, a Windows component. A black window almost always means WebView2 is broken or blocked. Try these steps in order. First, make sure you unzipped it: right-click the ZIP › «Extract All» and open ManaLab.exe from the extracted folder, not from inside the ZIP. Second, install or repair WebView2: on Microsoft's WebView2 page download the «Evergreen Bootstrapper», install it and restart your PC. Third, update your graphics card driver (NVIDIA, AMD or Intel) from the maker's website. Fourth, if you use an antivirus other than Windows Security, add the ManaLab folder as an exception and open it again. If it's still black, write to us. We'll reply by email, and you can send us the registro.log file there. To find it, paste %LOCALAPPDATA%\\ManaLab into the File Explorer address bar and it's there."}}, {"@type": "Question", "name": "Does it work with Magic Online?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from 2.3. ManaLab records your Magic Online (MTGO) games: hands, mulligans, play or draw, the opponent's deck, statistics, replay and overlay. There is nothing to set up: it starts by itself when you open Magic Online, and you can import an mtgo.log file. What is different: Magic Online doesn't send turn phases or tapped cards, so ManaLab works them out from the log, and in the replay anything worked out is marked ≈ because it may not be exact. Magic Online doesn't give your sideboarded list in time either: ManaLab asks you to confirm your changes between games with one click, and until you do the overlay shows the list as unconfirmed. The overlay can show less than in Arena when the log has no table state. Your deck takes the name you saved it with in Magic Online when the list matches exactly; otherwise it is named by its colors."}}, {"@type": "Question", "name": "Does it work on Mac or Linux?", "acceptedAnswer": {"@type": "Answer", "text": "For now it's for Windows 10 and 11. There is no native Linux version, and it has not been tested with Wine or Proton, so we can't promise it will work."}}, {"@type": "Question", "name": "Does it log Draft and Sealed (Limited)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It logs any Arena or Magic Online game, including Limited. The opponent's deck is compared with the meta decks of the game's format (Standard, Pioneer, Modern, Legacy, Vintage and Pauper); if nothing clearly matches, as in Limited, it is named by its colors."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The program is free and needs no account. The only paid part is the AI loss analysis: $6 per month, which pays for the AI service it uses. Every other feature is free."}}, {"@type": "Question", "name": "How is ManaLab free?", "acceptedAnswer": {"@type": "Answer", "text": "The tracker is free and always will be. The only paid part is the optional AI analysis of your losses, a membership on Metafy. In the Learn section you'll also find guides from Metafy."}}, {"@type": "Question", "name": "How do I get the AI analysis?", "acceptedAnswer": {"@type": "Answer", "text": "Subscribe on Metafy ($6 per month). After paying you receive a subscription code by email. Paste it in Settings › Team and AI and the analysis appears in each lost game's Analysis tab. Want to try it first? Ask for a free trial by email."}}]}]}</script>
-<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="video/manalab-3.0-poster.jpg"><style>@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/marcellus-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://manalab.es/#website", "name": "ManaLab", "alternateName": "Mana Lab", "url": "https://manalab.es/", "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "publisher": {"@id": "https://manalab.es/#org"}}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "SoftwareApplication", "name": "ManaLab", "url": "https://manalab.es/", "description": "Free tracker for MTG Arena and Magic Online: opening hands and mulligans, win rates by matchup, opponent deck and coach tools. Download it and start today.", "applicationCategory": "GameApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "3.1.2", "downloadUrl": "https://github.com/EusebioG96/ManaLab/releases/latest", "image": "https://manalab.es/img/og-3.0.jpg", "screenshot": ["https://manalab.es/img/v22_repeticion.jpg", "https://manalab.es/img/en_panel.jpg", "https://manalab.es/img/en_partida.jpg", "https://manalab.es/img/en_estadisticas.jpg"], "inLanguage": ["en", "es", "pt-BR", "ja", "fr", "de", "it", "ko", "zh-Hans"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "@id": "https://manalab.es/#app", "isPartOf": {"@id": "https://manalab.es/#website"}, "publisher": {"@id": "https://manalab.es/#org"}, "mainEntityOfPage": "https://manalab.es/", "applicationSubCategory": "MTG Arena and Magic Online match tracker"}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is there a free MTG Arena tracker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ManaLab is a free tracker for MTG Arena and Magic Online, and it needs no account. The only paid part is the optional AI loss analysis: $6 per month, which pays for the AI service it uses. Every other feature is free."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can track your games without an email address or registration."}}, {"@type": "Question", "name": "Is there a tracker for Magic Online (MTGO)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ManaLab reads the files Magic Online creates as you play. Some details, such as turn phases, are estimated and marked ≈ in replays."}}, {"@type": "Question", "name": "How can I see my mulligan and play/draw stats in MTG Arena?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on Detailed Logs in Arena once, then install ManaLab and play as usual. For every game it saves the hand you kept, each mulligan and whether you were on the play or on the draw. In Statistics you see your win rate by number of mulligans for each deck, and on the play vs. on the draw for each deck and each matchup. It works the same with Magic Online."}}, {"@type": "Question", "name": "Can I see my MTG Arena match history and win rate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once installed, ManaLab saves every Arena game you play: the result, your deck, the opponent's deck, hands, mulligans, play or draw and a step-by-step replay. You see your win rate by game and by match, overall, by deck and by matchup. Bo1 and Bo3 are both recorded. How it works: MTG Arena match history"}}, {"@type": "Question", "name": "Is there an MTG Arena overlay that shows draw odds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ManaLab's optional overlay is a separate window with the cards left in your library, your odds of drawing each one and the cards your opponent has revealed. It only uses public information or what follows from cards already played. It also works with Magic Online, where it can show less. More: MTG Arena overlay"}}, {"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "Your match history is stored on your PC. AI review sends data from the selected game for analysis. See the privacy policy for online features and other connections."}}, {"@type": "Question", "name": "How can I check the download?", "acceptedAnswer": {"@type": "Answer", "text": "Review the verification guide and the published release information before opening the ZIP."}}, {"@type": "Question", "name": "Can I use ManaLab on Mac or Linux?", "acceptedAnswer": {"@type": "Answer", "text": "ManaLab currently supports Windows 10 and 11 only."}}, {"@type": "Question", "name": "ManaLab opens but the window stays black. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "ManaLab draws its interface with Microsoft Edge WebView2, a Windows component. A black window almost always means WebView2 is broken or blocked. Try these steps in order. First, make sure you unzipped it: right-click the ZIP › «Extract All» and open ManaLab.exe from the extracted folder, not from inside the ZIP. Second, install or repair WebView2: on Microsoft's WebView2 page download the «Evergreen Bootstrapper», install it and restart your PC. Third, update your graphics card driver (NVIDIA, AMD or Intel) from the maker's website. Fourth, if you use an antivirus other than Windows Security, add the ManaLab folder as an exception and open it again. If it's still black, write to us. We'll reply by email, and you can send us the registro.log file there. To find it, paste %LOCALAPPDATA%\\ManaLab into the File Explorer address bar and it's there."}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/video/manalab-3.0-poster.jpg"><style>@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/marcellus-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/marcellus-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/geist-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/geist-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -50,413 +55,278 @@
 @font-face{font-family:'Geist Reserva';font-weight:100 599;src:local('Arial'),local('Liberation Sans'),local('Helvetica');size-adjust:103%;ascent-override:89.3%;descent-override:21.4%;line-gap-override:9.7%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Geist Reserva';font-weight:600 900;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Helvetica Bold');size-adjust:100.7%;ascent-override:91.4%;descent-override:21.8%;line-gap-override:9.9%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Geist Mono Reserva';src:local('Courier New'),local('Liberation Mono'),local('Courier');size-adjust:100%;ascent-override:100.5%;descent-override:29.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* Línea visual «La mesa de juego» (ML-272): una mesa oscura verdosa, hueso como color de acción, oro solo en antetítulos y aviso de versión.
-   Fuentes: Marcellus (títulos), Geist (texto) y Geist Mono (idiomas, código, marcadores), servidas desde /fuentes/. */
-:root {
-  color-scheme: dark;
-  --fondo: #0d100f; --fondo2: #111513; --panel: #141917; --panel2: #1b211e;
-  --linea: rgba(236, 230, 214, 0.12); --linea2: rgba(236, 230, 214, 0.26);
-  --texto: #ece6d6; --texto2: #b9b2a1; --apagado: #9a9484;
-  --hueso: #ece6d6; --hueso-h: #ffffff;
-  --oro: #e2b45c; --oro-suave: rgba(226, 180, 92, 0.12);
-  --ko: #ef9a86; --ko-suave: rgba(239, 154, 134, 0.13);
-  --f-display: "Marcellus", "Marcellus Reserva", Georgia, "Times New Roman", serif;
-  --f-texto: "Geist", "Geist Reserva", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono: "Geist Mono", "Geist Mono Reserva", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --ancho: 1180px;
-}
-/* japonés: Marcellus y Geist no tienen esas letras; pila del sistema */
-:root:lang(ja) {
-  --f-display: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
-  --f-texto: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
-body { margin: 0; background: radial-gradient(1300px 760px at 70% -6%, #22302a 0%, #0d100f 60%) no-repeat var(--fondo); color: var(--texto); font: 16px/1.6 var(--f-texto); -webkit-font-smoothing: antialiased; }
-a { color: var(--texto); text-decoration-color: var(--linea2); text-underline-offset: 3px; }
-a:hover { text-decoration-color: currentColor; }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--hueso); outline-offset: 2px; }
-img { max-width: 100%; display: block; }
-.envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 400; letter-spacing: 0.005em; text-wrap: balance; margin: 0; }
-:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { font-weight: 600; }
-code { font-family: var(--f-mono); border-radius: 4px; background: var(--panel2); border-color: var(--linea); }
-.eti { font: 500 13px/1.3 var(--f-texto); letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro); }
-
-/* ---------------- cabecera */
-.nota-descarga { margin-top: 10px; font-size: 14px; color: var(--texto2); }
-.nota-descarga a { color: inherit; text-decoration: underline; }
-.nota-smartscreen { margin-top: 12px; font-size: 14px; color: var(--texto2); }
-.nota-smartscreen b { color: var(--texto); }
-.aviso-version { border-bottom: 1px solid var(--linea); font-size: 14px; color: var(--texto); }
-.aviso-version .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; padding-block: 9px; }
-.aviso-version b { color: var(--oro); font-weight: 500; }
-.aviso-version a { color: var(--texto2); font-weight: 400; white-space: nowrap; text-decoration: underline; }
-.aviso-version span a { white-space: normal; }
-/* ---------------- cabecera (ML-329: única copia; la insertan css_sitio y css_seguridad desde su plantilla) */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(13, 16, 15, 0.94); }
-.cab { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: rgba(13, 16, 15, 0.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
-.cab .envoltura { position: relative; display: flex; align-items: center; gap: 18px 26px; padding-block: 14px; }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); margin-right: auto; }
-.marca img { width: 36px; height: 36px; }
-.marca b { font: 400 23px/1 var(--f-display); letter-spacing: 0.01em; }
-.cab nav { display: flex; gap: 22px; }
-.cab .menu-caja nav { display: grid; gap: 0; }
-.cab nav a { color: var(--texto2); text-decoration: none; font-size: 15px; }
-.cab nav a:hover { color: var(--texto); }
-/* un enlace del menú de escritorio nunca se parte en dos líneas: si la fila no cabe, la cabecera pasa al menú de teléfono (más abajo) */
-.cab .envoltura > nav a, .cab .idioma { white-space: nowrap; }
-.idioma { border: 1px solid var(--linea2); background: none; color: var(--texto2); border-radius: 4px; min-height: 34px; padding: 0 12px; font: 500 13px var(--f-mono); letter-spacing: 0; cursor: pointer; }
-.idioma:hover { color: var(--texto); border-color: var(--apagado); }
-.boton { display: inline-flex; align-items: center; gap: 10px; border-radius: 4px; min-height: 40px; padding: 0 18px; font: 500 14px var(--f-texto); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .15s, transform .1s; white-space: nowrap; }
-.boton:active { transform: translateY(1px); }
-.boton.prim { background: var(--hueso); color: var(--fondo); }
-.boton.prim:hover { background: var(--hueso-h); }
-.boton.sec { background: transparent; border-color: rgba(236, 230, 214, 0.34); color: var(--texto); }
-.boton.sec:hover { border-color: var(--hueso); }
-.boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.boton.descarga, .hero-cta .boton, .final-caja .boton, .paso .boton { min-height: 48px; padding: 0 26px; font-size: 16px; font-weight: 600; }
-.cab .boton, .cab .boton.descarga { min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 500; }
-
-/* menú de teléfono (WEB-02): <details> sin JavaScript; solo se ve por debajo de 900 px */
-.menu { display: none; }
-.menu > summary::-webkit-details-marker { display: none; }
-.cab .menu-caja nav a { display: block; padding: 13px 0; border-top: 1px solid var(--linea); font-size: 17px; color: var(--texto); text-decoration: none; }
-.menu > summary { cursor: pointer; list-style: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--linea2); border-radius: 4px; color: var(--texto); }
-.menu > summary svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.menu[open] > summary { background: var(--hueso); color: var(--fondo); border-color: var(--hueso); }
-.menu-caja { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 18px; background: var(--fondo); border-bottom: 1px solid var(--linea2); box-shadow: 0 30px 40px rgba(0, 0, 0, 0.5); }
-.menu-idiomas { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--linea); }
-.menu-idiomas .idioma { display: inline-grid; min-height: 40px; padding: 0 14px; }
-a.idioma { text-decoration: none; display: inline-grid; place-items: center; }
-@media (max-width: 900px) {
-  .cab .envoltura { gap: 10px 12px; }
-  .cab .envoltura > nav, .cab .envoltura > .idioma { display: none; }
-  .menu { display: block; }
-}
-/* desde 640 px (tableta y escritorio con el menú compacto) la caja no se estira de lado a lado: ancho de tarjeta, pegada a la derecha, bajo el botón */
-@media (min-width: 640px) {
-  .menu-caja { left: auto; width: 380px; max-width: 100%; border-left: 1px solid var(--linea2); }
-}
-/* a 380 px o menos no cabe el nombre junto a «Descargar» y el menú: queda el logotipo */
-@media (max-width: 380px) { .marca span { display: none; } }
-
-/* ---------------- portada */
-.portada { padding-block: 56px 40px; position: relative; overflow: hidden; }
-.portada .envoltura { position: relative; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
-.portada h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: 1.06; margin: 16px 0 20px; }
-.portada h1 em { font-style: normal; color: inherit; }
-.portada p.sub { font-size: 18.5px; line-height: 1.55; color: var(--texto2); max-width: 34em; margin: 0 0 24px; }
-.acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.nota-desc { margin-top: 16px; font-size: 14px; color: var(--apagado); display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.nota-desc span::before, .confianza-lista b::before { content: ""; display: inline-block; width: 8px; height: 8px; transform: rotate(45deg); background: var(--hueso); margin-right: 12px; vertical-align: 1px; }
-/* vídeo de cabecera (ML-058): 15 s sin sonido en bucle; con «reducir movimiento» o ahorro de datos solo se ve el póster */
-.hero-medio { display: grid; gap: 18px; justify-items: start; min-width: 0; }
-/* la ventana con captura ocupa todo el ancho de la columna: sin esto, con justify-items:start, mide 2 px hasta que carga la imagen y la página salta (ML-406) */
-.hero-medio .ventana { width: 100%; }
-.hero-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid rgba(236, 230, 214, 0.34); background: var(--panel); box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6); }
-.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-pausa { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linea2); background: rgba(13, 16, 15, 0.72); color: var(--texto2); display: grid; place-items: center; cursor: pointer; padding: 0; opacity: 0.75; }
-.hero-pausa:hover, .hero-pausa:focus-visible { opacity: 1; color: var(--texto); }
-.hero-pausa svg { width: 14px; height: 14px; fill: currentColor; }
-.hero-pausa .ico-play, .hero-pausa.pausado .ico-pausa { display: none; }
-.hero-pausa.pausado .ico-play { display: block; }
-.hero-video.solo-poster .hero-pausa { display: none; }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-html.movil .aviso-version { display: none; }
-html.movil .hero-cta .boton { display: none; }
-/* ML-326: descarga.js pasa la portada a «modo teléfono» después de pintar (aviso fuera, botón fuera, caja de «envíate el enlace»); eso movía toda la portada
-   (CLS 0,35). Con JavaScript, en pantalla estrecha y táctil, se pinta ya en ese estado y el hueco de la caja guarda su alto (200 px; 240 px por debajo de 480; ML-379 sin el título de la caja). */
-@media (scripting: enabled) and (max-width: 767px) and (pointer: coarse) {
-  .aviso-version, .hero-cta .boton { display: none; }
-  .hero-cta { margin-top: 16px; }
-  .portada h1 + div:empty { min-height: 200px; margin-top: 14px; }
-  .portada h1 + div + p.sub { margin-top: 16px; }
-}
-@media (scripting: enabled) and (max-width: 480px) and (pointer: coarse) { .portada h1 + div:empty { min-height: 240px; } }
-.enlace-sec { color: var(--texto2); font-size: 14.5px; text-decoration: underline; text-decoration-color: var(--linea2); text-underline-offset: 3px; }
-.enlace-sec:hover { color: var(--texto); text-decoration-color: currentColor; }
-.ventana { border-radius: 10px; border: 1px solid rgba(236, 230, 214, 0.34); background: var(--panel); box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6); overflow: hidden; }
-.ventana .barra { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--linea); align-items: center; }
-.ventana .barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--linea2); }
-.ventana .barra span { margin-left: 8px; font: 500 11.5px var(--f-texto); color: var(--apagado); }
-.ventana img { width: 100%; height: auto; object-fit: cover; object-position: top left; }
-.ventana img.cap { aspect-ratio: 1366 / 860; }
-
-/* ---------------- del log al historial */
-.seccion { padding-block: 72px; }
-.seccion.franja { background: rgba(236, 230, 214, 0.025); border-block: 1px solid var(--linea); }
-.cab-sec { max-width: 760px; margin-bottom: 36px; }
-.cab-sec h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; margin: 14px 0 12px; }
-.cab-sec p { color: var(--texto2); margin: 0; font-size: 17px; line-height: 1.6; }
-.conversion { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); gap: 22px; align-items: center; }
-.log { background: #0a0c0b; border: 1px solid var(--linea); border-radius: 8px; padding: 18px 18px 16px; font: 12.5px/1.7 var(--f-mono); color: var(--apagado); overflow-x: auto; min-width: 0; }
-.log .t { color: var(--apagado); display: block; margin-bottom: 8px; font-family: var(--f-texto); font-size: 12px; }
-.log b { color: var(--texto); font-weight: 500; }
-.log .k { color: #cfc8b6; }
-.log pre { margin: 0; white-space: pre; }
-.flecha-c { color: var(--apagado); }
-.flecha-c svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.match { background: var(--panel); border: 1px solid var(--linea2); border-radius: 8px; padding: 16px; min-width: 0; }
-.m-cab { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
-.res { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 600 15px var(--f-mono); background: var(--hueso); color: var(--fondo); }
-.m-nom { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-sub { font-size: 13px; color: var(--apagado); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.marcador { font: 500 18px var(--f-mono); font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: center; }
-.puntos { display: flex; gap: 5px; } .puntos i { width: 8px; height: 8px; transform: rotate(45deg); background: var(--hueso); } .puntos i.d { background: none; border: 1.5px solid #8c8676; }
-.juegos { margin: 12px 0 0 52px; display: grid; gap: 4px; }
-.juego { display: grid; grid-template-columns: minmax(0, 1fr) 54px 74px; gap: 8px; font-size: 13.5px; padding: 6px 10px; border-radius: 4px; background: rgba(236, 230, 214, 0.04); align-items: center; }
-.juego .g { color: var(--apagado); font-size: 12.5px; }
-.chip { justify-self: start; font: 500 11.5px var(--f-texto); border-radius: 4px; padding: 2px 9px; background: rgba(236, 230, 214, 0.12); color: var(--texto); }
-.chip.d { background: none; box-shadow: inset 0 0 0 1px #8c8676; color: var(--ko); }
-.mano { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.mano span { font-size: 12px; background: var(--panel2); border: 1px solid var(--linea); border-radius: 4px; padding: 3px 8px; }
-.mano span b { color: var(--texto); font: 600 12px var(--f-mono); margin-right: 3px; }
-
-/* ---------------- funciones */
-.funciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
-.funcion { background: #0f1312; padding: 28px 26px 30px; }
-.funcion svg { width: 26px; height: 26px; fill: none; stroke: var(--hueso); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-/* Si la última fila queda con una sola celda (7 = 3+3+1), esa celda ocupa la fila entera: así el fondo gris de la rejilla no asoma como huecos. */
-.funciones .funcion:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
-.funcion h3 { font-size: 22px; margin: 14px 0 8px; }
-.funcion p { margin: 0; color: var(--texto2); font-size: 16px; line-height: 1.6; }
-
-/* ---------------- capturas */
-.pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.pestanas button { border: 1px solid var(--linea2); background: none; color: var(--texto2); border-radius: 4px; min-height: 36px; padding: 0 14px; font: 500 13px var(--f-texto); cursor: pointer; }
-.pestanas button[aria-selected="true"] { background: var(--hueso); border-color: var(--hueso); color: var(--fondo); font-weight: 600; }
-.pie-captura { margin-top: 12px; font-size: 14px; color: var(--apagado); }
-
-/* ---------------- pasos */
-.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: paso; }
-.paso { border-top: 1px solid var(--linea2); padding-top: 24px; }
-.paso::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--hueso); color: var(--fondo); font: 600 18px/1 var(--f-mono); }
-.paso h3 { font-size: 24px; margin: 16px 0 10px; }
-.paso p { margin: 0; color: var(--texto2); font-size: 16px; line-height: 1.6; }
-.ruta { font: 13px var(--f-mono); background: var(--panel2); border: 1px solid var(--linea); border-radius: 4px; padding: 2px 7px; color: var(--texto); white-space: nowrap; }
-/* en pantallas estrechas el chip puede partirse por dentro si no cabe: nowrap lo hacía más ancho que la pantalla (ML-409). Como bloque en línea sigue
-   saltando de línea entero cuando cabe en la siguiente, como antes. El japonés ya partía sus chips (regla propia) y no se toca. */
-@media (max-width: 640px) { html:not([lang="ja"]) .ruta { display: inline-block; max-width: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; vertical-align: baseline; } }
-
-/* ---------------- preguntas */
-.preguntas { display: grid; gap: 0; max-width: 820px; border-bottom: 1px solid var(--linea); }
-/* :where(:not(.menu)) deja fuera el menú de teléfono sin subir la especificidad de estas reglas */
-details:where(:not(.menu)) { background: none; border: 0; border-top: 1px solid var(--linea); border-radius: 0; padding: 4px 0; }
-summary { cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-details:where(:not(.menu)) > summary { padding: 16px 0; font-size: 18px; font-weight: 500; display: flex; justify-content: space-between; gap: 16px; }
-details:where(:not(.menu)) > summary::after { content: "+"; color: var(--texto2); font: 400 22px/1 var(--f-texto); }
-details:where(:not(.menu))[open] > summary::after { content: "–"; }
-details p { margin: 0 0 16px; color: var(--texto2); font-size: 17px; line-height: 1.6; max-width: 70ch; }
-
-/* ---------------- apoyo */
-.apoyo { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--panel); border: 1px solid var(--linea2); border-radius: 8px; box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px rgba(236, 230, 214, 0.1); padding: 44px; }
-.apoyo h3 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; margin: 12px 0 12px; }
-/* El bloque de apoyo de la portada lleva una sola columna de contenido: sin esto la mitad de la caja queda vacía. */
-.apoyo.uno { grid-template-columns: minmax(0, 1fr); }
-.apoyo p { color: var(--texto2); margin: 0 0 12px; }
-.ia-caja { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--panel); border: 1px solid var(--linea2); border-radius: 8px; padding: 44px; box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px rgba(236, 230, 214, 0.1); }
-.final-caja h2 { font-size: clamp(30px, 4vw, 48px); }
-.ia-caja h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; margin: 14px 0 12px; }
-.ia-caja p { color: var(--texto2); margin: 0 0 12px; }
-.ia-precio { font: 400 clamp(56px, 7vw, 84px)/1 var(--f-display); color: var(--texto); font-variant-numeric: tabular-nums; }
-.ia-precio small { font-family: var(--f-texto); font-size: 0.3em; color: var(--texto2); font-weight: 500; margin-left: 6px; }
-.ia-lista { border-top: 1px solid var(--linea2); padding-top: 18px; margin-top: 18px; }
-.ia-lista p { font-size: 15px; }
-.contacto { max-width: 680px; display: grid; gap: 16px; }
-.contacto label { display: grid; gap: 6px; color: var(--texto2); font-size: 15px; }
-.contacto input, .contacto select, .contacto textarea { background: rgba(13, 16, 15, 0.7); color: var(--texto); border: 1px solid var(--linea2); border-radius: 4px; min-height: 42px; padding: 10px 12px; font: inherit; }
-.contacto .casilla { display: flex; gap: 10px; align-items: flex-start; }
-.contacto .casilla input { margin-top: 5px; }
-.rejilla-contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 600px) { .rejilla-contacto { grid-template-columns: minmax(0, 1fr); } }
-.pronto { color: var(--texto2); font-size: 16px; }
-/* botón de Metafy (VIS-04, punto 4), tamaño grande; solo se genera con enlace en contenido.json */
-.b-metafy { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 24px 0 18px; border-radius: 6px; border: 1.5px solid transparent; background: linear-gradient(#141917, #141917) padding-box, linear-gradient(100deg, #F9CED5, #FFE7B7 53%, #D4F2FE) border-box; color: var(--texto); font: 600 16px var(--f-texto); text-decoration: none; }
-.b-metafy img { height: 30px; width: auto; }
-
-/* ---------------- pie */
-footer { border-top: 1px solid var(--linea); padding-block: 36px; color: var(--apagado); font-size: 13.5px; }
-footer .envoltura { display: grid; gap: 14px; }
-footer .fila { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-footer a { color: var(--texto2); }
-footer .guias { gap: 6px 16px; }
-footer .guias a { color: inherit; }
-footer .guias b { color: var(--texto2); font-weight: 600; }
-footer .legal { max-width: 80ch; line-height: 1.6; }
-
-@media (max-width: 900px) {
-  .portada .envoltura, .apoyo, .ia-caja, .conversion { grid-template-columns: minmax(0, 1fr); }
-  .flecha-c { justify-self: center; transform: rotate(90deg); }
-  .funciones, .pasos { grid-template-columns: minmax(0, 1fr); }
-  .portada { padding-block: 36px 28px; }
-  .portada .envoltura { gap: 32px; }
-  .seccion { padding-block: 48px; }
-  .cab-sec { margin-bottom: 26px; }
-  .ia-caja, .apoyo { padding: 28px 22px; }
-}
-/* ML-326b: la cabecera pasa al menú de teléfono mientras su fila de escritorio no cabe entera en una línea. Cada cabecera dice en
-   data-compacta (en su logotipo) desde qué ancho cabe su fila; en las demás cabe a 900 px. Hay un tramo por valor (mismas tres reglas). */
-@media (max-width: 1079px) {
-  .cab .envoltura:has(> .marca[data-compacta="1080"]) { gap: 10px 12px; }
-  .cab .envoltura:has(> .marca[data-compacta="1080"]) > nav, .cab .envoltura:has(> .marca[data-compacta="1080"]) > .idioma { display: none; }
-  .cab .envoltura:has(> .marca[data-compacta="1080"]) > .menu { display: block; }
-}
-@media (max-width: 1129px) {
-  .cab .envoltura:has(> .marca[data-compacta="1130"]) { gap: 10px 12px; }
-  .cab .envoltura:has(> .marca[data-compacta="1130"]) > nav, .cab .envoltura:has(> .marca[data-compacta="1130"]) > .idioma { display: none; }
-  .cab .envoltura:has(> .marca[data-compacta="1130"]) > .menu { display: block; }
-}
-@media (max-width: 1179px) {
-  .cab .envoltura:has(> .marca[data-compacta="1180"]) { gap: 10px 12px; }
-  .cab .envoltura:has(> .marca[data-compacta="1180"]) > nav, .cab .envoltura:has(> .marca[data-compacta="1180"]) > .idioma { display: none; }
-  .cab .envoltura:has(> .marca[data-compacta="1180"]) > .menu { display: block; }
-}
-/* la cabecera en español de la portada lleva siete enlaces y no cabe en 1180 px con los huecos de siempre: huecos algo menores, la misma letra */
-@media (min-width: 1180px) {
-  .cab .envoltura:has(> .marca[data-denso]) { gap: 18px 20px; }
-  .cab .envoltura:has(> .marca[data-denso]) > nav { gap: 14px; }
-  .cab .envoltura:has(> .marca[data-denso]) > .idioma { padding-inline: 8px; }
-}
-@media (max-width: 560px) {
-  .hero-cta .boton, .final-caja .boton, .paso .boton, .movil-caja .boton { width: 100%; justify-content: center; }
-}
-@media (max-width: 480px) {
-  .juegos { margin-left: 0; }
-}
-
-/* ---------------- teléfono: en lugar del ZIP, «envíate el enlace» (lo monta descarga.js solo en pantalla estrecha y táctil) */
-.movil-caja { scroll-margin-top: 84px; margin-top: 14px; padding: 18px; background: var(--panel); border: 1px solid var(--linea2); border-radius: 8px; }
-.movil-tit { margin: 0 0 6px; font: 600 20px/1.2 var(--f-texto); color: var(--texto); }
-/* con el campo de correo el texto del formulario ya dice lo mismo: sin el título la caja cabe en la primera pantalla (ML-379) */
-.movil-tit:has(+ .movil-correo) { display: none; }
-.movil-txt { margin: 0 0 14px; color: var(--texto2); font-size: 15px; }
-.movil-caja .boton { white-space: normal; text-align: center; justify-content: center; }
-.movil-zip { margin: 14px 0 0; font-size: 14px; }
-.movil-zip a { color: var(--texto2); text-decoration-color: var(--linea2); text-underline-offset: 3px; }
-.movil-estado { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--oro); overflow-wrap: anywhere; }
-.movil-estado:empty { display: none; }
-/* campo «envíate el enlace por correo» (solo si hay servidor; ML-295): 16 px en el campo para que iOS no amplíe la página al enfocarlo */
-.movil-correo { margin: 0 0 14px; }
-.movil-correo .movil-txt { margin-bottom: 10px; }
-/* en las portadas el botón de compartir va antes del formulario: una línea los separa */
-.movil-caja p:has(> [data-compartir]) ~ .movil-correo { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea2); }
-.movil-correo-fila { display: flex; gap: 8px; align-items: stretch; }
-.movil-correo-fila input { flex: 1 1 auto; min-width: 0; font: 16px var(--f-texto); color: var(--texto); background: var(--panel2); border: 1px solid var(--linea2); border-radius: 8px; padding: 10px 12px; }
-.movil-correo-fila input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
-.movil-caja .movil-correo-fila .boton { width: auto; flex: 0 0 auto; }
-.movil-correo-nota { margin: 8px 0 0; font-size: 13.5px; color: var(--texto2); }
-.movil-correo-estado { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--oro); overflow-wrap: anywhere; }
-.movil-correo-estado.error { color: #ff9b9b; }
-.movil-correo-estado:empty { display: none; }
-
-/* ---------------- Magic Online (2.3) */
-.mtgo-caja { margin-top: 28px; background: var(--panel); border: 1px solid var(--linea2); border-radius: 8px; padding: 28px; }
-.mtgo-caja h3 { font-size: 22px; margin: 0 0 14px; }
-.mtgo-caja ul { margin: 0; padding-left: 20px; color: var(--texto2); display: grid; gap: 9px; font-size: 15.5px; max-width: 78ch; }
-.mtgo-caja li b { color: var(--texto); font-weight: 600; }
-.mtgo-caja code { font: 13px var(--f-mono); background: var(--panel2); border: 1px solid var(--linea); border-radius: 6px; padding: 1px 6px; color: var(--texto); }
-.funcion .enlace-man { display: inline-block; margin-top: 6px; /* 10 px de antes menos los 4 px de relleno de css_toque */  font-weight: 500; font-size: 15px; color: var(--texto); }
-@media (max-width: 480px) { .mtgo-caja { padding: 20px 18px; } }
-
-/* ---------------- novedades 2.2 */
-.novedades { display: grid; gap: 96px; }
-.novedad { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
-.novedad:nth-child(even) { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
-.novedad:nth-child(even) .ventana { order: 2; }
-.novedades.mtgo-capturas { margin-top: 28px; }
-details[id] { scroll-margin-top: 90px; }
-.novedad .ventana { align-self: center; }
-/* sin «aspect-ratio: auto»: así el navegador reserva el alto de cada imagen con sus width/height y las imágenes perezosas no desplazan la página al cargar */
-.novedad .ventana img { height: auto; object-fit: contain; }
-.novedad .ventana.estrecha { justify-self: center; width: 100%; max-width: 440px; }
-.novedad h3 { font-size: 26px; line-height: 1.2; margin: 12px 0 10px; }
-.novedad p { margin: 0; color: var(--texto2); font-size: 17px; line-height: 1.6; max-width: 52ch; }
-@media (max-width: 900px) {
-  .novedades { gap: 56px; }
-  .novedad, .novedad:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .novedad:nth-child(even) .ventana { order: 0; }
-}
-
-/* capturas inclinadas (WEB-04): solo imágenes fijas marcadas con .inclinable en bloques alternos, solo con ratón y con sitio; nunca vídeos ni teléfono */
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .novedad:has(> .ventana.inclinable) { perspective: 1400px; }
-  .novedad > .ventana.inclinable { transform: rotateY(-14deg) rotateX(5deg); transform-origin: left center; transition: transform .5s ease; }
-  .novedad:nth-child(even) > .ventana.inclinable { transform: rotateY(14deg) rotateX(5deg); transform-origin: right center; }
-  .novedad:hover > .ventana.inclinable, .novedad:focus-within > .ventana.inclinable { transform: none; }
-}
-/* ---------------- tanda 2A (ML-153): portada reordenada */
-.portada .hero-cta { margin-top: 0; }
-.nota-hero { margin-top: 14px; font-size: 14px; color: var(--apagado); display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.nota-hero a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.seccion.confianza { padding-block: 40px; background: none; }
-.confianza-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; }
-.confianza-lista b { display: block; font: 600 17px/1.3 var(--f-texto); letter-spacing: 0; color: var(--texto); margin-bottom: 4px; }
-.confianza-lista span { display: block; font-size: 15px; line-height: 1.5; padding-left: 20px; color: var(--texto2); overflow-wrap: anywhere; }
-.confianza-lista a { color: var(--texto2); white-space: nowrap; }
-.novedad .ventana video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
-.novedad .ventana figure.video { margin: 0; }
-.enlace-seccion { margin: 36px 0 0; font-weight: 600; font-size: 16px; }
-.enlace-seccion a { color: var(--texto); font-weight: 500; }
-.cta-seccion { margin-top: 40px; }
-.paso .destacado { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(226, 180, 92, 0.55); border-radius: 12px; background: var(--oro-suave); color: var(--texto); }
-.paso details { margin-top: 14px; }
-.paso details summary { padding: 11px 0; font-size: 15px; }
-.paso details p { font-size: 14px; margin: 0 0 12px; }
-.paso details p:last-child { margin-bottom: 14px; }
-.final-caja .nota-hero { margin-top: 16px; }
-.paso > p + p { margin-top: 10px; }
-#descargar, .seccion[id] { scroll-margin-top: 76px; }
-.motivos .novedad, .motivos .novedad:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.motivos .novedad .ventana { max-width: 470px; }
-.motivos .novedad:nth-child(even) .ventana { justify-self: end; }
-.novedades.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
-.novedades.dos .novedad, .novedades.dos .novedad:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.novedades.dos .novedad:nth-child(even) .ventana { order: 0; }
-.novedades.dos .ventana.estrecha { max-width: 300px; }
-.ia-caja + .apoyo { margin-top: 32px; }
-@media (max-width: 900px) {
-  .novedades.dos { grid-template-columns: minmax(0, 1fr); }
-  .motivos .novedad, .motivos .novedad:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .confianza-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .motivos .novedad .ventana, .motivos .novedad:nth-child(even) .ventana { order: 2; max-width: none; justify-self: stretch; }
-}
-footer { padding-block: 28px; }
-@media (max-width: 767px) {
-  .portada p.sub { font-size: 17px; margin-bottom: 18px; }
-  .novedad, .novedad:nth-child(even) { gap: 14px; }
-  .novedad h3 { margin: 8px 0 6px; }
-  .novedades.dos .ventana.estrecha { max-width: 230px; }
-  footer { padding-block: 20px; }
-  .contacto { gap: 12px; }
-  .ia-caja { gap: 24px; }
-  .funcion svg { width: 22px; height: 22px; }
-  .funcion h3 { margin: 10px 0 5px; }
-  .movil-zip a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0; }
-  footer .fila { gap: 0 20px; }
-  footer .fila a, footer .guias a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0; }
-}
-@media (max-width: 560px) {
-  .confianza-lista { grid-template-columns: minmax(0, 1fr); }
-  .novedades.dos .ventana.estrecha { max-width: 260px; }
-}
-
-/* separación del enlace bajo la caja de móvil */
-html.movil .hero-cta { margin-top: 16px; }
-
-/* Objetivos táctiles de 24 px como mínimo (WCAG 2.5.8, ML-417) sin cambiar el aspecto: el relleno vertical agranda el área que se toca
-   y el margen negativo igual lo compensa, así que ni una línea se mueve (en un enlace en línea el margen vertical no cuenta y no estorba).
-   Cada selector es un contexto donde el enlace va solo (pie, índice, barra de la guía, llamadas bajo un texto); los enlaces dentro de una frase
-   quedan fuera porque la norma los exime, y los que tienen clase (botones) ya traen su relleno. :where() deja los selectores sin peso para que
-   cualquier regla propia gane: en móvil el pie y el ZIP ya tienen min-height: 44px y devuelven este relleno a 0.
-   tools/test_objetivos_tactiles_navegador.py recorre todas las páginas y avisa de los que falten. */
-:where(footer a:not([class]), nav.indice li a, nav.inicio a:not([class]), a.enlace-sec, a.enlace-man, a.volver, .movil-zip a, .nota-hero a, .enlaces a, p > a:only-child:not([class])) { padding-block: 4px; margin-block: -4px; }
-:where(p.nota-smartscreen a) { padding-block: 5px; margin-block: -5px; }
-:where(footer a:not([class]), nav.indice li a, nav.inicio a:not([class])) { min-width: 24px; }
-/* en línea el ancho mínimo no cuenta (en coreano un enlace de una sola letra, «덱», medía 16 px): como bloque en línea sí, y la letra se queda donde estaba */
-:where(nav.indice li a) { display: inline-block; vertical-align: top; }</style><style>/* huecos de anuncio de MDN (WEB-09). Cada hueco reserva su alto exacto antes de que MDN responda (728x90 si el hueco mide 728 px o más, 300x250 si
+/* Portada V3 (diseño aprobado). Paleta: fondo #0d100f, paneles #111513, texto #ece6d6, acento #e2b45c.
+   Marcellus en titulares, Geist en texto y Geist Mono en etiquetas; japonés, coreano y chino, con fuentes del sistema. */
+:root{color-scheme:dark;--gold:#e2b45c;--paper:#ece6d6;--line:#ece6d625;--muted:#b9b2a1;
+--fondo:#0d100f;--fondo2:#111513;--panel:#141917;--panel2:#1b211e;--linea:#ece6d625;--linea2:#ece6d651;--texto:#ece6d6;--texto2:#b9b2a1;--apagado:#9a9484;--oro:#e2b45c;
+--f-display:"Marcellus", "Marcellus Reserva",Georgia,"Times New Roman",serif;--f-texto:"Geist", "Geist Reserva","Segoe UI",system-ui,-apple-system,sans-serif;--f-mono:"Geist Mono", "Geist Mono Reserva",ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:#0d100f;color:var(--paper);font:16px/1.6 var(--f-texto)}
+body:has(dialog[open]){overflow:hidden}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:0;font:inherit}
+a:hover,button:hover,section a:not(.btn):not(.frame),em,small{color:var(--gold)}
+em{font-style:normal}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+a.btn:hover,a.frame:hover{text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1200px,89%);margin:auto}
+header{position:sticky;top:0;background:#0d100ff5;z-index:5;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions,.btn,.cap,.caption{display:flex;align-items:center;gap:12px}
+.bar{height:74px;gap:30px;font-size:14px;color:var(--muted)}
+.brand{font:25px var(--f-display);color:var(--paper);margin-right:auto;gap:9px}
+.brand img{width:37px;height:37px}
+nav{gap:30px;margin-right:10px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.btn{display:inline-flex;justify-content:center;min-height:50px;border-radius:4px;padding:0 21px;background:var(--paper);font:600 15px var(--f-texto);color:#0d100f;gap:9px;border:1px solid transparent;transition:.2s}
+.btn:hover{background:white;color:black;text-decoration:none;transform:translateY(-2px)}
+.alt{background:transparent;color:var(--paper);border-color:#ece6d651}
+.alt:hover{background:#ffffff0b;color:var(--paper);border-color:var(--paper)}
+header .btn,.price .btn{min-height:40px;padding:0 16px;font-size:14px}
+.copy{display:none}
+.aviso-version{border-bottom:1px solid var(--line);font-size:14px;color:var(--paper)}
+.aviso-version .envoltura{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px max(5.5%,calc((100% - 1200px)/2))}
+.aviso-version b{color:var(--gold);font-weight:500}
+.aviso-version a{color:var(--muted);white-space:nowrap;text-decoration:underline}
+.aviso-version span a{white-space:normal}
+section{padding:94px 0}
+.sky{background:radial-gradient(ellipse at 75% 39%,#273c32 0,transparent 58%),linear-gradient(115deg,#101512,#0c100e);overflow:hidden}
+.hero,.split{display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center}
+.hero{padding:clamp(64px,6.1vw,100px) 0}
+.hero>div{position:relative;min-width:0}
+small,.meta,.cap,.caption{font:12px/1.6 var(--f-mono)}
+small{text-transform:uppercase;letter-spacing:1.55px;display:block;font-size:11.5px}
+h1,h2,h3{font:400 44px/1.13 var(--f-display);margin:16px 0;letter-spacing:-.025em}
+h1{font-size:clamp(53px,5.55vw,78px);line-height:1.03;margin:22px 0;letter-spacing:-.038em}
+p{color:var(--muted);margin:14px 0 23px}
+.hero .lead{font-size:clamp(17px,1.34vw,19px);max-width:455px;margin-bottom:29px}
+.actions{flex-wrap:wrap}
+.meta{color:#aea999;margin:15px 0 0}
+.screen,.frame,dialog{background:#111613;border:1px solid #ece6d63d;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 18px 48px #0005}
+.screen{box-shadow:0 28px 68px #0008,0 0 0 6px #ffffff04}
+.cap,.caption{justify-content:space-between;font-size:11px;color:var(--muted);position:relative}
+.cap{background:#1b211e;padding:9px 15px;border-bottom:1px solid var(--line)}
+.cap span:first-child{color:var(--paper)}
+.cap svg{width:16px}
+.caption{padding:14px 0 0}
+.caption button{color:var(--paper)}
+#toggle{min-height:32px;min-width:44px;padding:4px 10px;margin:-4px 0 -4px -10px}
+.screen>button.expand{position:absolute;right:8px;top:6px;width:30px;height:28px;display:grid;place-items:center;color:var(--muted);z-index:1}
+video,.frame img,dialog img{width:100%;display:block;height:auto}
+#intro{aspect-ratio:16/9;background:#111613;cursor:pointer}
+.band,.end{background:#111513;border-block:1px solid var(--line)}
+b{color:var(--paper);font-weight:600}
+.center{text-align:center}
+.grid,.plans{display:grid}
+.grid{grid-template-columns:repeat(3,1fr);gap:30px;text-align:left;margin:44px 0 20px}
+.frame{width:100%;display:block;transition:.25s}
+.frame:hover{border-color:var(--gold);transform:translateY(-3px)}
+.frame>i,.screen i{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0d100fe0;border:1px solid #ece6d699;color:var(--paper);pointer-events:none}
+.frame:hover>i{background:var(--paper);color:#111}
+.grid small{margin-top:24px}
+h3{font-size:25px;margin:10px 0}
+.split{grid-template-columns:54% 40%;gap:6%}
+.reverse,.price{grid-template-columns:40% 54%}
+.steps em,.plans em{font:34px var(--f-display)}
+.steps article{border-top:1px solid #e2b45c55;padding-top:20px}
+.plans{grid-template-columns:1fr 1fr;gap:15px}
+.plans article{border:1px solid var(--line);border-radius:6px;padding:24px;background:#141917;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.plans h3,.plans p{width:100%}
+.plans article:first-child{border-color:#e2b45c80}
+.plans .btn{margin-top:auto}
+.plans article em{line-height:1.1}
+#preguntas{max-width:820px;padding-top:25px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:19px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}
+#preguntas summary:after{content:'+';float:right;color:var(--gold)}
+#preguntas details[open]>summary:after{content:'−'}
+#preguntas details p{margin-top:0}
+.end{background:radial-gradient(ellipse at bottom,#23392f,#111513 75%)}
+footer{padding:25px 0}
+footer p{font-size:12px;color:#9a9484}
+dialog{padding:0;width:min(1100px,95vw);max-height:95dvh;color:var(--paper)}
+dialog::backdrop{background:#030604de}
+dialog video,dialog img{max-height:75dvh;object-fit:contain}
+dialog .caption{padding:10px 15px}
+#close{font-size:25px;line-height:1;color:var(--paper)}
+[hidden]{display:none!important}
+.hero{grid-template-columns:43% 53%;padding:clamp(60px,6.6vw,102px) 0}
+.sky{background:radial-gradient(ellipse at 80% 36%,#1e2d27,transparent 65%)}
+h1{font-size:clamp(48px,4.65vw,67px);line-height:1.09;letter-spacing:-.036em}
+.hero .btn{padding-inline:16px}
+.hero .actions{gap:10px}
+.totals{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;padding:27px 0}
+.totals>div{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:15px;flex-wrap:wrap;text-align:center;padding:0 6px}
+.totals>div+div{border-left:1px solid var(--line)}
+.totals:has(>div:only-child){grid-template-columns:1fr}
+strong{font:36px var(--f-display);color:var(--paper)}
+.totals a{font:12px var(--f-mono);color:var(--gold)}
+.totals a{display:inline-flex;align-items:center;min-height:24px}
+.brand{min-height:44px}
+.meta a{display:inline-flex;align-items:center;min-height:24px}
+.cap button{display:grid;place-items:center;min-width:28px;min-height:28px;margin:-6px -6px -6px 0}
+.totals .corte{font:12px var(--f-mono)}
+#funciones{text-align:left;padding-block:70px}
+#funciones>.btn{display:none}
+#funciones .grid{margin-bottom:0}
+.grid small{letter-spacing:.5px;text-transform:none;font-size:13px}
+.grid p{margin-bottom:0}
+.grid article{min-width:0}
+.btn{white-space:normal;text-align:center;line-height:1.28;padding-block:9px}
+header .bar,nav{gap:20px}nav{margin:0}header a{white-space:nowrap}
+footer .bar,footer .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;height:auto;min-height:74px;font-size:14px;color:var(--muted)}
+footer .guias{min-height:0;padding:6px 0}
+footer .guias b{color:var(--paper);font-weight:600}
+footer .legal{margin-top:14px}
+.hero h1{font-size:clamp(44px,4.9vw,70px);line-height:1.04}
+:lang(en) .hero h1{font-size:clamp(50px,5.25vw,74px)}
+html:is(:lang(ja),:lang(zh-Hans),:lang(ko)){--east:"Yu Gothic","Microsoft YaHei","Malgun Gothic",sans-serif}
+html:lang(ko){--east:"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh-Hans){--east:"Microsoft YaHei","PingFang SC",sans-serif}
+html:is(:lang(ja),:lang(zh-Hans),:lang(ko)) :is(h1,h2,h3,strong){font-family:var(--f-display),"Yu Mincho","Songti SC","SimSun","Batang",var(--east);line-height:1.27}
+html:is(:lang(ja),:lang(zh-Hans),:lang(ko)) :is(p,.btn,nav,summary,small,li){font-family:var(--f-texto),var(--east)}
+html:is(:lang(ja),:lang(zh-Hans),:lang(ko)) small{letter-spacing:.04em}
+html:lang(ja) .hero h1{font-size:min(4.3vw,60px)}
+/* selector de idioma: enlaces rastreables en un <details> (sin JS) */
+.idiomas{position:relative;border:0}
+.idiomas>summary{display:flex;align-items:center;justify-content:center;font:13px var(--f-mono);background:#141917;border:1px solid #ece6d640;color:var(--paper);min-width:60px;height:36px;border-radius:4px;padding:0 8px;cursor:pointer;margin:0;gap:6px}
+.idiomas>summary:after{content:'▾';font-size:10px;float:none;color:var(--gold)}
+.idiomas[open]>summary{border-color:var(--gold)}
+.idiomas ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#141917;border:1px solid #ece6d63d;border-radius:6px;min-width:190px;box-shadow:0 18px 48px #0008;z-index:6;display:grid;gap:2px}
+.idiomas li a{display:block;padding:8px 12px;border-radius:4px;color:var(--paper);font-size:14px;white-space:nowrap}
+.idiomas li a:hover{background:#ffffff0d;text-decoration:none}
+.idiomas li a[aria-current="true"]{color:var(--gold)}
+/* menú de teléfono: <details> sin JS */
+.menu{display:none;border:0}
+.menu>summary{display:grid;place-items:center;width:40px;height:40px;padding:0;margin:0;border:1px solid #ece6d640;border-radius:4px;background:#141917;color:var(--paper)}
+.menu>summary:after{content:none}
+.menu .menu-caja{position:absolute;top:100%;left:0;width:100%;padding:18px 6% 22px;background:#141917;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.menu .menu-caja nav{display:grid;gap:4px;margin:0}
+.menu .menu-caja a{display:flex;align-items:center;min-height:44px;font-size:16px;color:var(--paper)}
+header .wrap{position:relative}
+.envoltura{width:min(1200px,89%);margin:auto}
+.aviso-version .envoltura{width:auto;margin:0}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:4px;padding:9px 21px;background:var(--paper);font:600 15px/1.28 var(--f-texto);color:#0d100f;gap:9px;border:1px solid transparent;cursor:pointer;text-align:center}
+.boton:hover{background:#fff;color:#000;text-decoration:none}
+.eti{font:11.5px var(--f-mono);letter-spacing:1.55px;text-transform:uppercase;color:var(--gold)}
+/* vídeo, capturas y avisos conservados de la portada anterior */
+.hero-cita,.cita-hero{margin-top:16px}
+.nota-descarga{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.nota-descarga a{color:inherit;text-decoration:underline}
+.nota-smartscreen{margin:12px auto 0;font-size:14px;color:var(--muted);max-width:720px}
+.nota-smartscreen b{color:var(--paper)}
+.steps+p,.paso-descarga{margin:20px 0 0}
+.center details{max-width:720px;margin:14px auto 0;text-align:left;border:0}
+.center details summary{font-size:15px;color:var(--gold);padding:8px 0}
+.center details p{font-size:14px}
+.ruta{font:13px var(--f-mono);background:#1b211e;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--paper);white-space:nowrap}
+@media(max-width:640px){html:not([lang="ja"]) .ruta{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:baseline}}
+.enlaces-extra p{margin:6px 0}
+.enlaces-extra a{display:inline-block;padding:3px 0;min-height:24px}
+.pronto{color:var(--muted);font-size:16px}
+.apoyo{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;background:#141917;border:1px solid var(--linea2);border-radius:8px;padding:34px}
+.apoyo h3{font-size:clamp(26px,3vw,34px);line-height:1.12;margin:12px 0}
+.apoyo p{color:var(--muted);margin:0 0 12px}
+.apoyo .eti{font:11.5px var(--f-mono);letter-spacing:1.55px;text-transform:uppercase;color:var(--gold)}
+.b-metafy{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px 0 18px;border-radius:6px;border:1.5px solid transparent;background:linear-gradient(#141917,#141917) padding-box,linear-gradient(100deg,#F9CED5,#FFE7B7 53%,#D4F2FE) border-box;color:var(--paper);font:600 16px var(--f-texto)}
+.b-metafy:hover{text-decoration:none;color:var(--paper)}
+.b-metafy img{height:30px;width:auto}
+.price+.wrap .apoyo,.apoyo-caja{margin-top:0}
+.contacto{max-width:680px;display:grid;gap:16px;margin:30px auto 0;text-align:left}
+.contacto label{display:grid;gap:6px;color:var(--muted);font-size:15px}
+.contacto input,.contacto select,.contacto textarea{background:#0d100fb3;color:var(--paper);border:1px solid var(--linea2);border-radius:4px;min-height:42px;padding:10px 12px;font:inherit}
+.contacto .casilla{display:flex;gap:10px;align-items:flex-start}
+.contacto .casilla input{margin-top:5px;min-height:0}
+.rejilla-contacto{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#contacto .cab-sec{text-align:center}
+#contacto{max-width:820px}
+/* teléfono: en lugar del ZIP, «envíate el enlace» (lo monta descarga.js solo en pantalla estrecha y táctil) */
+.movil-caja{scroll-margin-top:84px;margin-top:14px;padding:18px;background:#141917;border:1px solid var(--linea2);border-radius:8px;text-align:left}
+.movil-tit{margin:0 0 6px;font:600 20px/1.2 var(--f-texto);color:var(--paper)}
+.movil-tit:has(+ .movil-correo){display:none}
+.movil-txt{margin:0 0 14px;color:var(--muted);font-size:15px}
+.movil-caja .btn{white-space:normal;text-align:center;justify-content:center;width:100%}
+.movil-caja p{margin:10px 0 0}
+.movil-zip{margin:14px 0 0;font-size:14px}
+.movil-zip a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.movil-estado{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--gold);overflow-wrap:anywhere}
+.movil-estado:empty{display:none}
+.movil-correo{margin:0 0 14px}
+.movil-correo .movil-txt{margin-bottom:10px}
+.movil-caja p:has(>[data-compartir])~.movil-correo{margin-top:14px;padding-top:14px;border-top:1px solid var(--linea2)}
+.movil-correo-fila{display:flex;gap:8px;align-items:stretch}
+.movil-correo-fila input{flex:1 1 auto;min-width:0;font:16px var(--f-texto);color:var(--paper);background:#1b211e;border:1px solid var(--linea2);border-radius:8px;padding:10px 12px}
+.movil-caja .movil-correo-fila .btn{width:auto;flex:0 0 auto}
+.movil-correo-nota{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.movil-correo-estado{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--gold);overflow-wrap:anywhere}
+.movil-correo-estado.error{color:#ff9b9b}
+.movil-correo-estado:empty{display:none}
+html.movil .aviso-version,html.movil .hero .actions .btn[data-a-bloque]{display:none}
+html.movil .hero .actions{margin-top:16px}
+@media(scripting:enabled) and (max-width:767px) and (pointer:coarse){.aviso-version,.hero .actions .btn[data-a-bloque]{display:none}.hero h1+div[data-movil-aqui]:empty{min-height:200px;margin-top:14px}}
+@media(scripting:enabled) and (max-width:480px) and (pointer:coarse){.hero h1+div[data-movil-aqui]:empty{min-height:240px}}
+.dlg-muestra{padding:10px 15px}
+@media(max-width:1210px){header .bar{gap:12px}header .bar>nav{display:none}.menu{display:block}.menu .menu-caja{width:100vw;left:calc(50% - 50vw)}}
+@media(max-width:1160px){.hero .btn{padding:0 10px;font-size:13px}
+.hero{grid-template-columns:46% 51%;gap:3%}
+.price{grid-template-columns:1fr}
+.totals>div{font-size:13px;gap:8px}strong{font-size:30px}}
+@media(max-width:1050px){.hero .btn{min-height:43px}.totals>div{gap:6px}}
+@media(max-width:960px){.hero,.split{grid-template-columns:1fr;gap:38px;max-width:720px}
+.hero{text-align:center}
+.hero .lead{margin-inline:auto}
+.actions{justify-content:center}
+.hero h1,:lang(en) .hero h1,html:lang(ja) .hero h1{font-size:min(9vw,62px)}
+.totals>div{flex-direction:column;gap:3px}
+.grid{gap:16px}
+.split>.frame:first-child{order:2}
+section{padding:60px 0}
+footer .bar{flex-wrap:wrap;height:auto}
+footer .brand{width:100%}}
+@media(max-width:740px){.grid,.plans{grid-template-columns:1fr}
+.grid{gap:32px;margin-top:30px}
+.bar{gap:8px;height:62px}
+.brand{font-size:18px;gap:5px}
+.brand img{width:30px;height:30px}
+header .wrap{width:94%}
+header .btn{font-size:12px;padding:6px 9px;min-height:33px}
+header .btn svg{display:none}
+.idiomas>summary{min-width:49px;font-size:12px;height:32px;padding:2px 6px}
+.hero{padding:39px 0;gap:28px}
+.hero h1,:lang(en) .hero h1,html:lang(ja) .hero h1{font-size:clamp(32px,10.5vw,55px);margin:16px 0}
+.hero .lead{font-size:16px;margin-bottom:20px}
+small{font-size:10px;letter-spacing:1px}
+.actions,.hero .actions{gap:7px}
+.hero .btn{font-size:12px;padding-inline:8px;min-height:42px;gap:6px}
+.btn svg{width:16px}
+.copy{display:inline-block;color:var(--gold);font-size:13px;margin-top:12px;min-height:44px}
+.totals{padding:21px 0;align-items:start;grid-template-columns:1.2fr .8fr}
+.totals>div{font-size:11px;padding:0;gap:5px}
+.totals:has(>div:only-child){grid-template-columns:1fr}
+strong{font-size:28px}
+h2{font-size:35px}
+.price h2{font-size:31px}
+.cap,.caption,.meta{font-size:10px}
+.caption{gap:6px}.caption span{text-align:right}
+.meta{line-height:1.7}
+.split{gap:20px}
+summary{font-size:16px}
+.steps{gap:0}
+.grid p{margin-bottom:20px}
+#funciones{padding:34px 0 48px}
+.grid h3{margin:7px 0}
+.grid small{margin-top:16px}
+.hero .actions:has(.btn:nth-child(2)){flex-wrap:wrap}
+.apoyo{padding:24px 18px}
+.rejilla-contacto{grid-template-columns:minmax(0,1fr)}
+footer .fila a,footer .guias a{display:inline-flex;align-items:center;min-height:44px}
+footer .fila{gap:0 20px}}
+@media(max-width:560px){.hero .actions .btn:only-child{width:100%}}
+@media(max-width:465px){html:not(:lang(en)) .hero .actions .btn{width:100%}.hero .actions .btn{font-size:14px}html:lang(en) .hero .actions .btn{font-size:12px}}
+@media(max-width:380px){header .brand img{display:none}header .bar{gap:6px}header .btn{font-size:11px;padding-inline:5px}.totals>div{font-size:10px}.caption{font-size:9px}.actions .btn{width:100%}.hero small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style><style>/* huecos de anuncio de MDN (WEB-09). Cada hueco reserva su alto exacto antes de que MDN responda (728x90 si el hueco mide 728 px o más, 300x250 si
    no; MDN elige el formato por el ancho de la caja, y la caja y la consulta miden lo mismo), así que la página no salta al cargar el anuncio */
 .hueco-mdn { container-type: inline-size; display: grid; justify-items: center; gap: 8px; padding: 24px 0; border-block: 1px solid var(--linea); }
 .hm-eti { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); }
@@ -475,7 +345,7 @@ html.movil .hero-cta { margin-top: 16px; }
 @container (max-width: 727.98px) { .hm-casa { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; } .hm-casa em { margin: 6px 0 0; } }
 @media (prefers-reduced-motion: reduce) { .hueco-mdn, .hueco-mdn * { animation: none !important; transition: none !important; } }
 .hueco-mdn.suelto { grid-column: 1 / -1; border: 0; padding: 0; margin-block: 12px; }</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Every Arena and Magic Online match, logged on its own.", "description": "Silent 15-second video of ManaLab with demo data: the dashboard with matches logged on their own, an opening hand and a mulligan, a step-by-step replay, win rate against each deck and the in-game overlay with draw odds.", "thumbnailUrl": "https://manalab.es/video/manalab-3.0-poster.jpg", "contentUrl": "https://manalab.es/video/manalab-3.0.mp4", "uploadDate": "2026-11-19T01:59:02+01:00"}, {"@type": "VideoObject", "name": "Your opening hand and every mulligan", "description": "Every game keeps your opening hand, the hand you keep after a mulligan and your sideboarding, plus mulligan stats.", "thumbnailUrl": "https://manalab.es/video/funciones/03-opening-hand-mulligans.jpg", "contentUrl": "https://manalab.es/video/funciones/03-opening-hand-mulligans.mp4", "uploadDate": "2026-11-19T00:31:29+01:00"}, {"@type": "VideoObject", "name": "Where you win and where you lose", "description": "Statistics: win rate, streaks and results by day, by mulligans, by deck, by opponent and by matchup.", "thumbnailUrl": "https://manalab.es/video/funciones/05-statistics.jpg", "contentUrl": "https://manalab.es/video/funciones/05-statistics.mp4", "uploadDate": "2026-11-19T00:31:29+01:00"}, {"@type": "VideoObject", "name": "Every game, replayed step by step", "description": "Replay: the game turn by turn, with the real cards and jumps to the key moments.", "thumbnailUrl": "https://manalab.es/video/funciones/02-replay.jpg", "contentUrl": "https://manalab.es/video/funciones/02-replay.mp4", "uploadDate": "2026-11-19T00:31:29+01:00"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Play smarter. Learn from every match.", "description": "ManaLab in 15 seconds", "thumbnailUrl": "https://manalab.es/video/manalab-3.0-poster.jpg", "contentUrl": "https://manalab.es/video/manalab-3.0.mp4", "uploadDate": "2026-11-19T01:59:02+01:00"}]}</script>
 <style>.saltar{position:absolute;left:8px;top:-60px;z-index:100;padding:10px 16px;border-radius:4px;background:#ece6d6;color:#0d100f;font:600 15px/1.3 system-ui,sans-serif;text-decoration:none}.saltar:focus{top:8px}main:focus{outline:none}</style>
 </head>
 <body>
@@ -487,282 +357,81 @@ html.movil .hero-cta { margin-top: 16px; }
 <a href="https://github.com/EusebioG96/ManaLab/releases/latest">See what's new →</a>
 </div>
 </div>
-<header class="cab">
-<div class="envoltura">
-<a class="marca" data-compacta="1180" href="#inicio"><img alt="ManaLab logo" height="36" src="img/logo-claro.png" width="36"/><span><b>ManaLab</b></span></a>
-<nav aria-label="Secciones">
-<a href="#funciones">Features</a>
-<a href="#mtgo">Magic Online</a>
-<a href="#coaches">Coaches</a>
-<a href="#empezar">Get started</a>
-<a href="#preguntas">FAQ</a>
-<a href="#ia">AI analysis</a>
-<a href="/learn/">Learn</a>
-</nav>
-<a class="idioma" href="/es/" hreflang="es" id="idioma" lang="es" title="Ver en español">ES</a>
-<a class="idioma" href="/pt/" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
-<a class="idioma" href="/ja/" hreflang="ja" lang="ja" title="日本語で見る">日本語</a>
-<a class="boton prim descarga" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-cabecera" data-goatcounter-title="descarga-portada-en-cabecera" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download</span></a>
-<details class="menu"><summary aria-label="Menu"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div class="menu-caja">
-<nav aria-label="Secciones">
-<a href="#funciones">Features</a>
-<a href="#mtgo">Magic Online</a>
-<a href="#coaches">Coaches</a>
-<a href="#empezar">Get started</a>
-<a href="#preguntas">FAQ</a>
-<a href="#ia">AI analysis</a>
-<a href="/learn/">Learn</a>
-</nav>
-<div class="menu-idiomas">
-<a class="idioma" href="/es/" hreflang="es" lang="es" title="Ver en español">ES</a>
-<a class="idioma" href="/pt/" hreflang="pt-BR" lang="pt-BR" title="Ver em português">PT</a>
-<a class="idioma" href="/ja/" hreflang="ja" lang="ja" title="日本語で見る">日本語</a>
-</div>
-</div></details>
-</div>
-</header>
-<main id="inicio" tabindex="-1">
-<section class="portada">
-<div class="envoltura">
-<div>
-<div class="eti">Free tracker for MTG Arena and Magic Online</div>
-<h1>Every Arena and Magic Online match, <em>logged on its own.</em></h1>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/img/logo-claro.png" width="37" height="37" alt="">ManaLab</a>
+<nav id="nav" aria-label="Menu"><a href="#funciones">Features</a><a href="#empezar">How it works</a><a href="#mtgo">MTGO</a><a href="#preguntas">FAQ</a><a href="/learn/">Learn ↗</a></nav>
+<details class="idiomas"><summary aria-label="Language: EN">EN</summary><ul>
+<li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li>
+<li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+<li><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+<li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+<li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+<li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+<li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+<li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+<li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+</ul></details>
+<a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-cabecera" data-goatcounter-title="descarga-portada-en-cabecera" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download Free</a>
+<details class="menu"><summary aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div class="menu-caja"><nav aria-label="Menu"><a href="#funciones">Features</a><a href="#empezar">How it works</a><a href="#mtgo">MTGO</a><a href="#preguntas">FAQ</a><a href="/learn/">Learn ↗</a></nav></div></details></div></header>
+
+<main id="inicio" tabindex="-1"><div class="sky">
+<section class="wrap hero portada"><div><small>Free tracker for MTG Arena &amp; Magic Online</small>
+<h1>Play smarter.<br><em>Learn from<br>every match.</em></h1>
 <div data-movil-aqui></div>
-<p class="sub">ManaLab reads the Arena and Magic Online logs while you play and keeps your hands, mulligans and the opponent's deck. Then it shows where you win and lose.</p>
-<div class="hero-cta">
-<a class="boton prim descarga" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-hero" data-goatcounter-title="descarga-portada-en-hero" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a>
-<a class="enlace-sec" href="#capturas">See the app</a>
+<p class="lead">ManaLab saves your opening hands, mulligans and results as you play. Open any match and go back to the turn you’re still thinking about.</p>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-hero" data-goatcounter-title="descarga-portada-en-hero" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download ManaLab Free</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="ManaLab in 15 seconds"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Watch 15s demo</a></div>
+<div class="meta"><span>Windows 10 &amp; 11 · Portable ZIP · No account needed</span> · <span>Version <span data-version>3.1.2</span></span> · <a href="/safety/">Safety &amp; verification</a></div><button class="copy" type="button" data-copiar data-copiado="Link copied" data-texto-copia="Copy this download link">Copy download link for your PC</button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>In the app</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="ManaLab in 15 seconds" aria-label="Expand demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="ManaLab in 15 seconds"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
 </div>
-<p class="nota-hero"><span>Version <span data-version>3.1.2</span> · ZIP · nothing to install</span><a href="/safety/">Is it safe? Check it yourself →</a></p>
-<div class="nota-desc"><span>The app is free. Only the AI is paid</span><span>App in 9 languages</span></div>
-</div>
-<div class="hero-medio">
-<div class="hero-video" id="hero-video">
-<video aria-label="Silent 15-second video of ManaLab with demo data: the dashboard with matches logged on their own, an opening hand and a mulligan, a step-by-step replay, win rate against each deck and the in-game overlay with draw odds." autoplay="" height="720" loop="" muted="" playsinline="" poster="video/manalab-3.0-poster.jpg" preload="metadata" width="1280">
-<source src="video/manalab-3.0.mp4" type="video/mp4"/>
-</video>
-<button aria-label="Pause video" class="hero-pausa" data-pausa="Pause video" data-play="Play video" type="button"><svg aria-hidden="true" class="ico-pausa" viewbox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg><svg aria-hidden="true" class="ico-play" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></button>
-</div>
-<script>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Play" data-pause="Ⅱ Pause">Ⅱ Pause</button><span>15s demo &nbsp; / &nbsp; Sample data</span></div><script>
 (function () {
-  /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo).
-     En teléfono (pantalla táctil estrecha) también: el póster con el botón de reproducir; el vídeo se descarga al tocarlo (ML-154) */
-  var caja = document.getElementById("hero-video"), v = caja.querySelector("video"), b = caja.querySelector(".hero-pausa");
-  var c = navigator.connection || {};
-  var quieto = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || c.saveData === true;
-  if (quieto) {
-    v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none";
-    v.querySelectorAll("source").forEach(function (s) { s.remove(); });
-    v.load(); caja.classList.add("solo-poster");
-    return;
-  }
-  var fuentes = null;
-  if (window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches) {
+  /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
+  var v = document.getElementById("intro"), t = document.getElementById("toggle");
+  if (!v || !t) return;
+  var c = navigator.connection || {}, fuentes = null;
+  function etiqueta() { t.textContent = v.paused ? t.getAttribute("data-play") : t.getAttribute("data-pause"); }
+  function sinReproducir() {
     v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none";
     fuentes = Array.prototype.map.call(v.querySelectorAll("source"), function (s) { s.remove(); return s; });
     v.load();
-    b.classList.add("pausado"); b.setAttribute("aria-label", b.dataset.play);
-    v.style.cursor = "pointer";
-    v.addEventListener("click", function () { b.click(); });   /* en teléfono, tocar cualquier parte del vídeo lo reproduce o pausa */
   }
-  b.addEventListener("click", function () {
-    if (fuentes) {   /* primer toque en teléfono: ahora sí se añaden las fuentes */
-      fuentes.forEach(function (s) { v.appendChild(s); });
-      fuentes = null; v.preload = "auto"; v.load();
-    }
-    if (v.paused) v.play(); else v.pause();
-  });
-  v.addEventListener("play", function () { b.classList.remove("pausado"); b.setAttribute("aria-label", b.dataset.pausa); });
-  v.addEventListener("pause", function () { b.classList.add("pausado"); b.setAttribute("aria-label", b.dataset.play); });
+  function arrancar() {
+    if (fuentes) { fuentes.forEach(function (s) { v.appendChild(s); }); fuentes = null; v.preload = "auto"; v.load(); }
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }
+  var quieto = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || c.saveData === true;
+  var telefono = window.matchMedia && window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+  if (quieto) { sinReproducir(); fuentes = null; v.classList.add("solo-poster"); return; }
+  if (telefono) sinReproducir();
+  else { v.preload = "auto"; var arranque = v.play(); if (arranque && arranque.catch) arranque.catch(function () {}); }
+  t.hidden = false; etiqueta();
+  v.addEventListener("play", etiqueta); v.addEventListener("pause", etiqueta);
+  t.addEventListener("click", arrancar);
+  v.addEventListener("click", arrancar);
 })();
-</script>
-</div>
-</div>
-</section>
-<section class="seccion franja confianza" id="confianza">
-<div class="envoltura">
-<ul class="confianza-lista">
-<li><b>Free, no account</b><span>The app is free. Only the AI analysis is paid.</span></li>
-<li><b>Your data, on your PC</b><span>Games, screenshots and statistics stay in a folder on your computer.</span></li>
-<li><b>It only reads the logs</b><span>It doesn't modify the game, read its memory or connect to its servers.</span></li>
-<li><b>You can check it</b><span>Every version is scanned on VirusTotal before release. <a href="/safety/">How to check it →</a></span></li>
-</ul>
-</div>
-</section>
+</script></div></section></div>
+<div class="band numbers"><div class="wrap totals">
+<div><strong>515</strong> <span>ZIP downloads</span> <span class="corte">(as of December 14, 2026)</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
+<div><strong>9</strong> <span>languages</span></div>
+</div></div>
 <aside class="hueco-mdn" aria-label="Advertisement"><span class="hm-eti" aria-hidden="true">Advertisement</span><div class="hm-caja" data-mdn="auto" data-mdn-theme="dark"><a class="hm-casa" href="/learn/" data-goatcounter-click="anuncio-casa-portada-en-1" data-goatcounter-title="anuncio-casa-portada-en-1"><span class="hm-t"><strong>Magic guides in Learn</strong><span>From Metafy creators, for Arena and Magic Online.</span></span><em>See the guides →</em></a></div></aside>
-<section class="seccion" id="motivos">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">Why ManaLab</div>
-<h2>Three things you'll check after every session</h2>
-</div>
-<div class="novedades motivos">
-<div class="novedad">
-<div class="ventana"><figure class="video"><video controls muted playsinline preload="none" width="1280" height="720" poster="video/funciones/03-opening-hand-mulligans.jpg" aria-label="Every game keeps your opening hand, the hand you keep after a mulligan and your sideboarding, plus mulligan stats." title="Every game keeps your opening hand, the hand you keep after a mulligan and your sideboarding, plus mulligan stats."><source src="video/funciones/03-opening-hand-mulligans.mp4" type="video/mp4"><a href="video/funciones/03-opening-hand-mulligans.mp4">MP4</a></video></figure></div>
-<div><h3>Your opening hand and every mulligan</h3>
-<p>ManaLab keeps the hand you were dealt and the one you kept. Nothing to write down.</p></div>
-</div>
-<div class="novedad">
-<div class="ventana"><figure class="video"><video controls muted playsinline preload="none" width="1280" height="720" poster="video/funciones/05-statistics.jpg" aria-label="Statistics: win rate, streaks and results by day, by mulligans, by deck, by opponent and by matchup." title="Statistics: win rate, streaks and results by day, by mulligans, by deck, by opponent and by matchup."><source src="video/funciones/05-statistics.mp4" type="video/mp4"><a href="video/funciones/05-statistics.mp4">MP4</a></video></figure></div>
-<div><h3>Where you win and where you lose</h3>
-<p>Win rate by matchup, by deck and by going first or second, with each game's real format.</p></div>
-</div>
-<div class="novedad">
-<div class="ventana"><figure class="video"><video controls muted playsinline preload="none" width="1280" height="720" poster="video/funciones/02-replay.jpg" aria-label="Replay: the game turn by turn, with the real cards and jumps to the key moments." title="Replay: the game turn by turn, with the real cards and jumps to the key moments."><source src="video/funciones/02-replay.mp4" type="video/mp4"><a href="video/funciones/02-replay.mp4">MP4</a></video></figure></div>
-<div><h3>Every game, replayed step by step</h3>
-<p>Go through the game turn by turn with the real cards and mark the key moments.</p></div>
-</div>
-</div>
-<div class="cta-seccion"><a class="boton prim descarga" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-motivos" data-goatcounter-title="descarga-portada-en-motivos" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></div>
-</div>
-</section>
-<section class="seccion franja" id="mtgo">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">Arena and Magic Online</div>
-<h2>A free tracker for Arena and Magic Online</h2>
-</div>
-<div class="novedades dos">
-<div class="novedad">
-<div class="ventana"><picture><source srcset="img/en_mtgo_panel.webp" type="image/webp"><img alt="ManaLab Dashboard with Arena listening and Magic Online in a game, reading mtgo.log, and the latest matches with an MTGO tag" height="860" loading="lazy" src="img/en_mtgo_panel.jpg" width="1366"/></picture></div>
-<div><div class="eti">Dashboard</div>
-<h3>Arena and Magic Online, side by side</h3>
-<p>The Dashboard shows the state of each game and your latest matches, with a small MTGO tag on the ones you played in Magic Online.</p></div>
-</div>
-<div class="novedad">
-<div class="ventana"><picture><source srcset="img/en_mtgo_banquillo.webp" type="image/webp"><img alt="ManaLab sideboard notice over Magic Online: «Did you change your sideboard?» with «Use this change», «No changes» and «Edit»" height="440" loading="lazy" src="img/en_mtgo_banquillo.jpg" width="1000"/></picture></div>
-<div><div class="eti">Sideboard</div>
-<h3>Confirm your sideboard in one click</h3>
-<p>Magic Online doesn't send your sideboarded list in time, so between games a small panel asks whether you changed it: use last time's change, say there were none, or open the editor.</p></div>
-</div>
-</div>
-<p class="enlace-seccion"><a class="enlace-man" href="/magic-online/">Magic Online tracker: what it saves and how it works →</a></p>
-</div>
-</section>
-<section class="seccion" id="funciones">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">Features</div>
-<h2>Your match notes, already written</h2>
-</div>
-<div class="funciones">
-<div class="funcion"><svg viewbox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"></path><circle cx="18.5" cy="16.5" r="2.5"></circle></svg>
-<h3>Matches and games</h3>
-<p>Each Bo3 is one row with its score (2-1, 1-2…) that opens to show every game: play or draw, result and mulligans.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="9" cy="11" r="2"></circle><path d="m21 15-4.5-4.5L8 19"></path></svg>
-<h3>Hands and screenshots</h3>
-<p>Your opening hand and the hand you kept. Press F8 or the button over the game to save a screenshot of any moment you want and add a note to it. Screenshots are saved on your PC.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2.5"></path></svg>
-<h3>Opponent's deck</h3>
-<p>It compares the opponent's cards with the most played decks of the game's format and names the closest one. The meta lists update every 3 days.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"></path></svg>
-<h3>Statistics</h3>
-<p>Match and game win rates, streaks, last days, and breakdowns by mulligans, play/draw, deck and opponent archetype.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><rect height="16" rx="2" width="13" x="7" y="3"></rect><path d="M4 7v12a2 2 0 0 0 2 2h10"></path></svg>
-<h3>Your decks</h3>
-<p>Each list you play with its win rate. Sideboard variants are grouped under the same deck, and you can rename them. In Magic Online, a deck takes the name you saved it with when the list matches exactly; otherwise it is named by its colors.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M9 10h6M9 13.5h4"></path></svg>
-<h3>AI loss review (subscribers)</h3>
-<p>Subscribers get an AI analysis of every lost game: what went wrong, where you could have played better and what to try next. Subscription: $6 per month on Metafy.</p>
-<p style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px"><a href="https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&amp;utm_source=Manalab" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-funciones-en" rel="noopener" style="font-weight:600" target="_blank"><span>Subscribe on Metafy →</span></a></p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><rect height="12" rx="2" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4"></path><path d="M7 9h5M7 12h8"></path></svg>
-<h3>Overlay while you play</h3>
-<p>A separate window next to the game, in Arena or Magic Online, with your deck's remaining cards, the opponent's cards seen so far and the turn. It only shows public information or what can be worked out from what has been played. In Magic Online it can show less when the log has no table state.</p>
-<p style="margin-top:10px"><a class="enlace-man" href="/overlay/">Overlay and deck tracker: what it shows →</a></p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"></path></svg>
-<h3>Sideboard guide</h3>
-<p>Per matchup, what you brought in and took out in your own games and how it went, so you stop sideboarding from memory.</p></div>
-<div class="funcion"><svg viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"></path><path d="M17 11a3 3 0 1 0 0-6M21 20v-1a4 4 0 0 0-3-3.9"></path></svg>
-<h3>Coach and team</h3>
-<p>Error tags and notes on each game, matchup tables and a report for your coach. Team mode shares your games, screenshots and notes through a common folder, and your coach sees each game in full, replay included.</p></div>
-</div>
-<div class="cta-seccion"><a class="boton prim descarga" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-funciones" data-goatcounter-title="descarga-portada-en-funciones" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></div>
-</div>
-</section>
-<section class="seccion franja" id="capturas">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">The app</div>
-<h2>Built to review, not to fill in</h2>
-</div>
-<div aria-label="Capturas" class="pestanas" role="tablist">
-<button aria-selected="true" data-tab="panel" data-jpg="img/en_panel.jpg" data-webp="img/en_panel.webp" id="t-panel" role="tab">Dashboard</button>
-<button aria-selected="false" data-tab="partida" data-jpg="img/en_partida.jpg" data-webp="img/en_partida.webp" id="t-partida" role="tab">Games</button>
-<button aria-selected="false" data-tab="estadisticas" data-jpg="img/en_estadisticas.jpg" data-webp="img/en_estadisticas.webp" id="t-est" role="tab">Statistics</button>
-</div>
-<div class="ventana"><div class="barra"><i></i><i></i><i></i><span>ManaLab</span></div>
-<picture><source srcset="img/en_panel.webp" type="image/webp"><img alt="ManaLab dashboard with the latest matches" class="cap" data-cap="panel" height="860" id="galeria" loading="lazy" src="img/en_panel.jpg" width="1366"/></picture></div>
-<p class="pie-captura">Screenshots with sample data.</p>
-</div>
-</section>
-<section class="seccion" id="como-funciona">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">How it works</div>
-<h2>From the Arena and Magic Online logs to your history</h2>
-<p>With «Detailed Logs» on, Arena writes every game to Player.log. Magic Online writes its own log, mtgo.log, with nothing to turn on. ManaLab reads them as you play and turns them into matches you can review.</p>
-</div>
-<div class="conversion">
-<div class="log"><span class="t">Player.log (Arena)</span><pre><b>[UnityCrossThreadLogger]</b> GreToClientEvent
-{ <span class="k">"type"</span>: "GREMessageType_MulliganReq",
-  <span class="k">"systemSeatIds"</span>: [1] }
-<b>[UnityCrossThreadLogger]</b> GreToClientEvent
-{ <span class="k">"gameInfo"</span>: {
-    <span class="k">"matchState"</span>: "MatchState_GameComplete",
-    <span class="k">"gameNumber"</span>: 3,
-    <span class="k">"results"</span>: [{ <span class="k">"result"</span>: "ResultType_WinLoss",
-                 <span class="k">"winningTeamId"</span>: 1 }] } }</pre></div>
-<div aria-hidden="true" class="flecha-c"><svg viewbox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"></path></svg></div>
-<div class="match">
-<div class="m-cab">
-<span class="res">W</span>
-<div style="min-width:0"><div class="m-nom">16/10/26_Landfall Verde_2</div><div class="m-sub">vs Dimir Midrange · 94 % · Ladder</div></div>
-<div class="marcador"><span class="puntos"><i></i><i class="d"></i><i></i></span>2-1</div>
-</div>
-<div class="juegos">
-<div class="juego"><span>Game 1</span><span class="g">Play</span><span class="chip">Win</span></div>
-<div class="juego"><span>Game 2</span><span class="g">Draw</span><span class="chip d">Loss</span></div>
-<div class="juego"><span>Game 3</span><span class="g">Play</span><span class="chip">Win</span></div>
-</div>
-<div class="mano"><span><b>3</b>Forest</span><span>Fabled Passage</span><span>Llanowar Elves</span><span>Icetill Explorer</span><span>Mightform Harmonizer</span></div>
-</div>
-</div>
-</div>
-</section>
-<section class="seccion franja" id="coaches">
-<div class="envoltura">
-<div class="cab-sec">
-<div class="eti">For coaches</div>
-<h2>Study your games and work with your coach</h2>
-</div>
-<div class="novedades dos">
-<div class="novedad">
-<div class="ventana estrecha"><picture><source srcset="img/v22_informe_sesion.webp" type="image/webp"><img alt="The «Session report» dialog in ManaLab, where you pick options for a single file with the chosen games" height="672" loading="lazy" src="img/v22_informe_sesion.jpg" width="584"/></picture></div>
-<div><div class="eti">Session report</div>
-<h3>A session report for your coach</h3>
-<p>Press «Prepare session» and pick the games: you get one file with hands, key moments and notes, to review or send to your coach.</p></div>
-</div>
-<div class="novedad">
-<div class="ventana"><picture><source srcset="img/v22_tendencias.webp" type="image/webp"><img alt="ManaLab Statistics table of the most repeated mistakes with percentage of games and trend over the last 30 days" height="432" loading="lazy" src="img/v22_tendencias.jpg" width="1004"/></picture></div>
-<div><div class="eti">Tags and trends</div>
-<h3>Coach tags and trends</h3>
-<p>Your coach tags mistakes per game or per step, and «What repeats the most» shows how each one evolves over 30 or 90 days, or your whole history.</p></div>
-</div>
-</div>
-<p class="pie-captura">Screenshots with sample data from Arena.</p>
-<p class="enlace-seccion"><a class="enlace-man" href="/coaches/">Guide for coaches: how to review a student →</a></p>
-</div>
-</section>
-<section class="seccion" id="empezar">
-<div class="envoltura">
-<div class="cab-sec" id="descargar">
-<div class="eti">Get started</div>
-<h2>Download the tracker in three steps</h2>
-</div>
-<div class="pasos">
-<div class="paso"><h3>Download and open</h3>
-<p>Windows 10 or 11. Unzip the file and open ManaLab.exe. Nothing to install.</p>
-<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-descarga data-goatcounter-click="descarga-portada-en-descargar" data-goatcounter-title="descarga-portada-en-descargar" id="enlace-descarga" rel="noopener"><span>Download free</span></a></p>
+<section class="wrap center" id="funciones"><h2>Revisit last night’s matches</h2><p>ManaLab keeps the details you’d usually have to write down.</p><div class="grid">
+<article><a class="frame" href="/video/funciones/03-opening-hand-mulligans.mp4" data-open="video" data-titulo="Opening hands &amp; mulligans"><img src="/video/funciones/03-opening-hand-mulligans.jpg" width="1280" height="720" loading="lazy" alt="Opening hands &amp; mulligans"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>01 &nbsp; / &nbsp; Mulligans</small><h3>What did I keep in game two?</h3><p>See your first seven next to the hand you kept. Check how often you win after a mulligan.</p></article>
+<article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="Matchup statistics"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="Matchup statistics"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>02 &nbsp; / &nbsp; Statistics</small><h3>How often do I beat Dimir?</h3><p>Check your record against Dimir with this deck. Then see how it changes when you’re on the draw.</p></article>
+<article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="Turn-by-turn replay"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="Turn-by-turn replay"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>03 &nbsp; / &nbsp; Replays</small><h3>Did I use removal too soon?</h3><p>Step through the game and see what your opponent played next. Flag the turn to show your testing partner.</p></article></div><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-funciones" data-goatcounter-title="descarga-portada-en-funciones" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Start tracking for free</a></section>
+<div class="band">
+<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="Arena and MTGO on the same dashboard"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="Arena and MTGO on the same dashboard"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>Play on both?</h2><p>Your Magic Online league and last night’s Arena games share a match history. Look for the MTGO tag next to each league match.</p><p><b>Arena</b> · Enable Detailed Logs once.<br><b>MTGO</b> · Tracking works without extra setup.</p><a href="/magic-online/">What ManaLab records in MTGO →</a></div></section></div>
+
+<section class="wrap split reverse" id="draft"><div><small>Arena Draft</small><h2>What else was in that pack?</h2><p>Go back to the pick where you switched colors. Look through the cards you passed and see which of your picks made the final 40.</p><a href="/mtg-arena-draft-tracker/">Explore draft tracking →</a></div><a class="frame" href="/img/guias/draft_packs_picks_en.webp" data-open="imagen" data-titulo="Pack two, pick two"><img src="/img/guias/draft_packs_picks_en.webp" width="1696" height="800" loading="lazy" alt="Pack two, pick two"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a></section>
+<div class="band">
+<section class="wrap center" id="empezar"><div id="descargar"><small>Getting started</small><h2>Before you queue up</h2></div><div class="grid steps">
+
+<article><em>01</em><h3>Download</h3><p>Extract the ZIP on Windows 10 or 11 and open ManaLab.exe. No account needed.</p></article>
+
+<article><em>02</em><h3>Set up your game</h3><p>In Arena, turn on <a href="/detailed-logs/">Detailed Logs</a> under Options → Account. In Magic Online, you’re ready to go.</p></article>
+
+<article><em>03</em><h3>Play and review</h3><p>Press “Start logging” and leave ManaLab open. Your next match will appear on the dashboard when it ends.</p></article></div>
+<p class="paso-descarga"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-descarga data-goatcounter-click="descarga-portada-en-descargar" data-goatcounter-title="descarga-portada-en-descargar" id="enlace-descarga" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download ManaLab Free</a></p>
 <p class="nota-descarga">Version <span data-version>3.1.2</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">other versions</a></p>
 <template id="bloque-movil"><div class="movil-caja">
 <h4 class="movil-tit">ManaLab runs on your computer</h4>
@@ -781,89 +450,44 @@ html.movil .hero-cta { margin-top: 16px; }
 <details data-solo-pc><summary>Already have ManaLab?</summary>
 <p>Only needed on this first download: later versions install from inside the app with no warning.</p>
 <p>Already on 2.1.0, 2.1.1 or 2.1.2? Update by hand one last time: unblock the ZIP as described above and unzip it over your ManaLab folder (your games and settings are kept). Those versions could open and close without showing the window; from 2.2 on, new versions install from inside the app.</p>
-<p><a href="/safety/">Is it safe? Check it yourself →</a></p></details></div>
-<div class="paso"><h3>Get your game ready</h3>
-<p><b>Arena:</b> turn on <span class="ruta">Options › Account › Detailed Logs</span>. Without it, Arena doesn't write the games. <a href="/detailed-logs/">How to turn it on, step by step →</a> <a href="/player-log/">Log empty or missing games? Where Player.log is →</a></p>
-<p style="margin-top:10px"><b>Magic Online:</b> nothing to set up. Open Magic Online and ManaLab picks it up on its own. The log path is in <span class="ruta">Settings › Games</span>, left on Default.</p></div>
-<div class="paso"><h3>Play and review</h3>
-<p><b>Press «Start logging».</b> Open ManaLab before playing and leave it running. Each match appears on the Dashboard when it ends.</p>
-<p>Play Arena or Magic Online in windowed or borderless mode and review your games in Games. The app is free.</p>
+<p><a href="/safety/">Is it safe? Check it yourself →</a></p></details>
+<p class="meta"><a href="/guia/guia_manalab_en.html" hreflang="en">Setup guide</a> &nbsp; · &nbsp; <a href="/safety/">Safety &amp; verification</a></p>
+<div class="enlaces-extra">
+<p><a href="/player-log/">Log empty or missing games? Where Player.log is →</a></p>
 <p><a href="/mtg-arena-match-history/">How to see your match history and win rate in MTG Arena →</a></p>
-<p><a href="/mtg-arena-draft-tracker/">How to record and review your MTG Arena drafts →</a></p></div>
+<p><a href="/mtg-arena-draft-tracker/">How to record and review your MTG Arena drafts →</a></p>
 </div>
-</div>
-</section>
-<aside class="hueco-mdn" aria-label="Advertisement"><span class="hm-eti" aria-hidden="true">Advertisement</span><div class="hm-caja" data-mdn="auto" data-mdn-theme="dark"><a class="hm-casa" href="/learn/" data-goatcounter-click="anuncio-casa-portada-en-2" data-goatcounter-title="anuncio-casa-portada-en-2"><span class="hm-t"><strong>Magic guides in Learn</strong><span>From Metafy creators, for Arena and Magic Online.</span></span><em>See the guides →</em></a></div></aside>
-<section class="seccion franja" id="preguntas">
-<div class="envoltura">
-<div class="cab-sec"><div class="eti">FAQ</div><h2>Before you start</h2></div>
-<div class="preguntas">
-<details><summary>Does it touch the game or give me an advantage in a match?</summary>
-<p>No, neither in Arena nor in Magic Online. It only reads the files the games write on your PC (Arena's Player.log; Magic Online's mtgo.log, Match_GameLog_*.dat, mtgo_game_history and grouping *.xml deck files), without modifying them. It doesn't modify Arena or Magic Online, doesn't read their memory and doesn't connect to their servers. The optional overlay is a separate window that only shows public information or what can be worked out from what has been played, never hidden information.</p></details>
-<details><summary>What data does it send?</summary>
-<p>Your games, screenshots and statistics stay in a folder on your PC. The program downloads the updated meta deck lists, one per format (every 3 days), looks up card names on Scryfall (also with Magic Online ids) when it needs them, and asks GitHub once a day whether there's a new version. You can turn those three off in Settings. It also downloads a small content file from manalab.es (when it opens and every 6 hours) and shows a Metafy ad at the end of the Dashboard, which you can remove with the X or in Settings › Data and about ManaLab. The Learn section asks a ManaLab server for the list of guides and loads covers from Metafy and photos from manalab.es, sending nothing of yours except the ManaLab version; the Metafy banner loads Metafy's ad script. It also sends, at most once an hour, how many times each featured creator in Learn was seen and clicked, as totals only. Missing card images are downloaded from Scryfall. It sends data out only when you ask for something. The AI analysis sends that game's data (result, deck, hands, cards seen and timeline), never your name or the opponent's. A bug report sends what you write, your email if you add one, the ManaLab version, your system and language, whether you use Arena or Magic Online, an anonymous ID of your PC and, if you tick it, the last lines of registro.log with your user name and codes removed. It sends no games or decks.</p>
-<p>More details: <a href="/safety/">Is ManaLab safe?</a></p></details>
-<details><summary>Windows says «Windows protected your PC». Is it safe?</summary>
-<p>That warning appears for programs without a paid code-signing certificate, which is common for small free tools. Click «More info» and then «Run anyway». It only shows on the first download: new versions install with «Update now» from inside the app, with no warning. To avoid it the first time too, before unzipping right-click the ZIP › Properties › tick «Unblock» › OK. Every version is checked on VirusTotal before it's published.</p>
-<p>More details: <a href="/safety/">Is ManaLab safe?</a></p></details>
-<details id="pantalla-negra"><summary>ManaLab opens but the window stays black. What can I do?</summary>
-<p>ManaLab draws its interface with Microsoft Edge WebView2, a Windows component. A black window almost always means WebView2 is broken or blocked. Try these steps in order. First, make sure you unzipped it: right-click the ZIP › «Extract All» and open ManaLab.exe from the extracted folder, not from inside the ZIP. Second, install or repair WebView2: on <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft's WebView2 page</a> download the «Evergreen Bootstrapper», install it and restart your PC. Third, update your graphics card driver (NVIDIA, AMD or Intel) from the maker's website. Fourth, if you use an antivirus other than Windows Security, add the ManaLab folder as an exception and open it again. If it's still black, <a href="#contacto">write to us</a>. We'll reply by email, and you can send us the registro.log file there. To find it, paste %LOCALAPPDATA%\ManaLab into the File Explorer address bar and it's there.</p></details>
-<details id="magic-online"><summary>Does it work with Magic Online?</summary>
-<p>Yes, from 2.3. ManaLab records your Magic Online (MTGO) games: hands, mulligans, play or draw, the opponent's deck, statistics, replay and overlay. There is nothing to set up: it starts by itself when you open Magic Online, and you can import an mtgo.log file. What is different: Magic Online doesn't send turn phases or tapped cards, so ManaLab works them out from the log, and in the replay anything worked out is marked ≈ because it may not be exact. Magic Online doesn't give your sideboarded list in time either: ManaLab asks you to confirm your changes between games with one click, and until you do the overlay shows the list as unconfirmed. The overlay can show less than in Arena when the log has no table state. Your deck takes the name you saved it with in Magic Online when the list matches exactly; otherwise it is named by its colors.</p>
-<p>On the website: <a href="/magic-online/">Magic Online tracker: what it saves and how it works</a></p></details>
-<details><summary>Does it work on Mac or Linux?</summary>
-<p>For now it's for Windows 10 and 11. There is no native Linux version, and it has not been tested with Wine or Proton, so we can't promise it will work.</p></details>
-<details><summary>Does it log Draft and Sealed (Limited)?</summary>
-<p>Yes. It logs any Arena or Magic Online game, including Limited. The opponent's deck is compared with the meta decks of the game's format (Standard, Pioneer, Modern, Legacy, Vintage and Pauper); if nothing clearly matches, as in Limited, it is named by its colors.</p></details>
-<details><summary>Is it free?</summary>
-<p>The program is free and needs no account. The only paid part is the AI loss analysis: $6 per month, which pays for the AI service it uses. Every other feature is free.</p></details>
-<details><summary>How is ManaLab free?</summary>
-<p>The tracker is free and always will be. The only paid part is the optional AI analysis of your losses, a membership on Metafy. In the Learn section you'll also find guides from Metafy.</p></details>
-<details><summary>How do I get the AI analysis?</summary>
-<p>Subscribe on Metafy ($6 per month). After paying you receive a subscription code by email. Paste it in Settings › Team and AI and the analysis appears in each lost game's Analysis tab. Want to try it first? Ask for a free trial by <a href="mailto:manalab.app@gmail.com?subject=Free%20AI%20trial&amp;body=Hi%2C%20I%27d%20like%20to%20try%20ManaLab%27s%20AI%20analysis.">email</a>.</p></details>
-</div>
-</div>
-</section>
-<section class="seccion" id="ia">
-<div class="envoltura">
-<div class="ia-caja">
-<div>
-<div class="eti">New · AI loss analysis</div>
-<h2>See what went wrong in each loss</h2>
-<p><strong style="color:var(--texto)">The app is free. Only the AI analysis is paid.</strong></p>
-<p>Open any lost game and ask the AI what went wrong, where you could have played better and what to try next time. It reads the game's data, not your name or the opponent's.</p>
-<p>Want to try it first? Ask for a free trial by <a href="mailto:manalab.app@gmail.com?subject=Free%20AI%20trial&amp;body=Hi%2C%20I%27d%20like%20to%20try%20ManaLab%27s%20AI%20analysis.">email</a>.</p>
-<div class="acciones" style="margin-top:24px"><a class="boton prim" href="https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&amp;utm_source=Manalab" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-ia-en" rel="noopener" target="_blank"><span>Subscribe on Metafy →</span></a></div>
-</div>
-<div>
-<div class="ia-precio">$6 <small>per month</small></div>
-<div class="ia-lista">
-<p>Up to 30 analyses a day. Subscribe with $6 per month on Metafy and you get your code by email as soon as you subscribe.</p>
-<p>Cancel any time: if you don't renew on Metafy, the code expires by itself.</p>
-<p><a href="/privacy/">Privacy policy</a></p>
-</div>
-</div>
-</div>
-<div class="apoyo uno" id="apoyo">
+</section></div>
+
+<section class="wrap split price" id="ia"><div><small>Optional AI analysis</small><h2>Want help reviewing a loss?</h2><p>Send a game to the optional AI reviewer for suggestions on other plays. You can always replay matches yourself for free.</p></div><div class="plans">
+<article><h3>ManaLab</h3><em>$0</em> forever<p>Tracking, stats, replay, drafts and coaching tools.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-ia" data-goatcounter-title="descarga-portada-en-ia" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download Free</a></article>
+<article><h3>ManaLab + AI</h3><em>$6</em> / month<p>All free features plus up to 30 AI reviews a day.</p><a class="btn alt" href="https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&amp;utm_source=Manalab" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-ia-en" rel="noopener" target="_blank"><span>Explore AI ↗</span></a></article></div></section>
+<div class="wrap"><div class="apoyo uno" id="apoyo">
 <div>
 <div class="eti">Support the project</div>
 <h3>Help keep ManaLab going</h3>
 <p>ManaLab is made in spare time. The program stays free.</p>
 <div class="acciones" style="margin-top:18px"><a class="b-metafy" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-apoyo-en" href="https://metafy.gg/@manalab?utm_source=Manalab" rel="noopener" target="_blank"><img src="/img/metafy.svg" alt="" width="39" height="30"/><span>Support on Metafy</span></a></div>
 </div>
-</div>
+</div></div>
+<aside class="hueco-mdn" aria-label="Advertisement"><span class="hm-eti" aria-hidden="true">Advertisement</span><div class="hm-caja" data-mdn="auto" data-mdn-theme="dark"><a class="hm-casa" href="/learn/" data-goatcounter-click="anuncio-casa-portada-en-2" data-goatcounter-title="anuncio-casa-portada-en-2"><span class="hm-t"><strong>Magic guides in Learn</strong><span>From Metafy creators, for Arena and Magic Online.</span></span><em>See the guides →</em></a></div></aside>
+<section class="wrap" id="preguntas"><small>FAQ</small><h2>Before you download</h2>
+<div class="preguntas">
+<details><summary>Is there a free MTG Arena tracker?</summary><p>Yes. ManaLab is a free tracker for MTG Arena and Magic Online, and it needs no account. The only paid part is the optional AI loss analysis: $6 per month, which pays for the AI service it uses. Every other feature is free.</p></details>
+<details><summary>Do I need an account?</summary><p>No. You can track your games without an email address or registration.</p></details>
+<details id="magic-online"><summary>Is there a tracker for Magic Online (MTGO)?</summary><p>Yes. ManaLab reads the files Magic Online creates as you play. Some details, such as turn phases, are estimated and marked ≈ in replays.</p></details>
+<details><summary>How can I see my mulligan and play/draw stats in MTG Arena?</summary><p>Turn on <a href="/detailed-logs/">Detailed Logs</a> in Arena once, then install ManaLab and play as usual. For every game it saves the hand you kept, each mulligan and whether you were on the play or on the draw. In Statistics you see your win rate by number of mulligans for each deck, and on the play vs. on the draw for each deck and each matchup. It works the same with Magic Online.</p></details>
+<details><summary>Can I see my MTG Arena match history and win rate?</summary><p>Yes. Once installed, ManaLab saves every Arena game you play: the result, your deck, the opponent's deck, hands, mulligans, play or draw and a step-by-step replay. You see your win rate by game and by match, overall, by deck and by matchup. Bo1 and Bo3 are both recorded. How it works: <a href="/mtg-arena-match-history/">MTG Arena match history</a></p></details>
+<details><summary>Is there an MTG Arena overlay that shows draw odds?</summary><p>Yes. ManaLab's optional overlay is a separate window with the cards left in your library, your odds of drawing each one and the cards your opponent has revealed. It only uses public information or what follows from cards already played. It also works with Magic Online, where it can show less. More: <a href="/overlay/">MTG Arena overlay</a></p></details>
+<details><summary>Where does my data go?</summary><p>Your match history is stored on your PC. AI review sends data from the selected game for analysis. See the <a href="/privacy/">privacy policy</a> for online features and other connections.</p></details>
+<details><summary>How can I check the download?</summary><p>Review the <a href="/safety/">verification guide</a> and the published release information before opening the ZIP.</p></details>
+<details><summary>Can I use ManaLab on Mac or Linux?</summary><p>ManaLab currently supports Windows 10 and 11 only.</p></details>
+<details id="pantalla-negra"><summary>ManaLab opens but the window stays black. What can I do?</summary><p>ManaLab draws its interface with Microsoft Edge WebView2, a Windows component. A black window almost always means WebView2 is broken or blocked. Try these steps in order. First, make sure you unzipped it: right-click the ZIP › «Extract All» and open ManaLab.exe from the extracted folder, not from inside the ZIP. Second, install or repair WebView2: on <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft's WebView2 page</a> download the «Evergreen Bootstrapper», install it and restart your PC. Third, update your graphics card driver (NVIDIA, AMD or Intel) from the maker's website. Fourth, if you use an antivirus other than Windows Security, add the ManaLab folder as an exception and open it again. If it's still black, <a href="#contacto">write to us</a>. We'll reply by email, and you can send us the registro.log file there. To find it, paste %LOCALAPPDATA%\ManaLab into the File Explorer address bar and it's there.</p></details>
 </div>
 </section>
-<section class="seccion franja" id="final">
-<div class="envoltura final-caja">
-<div class="cab-sec">
-<h2>Start logging your games today</h2>
-</div>
-<div class="acciones"><a class="boton prim descarga" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-final" data-goatcounter-title="descarga-portada-en-final" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></div>
-<p class="nota-hero"><span>Version <span data-version>3.1.2</span> · ZIP · nothing to install</span></p>
-</div>
-</section>
-<section class="seccion" id="contacto">
+
+<section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>Keep your next match.</h2><p>Open ManaLab before you play. Your history stays on your PC.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-final" data-goatcounter-title="descarga-portada-en-final" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download ManaLab Free</a><div class="meta">Free forever · Windows 10 &amp; 11 · Available in 9 languages</div><button class="copy" type="button" data-copiar data-copiado="Link copied" data-texto-copia="Copy this download link">Copy download link for your PC</button></div></section>
+<section class="wrap" id="contacto">
 <div class="envoltura">
 <div class="cab-sec">
 <div class="eti">Contact</div>
@@ -893,9 +517,11 @@ html.movil .hero-cta { margin-top: 16px; }
 </div>
 </section>
 </main>
+
 <footer>
 <div class="envoltura">
 <div class="fila"><b style="color:var(--texto)">ManaLab</b><span id="version">v<span data-version>3.1.2</span></span>
+<a href="/learn/">Learn</a>
 <a href="https://github.com/EusebioG96/registro-mtga-meta" rel="noopener" target="_blank">Meta list</a>
 <a data-manual href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-manual-en.pdf" rel="noopener">User manual (PDF, English)</a>
 <a href="/novedades/">What's new</a>
@@ -910,40 +536,48 @@ html.movil .hero-cta { margin-top: 16px; }
 <a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Follow us on X</a></div>
 <nav class="fila guias" aria-label="Guides"><b>User guide:</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
 <nav class="fila guias" aria-label="Web guides"><b>Guides:</b><a href="/mtg-arena-match-history/">MTG Arena match history</a><a href="/mtg-arena-draft-tracker/">MTG Arena draft tracker</a><a href="/mtgo-match-history/">Magic Online match history</a><a href="/player-log/">Player.log guide</a><a href="/detailed-logs/">How to enable detailed logs</a><a href="/overlay/">Overlay and deck tracker</a></nav>
-<p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Meta data: MTGGoldfish. Card data: Scryfall.</p>
+<p class="legal">ManaLab is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC. Meta data from MTGGoldfish. Card data from Scryfall.</p>
 </div>
 </footer>
 
-<script defer="" src="/contacto.js"></script>
-<script defer="" src="/descarga.js"></script>
-<script>
-(function () {
-  "use strict";
-  /* cada botón trae las direcciones completas de su captura (data-jpg y data-webp): ninguna ruta a medias, ni en el HTML ni en este script,
-     porque Googlebot lee cualquier trozo que parezca una URL y la rastrea (ML-312) */
-  document.querySelectorAll(".pestanas button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll(".pestanas button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-      var img = document.getElementById("galeria");
-      img.dataset.cap = b.dataset.tab;
-      img.src = b.dataset.jpg;
-      var fuente = img.parentNode.querySelector("source");   /* la <picture> con WebP (ML-154) */
-      if (fuente) fuente.srcset = b.dataset.webp;
-    });
-  });
-})();
-</script><script>
-(function () {
-  /* un <details> cerrado no se ve: al entrar por #magic-online (u otra pregunta con id) se abre sola */
-  function abrir() {
-    var d = null;
-    try { d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
-    if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ behavior: "instant" }); }
-  }
-  abrir();
-  window.addEventListener("load", abrir);   /* otra vez con las imágenes ya cargadas: el desplazamiento cuadra */
-  window.addEventListener("hashchange", abrir);
-})();
-</script><script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="/huecos_mdn.js" data-plazo="6000"></script><script async src="https://mdn.metafy.gg/embed.js" data-mdn-site="mdn_obNMYPWbbmMClWCpy3Pss6JY"></script><script defer src="/menu.js"></script>
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="Close" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">Sample data</div></dialog>
+<script defer src="/contacto.js"></script>
+
+<template id="aviso-descarga">
+<style>
+.aviso-descarga { position: fixed; right: 16px; bottom: 16px; z-index: 50; box-sizing: border-box; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 18px 56px 8px 18px; background: var(--panel, #141917); color: var(--texto, #ece6d6); border: 1px solid var(--linea2, rgba(236, 230, 214, 0.26)); border-radius: 10px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6); font: 15px/1.5 var(--f-texto, system-ui, sans-serif); text-align: left; }
+.aviso-descarga:focus-visible { outline: 2px solid var(--hueso, #ece6d6); outline-offset: 2px; }
+.aviso-descarga.resalte { border-color: var(--oro, #e2b45c); box-shadow: 0 0 0 3px var(--oro-suave, rgba(226, 180, 92, 0.12)), 0 0 0 1px var(--oro, #e2b45c), 0 24px 50px rgba(0, 0, 0, 0.6); }
+.aviso-descarga .ad-titulo { margin: 0 0 10px; font: 400 20px/1.25 var(--f-display, Georgia, serif); color: var(--hueso, #ece6d6); }
+.aviso-descarga .ad-pasos { margin: 0; padding-left: 22px; color: var(--texto2, #b9b2a1); }
+.aviso-descarga .ad-pasos li { margin: 0 0 6px; padding: 0; }
+.aviso-descarga .ad-pasos b { color: var(--texto, #ece6d6); font-weight: 500; }
+.aviso-descarga .ad-nueva { margin: 4px 0 0; }
+.aviso-descarga .ad-nueva a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto, #ece6d6); text-decoration: underline; text-decoration-color: var(--linea2, rgba(236, 230, 214, 0.26)); text-underline-offset: 3px; }
+.aviso-descarga .ad-nueva a:hover { text-decoration-color: currentColor; }
+.aviso-descarga .ad-cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; margin: 0; padding: 0; display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--texto2, #b9b2a1); cursor: pointer; }
+.aviso-descarga .ad-cerrar:hover { color: var(--texto, #ece6d6); }
+.aviso-descarga .ad-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-descarga.resalte { animation: ad-pulso 0.9s ease-out; }
+  @keyframes ad-pulso { 0% { transform: scale(1.04); } 100% { transform: none; } }
+}
+</style>
+<div aria-labelledby="aviso-descarga-titulo" class="aviso-descarga" hidden role="group" tabindex="-1">
+<p aria-live="polite" class="ad-lector" role="status"></p>
+<p class="ad-titulo" id="aviso-descarga-titulo">Your download has started</p>
+<ol class="ad-pasos">
+<li>Before unzipping, right-click the ZIP › Properties › tick <b>Unblock</b> › OK.</li>
+<li>Unzip the file and open ManaLab.exe.</li>
+<li>If a warning still appears, click <b>More info › Run anyway</b>.</li>
+</ol>
+<p class="ad-nueva"><a data-descarga-nueva data-titulo="descarga-repetida-portada-en" download href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" rel="noopener">Didn't start? Download again</a></p>
+<button aria-label="Close" class="ad-cerrar" type="button"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</template>
+<script defer src="/descarga.js"></script>
+<script defer src="/portada.js"></script>
+<script defer src="/origen.js"></script>
+<script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script defer src="/huecos_mdn.js" data-plazo="6000"></script><script async src="https://mdn.metafy.gg/embed.js" data-mdn-site="mdn_obNMYPWbbmMClWCpy3Pss6JY"></script><script defer src="/menu.js"></script>
 </body>
 </html>

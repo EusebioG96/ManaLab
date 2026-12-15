@@ -1,0 +1,1 @@
+{{SUSCRIPCION_IA clase="boton prim" estilo="" medicion="metafy-ia-pt" texto="Assinar no Metafy →" pronto="Assinatura no Metafy: em breve"}}

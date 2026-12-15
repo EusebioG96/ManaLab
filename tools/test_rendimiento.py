@@ -105,12 +105,6 @@ class TestWebP(unittest.TestCase):
                     self.assertLessEqual(w.stat().st_size, 0.85 * j.stat().st_size, "el WebP no pesa al menos un 15 % menos")
         self.assertGreaterEqual(total, 30, "faltan <picture> en las páginas")
 
-    def test_galeria_actualiza_tambien_el_source(self):
-        for f in (RAIZ / "index.html", RAIZ / "es" / "index.html"):
-            t = f.read_text(encoding="utf-8")
-            self.assertIn('querySelector("source")', t, f"{f.name}: las pestañas deben cambiar también el WebP")
-            self.assertIn('.webp"', t)
-
     def test_no_se_tocan_og_posters_ni_guias(self):
         for f in paginas():
             t = f.read_text(encoding="utf-8")

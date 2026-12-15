@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bloque «Lo que dicen los creadores» de las cuatro portadas (MON-16, opción 7). Solo biblioteca estándar.
+"""Bloque «Lo que dicen los creadores» de las portadas en, es, ja y pt (MON-16, opción 7); las otras cinco no lo llevan. Solo biblioteca estándar.
 
 Fuente única: ``datos/citas.json``. Sin citas válidas para una portada no se escribe ni un byte del bloque (no se oculta con CSS).
 Formato (cada cita)::
@@ -33,9 +33,9 @@ TITULOS = {
     "ja": "クリエイターの声", "pt": "O que dizem os criadores",
 }
 _MARCA = re.compile(r"\{\{CITAS_CREADORES\}\}\n?")  # en la plantilla, en una línea propia, antes de la sección de descarga final
-# Solo se escribe con citas. Usa las variables y clases del sitio (--panel, --linea, --texto2, .seccion, .envoltura, .cab-sec).
+# Solo se escribe con citas. Usa las variables y clases del sitio (--panel, --linea, --texto2, .wrap, .center de la portada V3).
 ESTILO = (
-    "<style>.citas-creadores{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}"
+    "<style>.citas-creadores{display:grid;margin-top:34px;text-align:left;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}"
     ".cita-creador{margin:0;padding:22px;background:var(--panel);border:1px solid var(--linea);border-radius:12px;min-width:0}"
     ".cita-creador blockquote{margin:0;overflow-wrap:anywhere}.cita-creador blockquote p{margin:0;font-size:17px;line-height:1.6}"
     ".cita-creador figcaption{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--texto2)}"
@@ -149,9 +149,8 @@ def bloque_citas(citas: list[dict], idioma: str) -> str:
     if not propias:
         return ""
     tarjetas = "".join(_tarjeta(c, idioma) for c in propias)
-    return (f'{ESTILO}<section class="seccion" id="creadores">\n<div class="envoltura">\n'
-            f'<div class="cab-sec"><h2>{html.escape(TITULOS[idioma])}</h2></div>\n'
-            f'<div class="citas-creadores">\n{tarjetas}</div>\n</div>\n</section>\n')
+    return (f'{ESTILO}<section class="wrap center" id="creadores">\n<h2>{html.escape(TITULOS[idioma])}</h2>\n'
+            f'<div class="citas-creadores">\n{tarjetas}</div>\n</section>\n')
 
 
 def aplicar_citas_creadores(pagina: str, relativa: Path, citas: list[dict]) -> str:

@@ -1,0 +1,1 @@
+{{APOYO_METAFY eti="Projekt unterstützen" titulo="Hilf mit, dass ManaLab weitergeht" texto="ManaLab entsteht in der Freizeit. Das Programm bleibt kostenlos." boton="Auf Metafy unterstützen" medicion="metafy-apoyo-de"}}

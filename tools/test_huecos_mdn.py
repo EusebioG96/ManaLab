@@ -23,7 +23,7 @@ SCRIPT_MDN = "https://mdn.metafy.gg/embed.js"
 # Páginas con anuncio y cuántos huecos lleva cada una en el HTML (WEB-09): portadas y coaches 2; Magic Online, overlay, novedades y registro
 # detallado 1; Learn 2 (uno dentro de la rejilla, tras la octava guía, y otro tras el paginador).
 CON_ANUNCIO = {
-    **{f"{p}index.html": 2 for p in ("", "es/", "pt/", "ja/")},
+    **{f"{p}index.html": 2 for p in ("", "es/", "pt/", "ja/", "fr/", "de/", "it/", "ko/", "zh/")},
     **{f"{p}coaches/index.html": 2 for p in ("", "es/", "pt/")},
     **{ruta: 1 for ruta in ("magic-online/index.html", "es/magic-online/index.html", "overlay/index.html", "es/overlay/index.html",
                             "novedades/index.html", "es/novedades/index.html", "detailed-logs/index.html", "es/registro-detallado/index.html")},
@@ -35,13 +35,13 @@ SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-contar/i
               "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
               "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
               "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
-ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告"}
-RUTA_LEARN = {"en": "/learn/", "es": "/es/aprender/", "pt": "/pt/aprender/", "ja": "/ja/learn/"}
+ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告", "fr": "Publicité", "de": "Werbung", "it": "Pubblicità", "ko": "광고", "zh": "广告"}
+RUTA_LEARN = {"en": "/learn/", "es": "/es/aprender/", "pt": "/pt/aprender/", "ja": "/ja/learn/", "fr": "/learn/", "de": "/learn/", "it": "/learn/", "ko": "/learn/", "zh": "/learn/"}
 EXCLUIDOS = {".git", "docs", "plantillas", "tools", "node_modules"}
 
 
 def idioma_de(ruta: str) -> str:
-    return next((i for i in ("es", "pt", "ja") if ruta.startswith(i + "/")), "en")
+    return next((i for i in ("es", "pt", "ja", "fr", "de", "it", "ko", "zh") if ruta.startswith(i + "/")), "en")
 
 
 def paginas_publicadas() -> list[str]:
@@ -67,7 +67,7 @@ class Estructura(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
-        if tag == "a" and ("data-descarga" in a or a.get("href", "").endswith("#descargar")) and "boton" in a.get("class", ""):
+        if tag == "a" and ("data-descarga" in a or a.get("href", "").endswith("#descargar")) and ({"boton", "btn"} & set(a.get("class", "").split()) or "boton" in a.get("class", "")):
             self.descargas_vistas += 1
         if tag == "section" and any(t == "main" for t, _ in self.pila):
             self.secciones.append(a.get("id") or a.get("class", ""))
@@ -150,7 +150,7 @@ class TestPaginasConAnuncio(unittest.TestCase):
                     self.assertEqual(etiqueta, ETIQUETA[idioma])
                     self.assertIn(f'<span class="hm-eti" aria-hidden="true">{ETIQUETA[idioma]}</span>', cuerpo)
                     self.assertIn('class="hm-caja" data-mdn="auto" data-mdn-theme="dark"', cuerpo)
-                    self.assertRegex(cuerpo, rf'<a class="hm-casa" href="{RUTA_LEARN[idioma]}" data-goatcounter-click=')   # el anuncio de casa lleva a Learn en su idioma
+                    self.assertRegex(cuerpo, rf'<a class="hm-casa" href="{RUTA_LEARN[idioma]}"(?: lang="en" hreflang="en")? data-goatcounter-click=')   # el anuncio de casa lleva a Learn en su idioma
 
     def test_ninguno_antes_del_boton_de_descarga_ni_dentro_de_la_primera_seccion(self):
         for ruta in CON_ANUNCIO:
@@ -289,7 +289,7 @@ class TestEstilosSoloDondeHayHueco(unittest.TestCase):
 class TestEventoDelAnuncioDeCasa(unittest.TestCase):
     """ML-329: el clic en el anuncio de casa (el que lleva a Learn cuando MDN no pone nada) cuenta como evento en GoatCounter, con nombre
     propio por página, idioma y posición del hueco, como los botones de descarga."""
-    PATRON = re.compile(r"anuncio-casa-(portada|coaches|magic-online|overlay|logs|novedades|learn)-(en|es|pt|ja)-([12])")
+    PATRON = re.compile(r"anuncio-casa-(portada|coaches|magic-online|overlay|logs|novedades|learn)-(en|es|pt|ja|fr|de|it|ko|zh)-([12])")
 
     def test_cada_anuncio_de_casa_lleva_un_evento_unico_de_su_pagina_e_idioma(self):
         for ruta in CON_ANUNCIO:
