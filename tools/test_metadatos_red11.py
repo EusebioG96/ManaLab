@@ -17,9 +17,9 @@ PAGINAS = {
         "マッチアップ別の勝率とターンごとのリプレイで振り返れます。アカウント不要。",
     ),
     "overlay/index.html": (
-        "Free MTG Arena Overlay: Library & Draw Odds · ManaLab",
-        "Free overlay for MTG Arena: see the cards left in your library, your odds of drawing each one and what your opponent "
-        "revealed. Magic Online is supported too.",
+        "Free MTG Arena Overlay (MTGA): Library & Draw Odds · ManaLab",
+        "Free MTG Arena (MTGA) overlay: the cards left in your library, your odds of drawing each one and what your opponent "
+        "revealed. Works with Magic Online too.",
     ),
 }
 

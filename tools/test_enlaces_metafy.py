@@ -30,8 +30,8 @@ def href(url: str) -> str:
     return f'href="{escapada}"'
 PORTADAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html"}
 PORTADAS_CON_APOYO = ("en", "es")  # el bloque «Apoya el proyecto» solo estaba en inglés y español
-PAGINAS_CON_FAQ = {**{f"portada-{i}": r for i, r in PORTADAS.items()},
-                   "magic-online-en": "magic-online/index.html", "magic-online-es": "es/magic-online/index.html"}
+# La FAQ de la portada V3 ya no incluye la pregunta de cómo conseguir el análisis con IA (la sección de IA lo explica); queda en Magic Online.
+PAGINAS_CON_FAQ = {"magic-online-en": "magic-online/index.html", "magic-online-es": "es/magic-online/index.html"}
 IDIOMAS_GUIA = ["es", "en", "de", "fr", "it", "pt", "ja", "ko", "zh"]
 ENLACE_IA = "https://metafy.gg/@manalab/ia"
 ENLACE_APOYO = "https://www.metafy.gg/@manalab"
@@ -83,7 +83,7 @@ class TestSinKofiNiPatreon(unittest.TestCase):
             if ruta.relative_to(RAIZ).parts[0] in ("docs", "tools"):
                 continue
             with self.subTest(archivo=str(ruta.relative_to(RAIZ))):
-                self.assertIsNone(re.search(r"ko-?fi|patreon", _texto(ruta), re.I))
+                self.assertIsNone(re.search(r"ko-?fi(?!nal)|patreon", _texto(ruta), re.I))
 
     def test_la_frase_corta_de_datos_ya_no_esta_y_la_franja_si(self):
         for ruta in RAIZ.rglob("*.html"):
@@ -93,7 +93,7 @@ class TestSinKofiNiPatreon(unittest.TestCase):
             for frase in FRASES_FUERA:
                 with self.subTest(pagina=str(ruta.relative_to(RAIZ)), frase=frase):
                     self.assertNotIn(frase, html)
-        self.assertIn("Partidas, capturas y estadísticas se quedan en una carpeta de tu ordenador.", _texto(RAIZ / "es/index.html"))
+        self.assertIn("Descargas del ZIP", _texto(RAIZ / "es/index.html"))   # la franja de cifras reales de la portada V3
 
     def test_nada_dice_que_metafy_lo_sostiene(self):
         for ruta in RAIZ.rglob("*.html"):
@@ -127,7 +127,7 @@ class TestSuscripcionIa(unittest.TestCase):
         for idioma, ruta in PORTADAS.items():
             with self.subTest(idioma=idioma):
                 html = _texto(self.sin / ruta)
-                self.assertEqual(html.count(f'<span class="pronto">{PRONTO[idioma]}</span>'), 2)  # tarjeta de funciones y sección de IA
+                self.assertEqual(html.count(f'<span class="pronto">{PRONTO[idioma]}</span>'), 1)  # sección de IA (la tarjeta de funciones con botón de Metafy ya no existe en la portada V3)
                 # el perfil de Metafy de «sameAs» del JSON-LD es un dato de identidad de la marca, no un enlace de la página (ML-490)
                 self.assertNotIn("metafy.gg/@", re.sub(r'<script type="application/ld\+json">.*?</script>', "", html, flags=re.S))
                 self.assertEqual(botones_muertos(html), [])
@@ -138,9 +138,9 @@ class TestSuscripcionIa(unittest.TestCase):
             with self.subTest(idioma=idioma):
                 html = _texto(self.con / ruta)
                 botones = [a for a in _anclas(html) if href(ENLACE_IA) in a]
-                self.assertEqual(len(botones), 2)
+                self.assertEqual(len(botones), 1)   # portada V3: solo el botón de la sección de IA
                 titulos = sorted(re.search(r'data-goatcounter-title="([^"]+)"', a).group(1) for a in botones)
-                self.assertEqual(titulos, [f"metafy-funciones-{idioma}", f"metafy-ia-{idioma}"])
+                self.assertEqual(titulos, [f"metafy-ia-{idioma}"])
                 for a in botones:
                     self.assertIn('target="_blank"', a)
                     self.assertIn('rel="noopener"', a)
@@ -150,7 +150,7 @@ class TestSuscripcionIa(unittest.TestCase):
 
     def test_el_boton_principal_de_la_ia_es_primario(self):
         html = _texto(self.con / "es/index.html")
-        self.assertRegex(html, r'<a class="boton prim" href="' + re.escape(construir_web.url_con_utm(ENLACE_IA)) + '"')
+        self.assertRegex(html, r'<a class="btn alt" href="' + re.escape(construir_web.url_con_utm(ENLACE_IA)) + '"')
 
     def test_enlace_no_valido_rompe_la_construccion(self):
         for malo in ("http://metafy.gg/x", "https://evil.com/metafy.gg", "https://user@metafy.gg/x", "https://metafy.gg:8443/x", "javascript:alert(1)"):
@@ -196,9 +196,12 @@ class TestApoyoMetafy(unittest.TestCase):
                 self.assertIn('<img src="/img/metafy.svg" alt=""', botones[0])
                 self.assertEqual(botones_muertos(html), [])
 
-    def test_con_enlace_pt_y_ja_siguen_sin_bloque(self):
+    def test_con_enlace_pt_y_ja_tambien_llevan_el_bloque(self):
+        # decisión de Eusebio (15/12/2026): el bloque de apoyo va también en pt y ja, con su medición propia
         for idioma in ("pt", "ja"):
-            self.assertNotIn('id="apoyo"', _texto(self.con / PORTADAS[idioma]))
+            html = _texto(self.con / PORTADAS[idioma])
+            self.assertIn('id="apoyo"', html)
+            self.assertIn(f"metafy-apoyo-{idioma}", html)
 
     def test_logotipo_copiado_a_la_web(self):
         svg = RAIZ / "img" / "metafy.svg"

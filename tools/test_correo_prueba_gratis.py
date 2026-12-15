@@ -30,7 +30,7 @@ class TestCorreoPruebaGratis(unittest.TestCase):
                     asunto = re.search(r"[?&]subject=([^&]*)", resto.replace("&amp;", "&"))
                     self.assertIsNotNone(asunto, "falta el asunto")
                     self.assertEqual(unquote(asunto.group(1)), esperado)
-        self.assertGreaterEqual(vistos, 20)
+        self.assertGreaterEqual(vistos, 10)   # la portada V3 ya no repite el enlace de prueba (FAQ de IA y sección de IA)
 
     def test_los_correos_de_contacto_no_llevan_asunto_de_prueba(self):
         for ruta in ("privacy/index.html", "safety/index.html", "es/seguridad/index.html", "ja/safety/index.html"):
