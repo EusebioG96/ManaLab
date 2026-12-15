@@ -78,6 +78,7 @@
 <section class="wrap" id="preguntas"><small>{{t:faq}}</small><h2>{{t:questions}}</h2>
 {{v:preguntas}}{{v:enlaces_extra}}</section>
 
+{{CITAS_CREADORES}}
 <section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>{{t:final}}</h2><p>{{t:finalText}}</p><a class="btn" href="{{v:zip}}" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener">{{v:ico_descarga}}{{t:downloadFull}}</a><div class="meta">{{t:finalMeta}}</div><button class="copy" type="button" data-copiar data-copiado="{{a:copied}}" data-texto-copia="{{a:copy}}">{{t:copyPC}}</button></div></section>
 {{v:contacto}}</main>
 

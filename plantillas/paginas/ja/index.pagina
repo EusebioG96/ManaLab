@@ -161,6 +161,7 @@
 </div>
 </section>
 
+{{CITAS_CREADORES}}
 <section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>次の対戦から記録しよう。</h2><p>プレイ前に ManaLab を起動するだけ。対戦履歴は PC に残ります。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab を無料で入手</a><div class="meta">ずっと無料 · Windows 10・11 · 9言語対応</div><button class="copy" type="button" data-copiar data-copiado="リンクをコピーしました" data-texto-copia="リンクをコピー">PC 用のダウンロードリンクをコピー</button></div></section>
 <section class="wrap" id="contacto">
 <div class="envoltura">

@@ -150,6 +150,7 @@
 </div>
 </section>
 
+{{CITAS_CREADORES}}
 <section class="center end" id="final"><div class="wrap"><img src="/img/logo-claro.png" width="62" height="62" alt=""><h2>从下一场开始记录。</h2><p>开打前先打开 ManaLab，记录就保存在你的电脑上。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:final}}" data-goatcounter-title="{{EVENTO:descarga:final}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载 ManaLab</a><div class="meta">永久免费 · Windows 10 和 11 · 支持 9 种语言</div><button class="copy" type="button" data-copiar data-copiado="链接已复制" data-texto-copia="复制链接">复制电脑端下载链接</button></div></section>
 </main>
 
