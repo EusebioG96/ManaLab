@@ -3,6 +3,9 @@ name: Actualizar version.json
 on:
   release:
     types: [published]
+  # recuento de descargas de la portada cada 3 días (días 1, 4, 7… del mes; 05:17 UTC)
+  schedule:
+    - cron: "17 5 */3 * *"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +43,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json datos/descargas.json '*.html'
-          git commit -m "version.json: última release publicada"
+          git commit -m "version.json y cifra de descargas: al día (${{ github.event_name }})"
           git pull --rebase origin main
           git push origin HEAD:main

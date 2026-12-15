@@ -110,6 +110,10 @@ class TestWorkflow(unittest.TestCase):
         self.assertEqual(self.on["release"]["types"], ["published"])
         self.assertIn("workflow_dispatch", self.on)
 
+    def test_recuento_de_descargas_cada_3_dias(self):
+        # decisión de Eusebio (15/12/2026): además de con cada release, la cifra se actualiza cada 3 días
+        self.assertEqual([c["cron"] for c in self.on["schedule"]], ["17 5 */3 * *"])
+
     def test_permisos_minimos(self):
         self.assertEqual(self.wf["permissions"], {"contents": "write"})
 
