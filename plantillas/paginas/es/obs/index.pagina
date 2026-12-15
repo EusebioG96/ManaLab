@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Pon tu marcador de ManaLab en OBS en 2 minutos · ManaLab</title>
+<meta content="Marcador gratis para OBS en MTG Arena y Magic Online: enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha." name="description"/>
+<link href="https://manalab.es/es/obs/" rel="canonical"/>
+<link href="https://manalab.es/obs/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/obs/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/obs/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/obs/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/obs/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Pon tu marcador de ManaLab en OBS en 2 minutos · ManaLab" property="og:title"/>
+<meta content="Marcador gratis para OBS en MTG Arena y Magic Online: enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha." property="og:description"/>
+<meta content="https://manalab.es/es/obs/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Panel de ManaLab con la sesión de hoy, la racha de victorias y una partida en curso" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="Pon tu marcador de ManaLab en OBS en 2 minutos · ManaLab" name="twitter:title"/>
+<meta content="Marcador gratis para OBS en MTG Arena y Magic Online: enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/es/obs/#webpage", "url": "https://manalab.es/es/obs/", "name": "Pon tu marcador de ManaLab en OBS en 2 minutos · ManaLab", "description": "Marcador gratis para OBS en MTG Arena y Magic Online: enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha.", "inLanguage": "es", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}, {"@type": "HowTo", "@id": "https://manalab.es/es/obs/#howto", "name": "Pon tu marcador de ManaLab en OBS en 2 minutos", "inLanguage": "es", "description": "Marcador gratis para OBS en MTG Arena y Magic Online: enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha.", "step": [{"@type": "HowToStep", "position": 1, "name": "Enciéndelo", "text": "En ManaLab, ve a Ajustes › Overlay › «Marcador para OBS» y activa «Encender el marcador»."}, {"@type": "HowToStep", "position": 2, "name": "Copia la dirección", "text": "Pulsa «Copiar dirección». Es parecida a http://127.0.0.1:47163/marcador."}, {"@type": "HowToStep", "position": 3, "name": "Añade una fuente de navegador en OBS", "text": "En el cuadro Fuentes, pulsa + y elige Navegador. Ponle un nombre, por ejemplo «ManaLab»."}, {"@type": "HowToStep", "position": 4, "name": "Pega la dirección y ajusta el tamaño", "text": "Pega la dirección en URL. Pon Ancho 1920 y Alto 1080 (o 1280 × 720 si tu lienzo es de 720p). Pulsa Aceptar."}, {"@type": "HowToStep", "position": 5, "name": "Colócalo", "text": "El fondo es transparente: arrastra la barra donde mejor quede."}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style></head>
+<body>
+{{> cabecera_es 1=k}}
+<main id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">OBS · Marcador</div>
+<h1>Pon tu marcador de ManaLab en OBS en 2 minutos</h1>
+<p class="sub">Enseña en tu directo tu récord, tu % de victorias de hoy, los colores de tu mazo y tu racha. Se actualiza solo unos segundos después de cada match, en MTG Arena y en Magic Online.</p>
+<p class="ruta-completa"><b>Antes de empezar:</b> ManaLab 3.2 o posterior, y OBS en el mismo PC que ManaLab. Si emites desde un segundo PC, el marcador no le llega.</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="pasos">
+<div class="envoltura">
+<div class="dos-col">
+<div>
+<div class="cab-sec">
+<div class="eti">Paso 1</div>
+<h2>Enciéndelo</h2>
+</div>
+<div class="mtgo-caja sola"><p>En ManaLab, ve a Ajustes › Overlay › «Marcador para OBS» y activa «Encender el marcador».</p></div>
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_encender_es.webp" type="image/webp"><img alt="Ajustes › Overlay de ManaLab con el interruptor «Marcador para OBS» apagado" height="680" loading="lazy" src="/img/obs_encender_es.jpg" width="1040"/></picture></div>
+</div>
+</div>
+</section>
+{{HUECO_MDN}}
+<section class="seccion" id="paso-2">
+<div class="envoltura">
+<div class="dos-col">
+<div>
+<div class="cab-sec">
+<div class="eti">Paso 2</div>
+<h2>Copia la dirección</h2>
+</div>
+<div class="mtgo-caja sola"><p>Pulsa «Copiar dirección». Es parecida a <code>http://127.0.0.1:47163/marcador</code>.</p></div>
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_copiar_es.webp" type="image/webp"><img alt="Ajustes › Overlay de ManaLab con el marcador encendido: Diseño, Racha y la dirección para pegar en OBS" height="680" loading="lazy" src="/img/obs_copiar_es.jpg" width="1040"/></picture></div>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="paso-3">
+<div class="envoltura">
+<div class="dos-col">
+<div>
+<div class="cab-sec">
+<div class="eti">Paso 3</div>
+<h2>Añade una fuente de navegador en OBS</h2>
+</div>
+<div class="mtgo-caja sola"><p>En el cuadro Fuentes, pulsa <b>+</b> y elige <b>Navegador</b>. Ponle un nombre, por ejemplo «ManaLab».</p></div>
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_fuente_es.webp" type="image/webp"><img alt="Menú + del cuadro Fuentes de OBS con la opción Navegador marcada" height="567" loading="lazy" src="/img/obs_fuente_es.jpg" width="613"/></picture></div>
+</div>
+</div>
+</section>
+<section class="seccion" id="paso-4">
+<div class="envoltura">
+<div class="dos-col">
+<div>
+<div class="cab-sec">
+<div class="eti">Paso 4</div>
+<h2>Pega la dirección y ajusta el tamaño</h2>
+</div>
+<div class="mtgo-caja sola"><p>Pega la dirección en <b>URL</b>. Pon <b>Ancho</b> 1920 y <b>Alto</b> 1080 (o 1280 × 720 si tu lienzo es de 720p). Pulsa <b>Aceptar</b>.</p></div>
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_propiedades_es.webp" type="image/webp"><img alt="Propiedades de la fuente de navegador de OBS con la dirección del marcador, ancho 1920 y alto 1080" height="599" loading="lazy" src="/img/obs_propiedades_es.jpg" width="721"/></picture></div>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="paso-5">
+<div class="envoltura">
+<div class="dos-col">
+<div>
+<div class="cab-sec">
+<div class="eti">Paso 5</div>
+<h2>Colócalo</h2>
+</div>
+<div class="mtgo-caja sola"><p>El fondo es transparente: arrastra la barra donde mejor quede.</p></div>
+</div>
+<div class="ventana"><picture><source srcset="/img/obs_resultado_es.webp" type="image/webp"><img alt="La barra del marcador de ManaLab en la esquina de un lienzo claro: récord de la sesión, % de hoy, colores del mazo y racha" height="720" loading="lazy" src="/img/obs_resultado_es.jpg" width="1280"/></picture></div>
+</div>
+</div>
+</section>
+<section class="seccion" id="conviene">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">Conviene saber</div>
+<h2>Conviene saber</h2>
+</div>
+<div class="mtgo-caja sola"><ul>
+<li>Solo cuenta los matches terminados. Tu mano y la partida en curso no salen nunca.</li>
+<li>El récord de la sesión empieza de nuevo cada día.</li>
+<li>Si reinicias ManaLab con el marcador encendido, vuelve solo.</li>
+<li>Si cambia el puerto (porque otro programa lo usaba), vuelve a copiar la dirección y pégala en la URL de la fuente.</li>
+<li>Para ocultarlo un momento, oculta la fuente en OBS. Para pararlo, apágalo en ManaLab.</li>
+<li>En el mismo sitio puedes elegir el <b>Diseño</b> (Barra, Esquina o Mínimo) y la <b>Racha</b> (Siempre, Solo de victorias o No mostrar). Si cambias alguno, vuelve a copiar la dirección.</li>
+</ul></div>
+</div>
+</section>
+<section class="seccion franja" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">Siguiente paso</div>
+<h2>Deja que ManaLab guarde tus partidas</h2>
+<p>ManaLab guarda en tu PC cada partida que juegas en MTG Arena y Magic Online y te enseña qué funciona: tus porcentajes por mazo, por rival y por matchup, tus mulligans, tus errores y tus cambios de sideboard.</p>
+<p>La app es gratis. Solo el análisis con IA es de pago.</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Descargar gratis</span></a></p>
+<p class="nota-descarga">Versión <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">otras versiones</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLab se usa en el ordenador</h4>
+<p class="movil-txt">Envíate el enlace y descárgalo allí.</p>
+<p><button class="boton prim" data-compartir data-copiado="Enlace copiado" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/es/obs/" type="button"><span>Enviarme el enlace</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Descargar el ZIP igualmente</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Requisitos: Windows 10 u 11. Descomprime el ZIP y abre ManaLab.exe. No hace falta instalar nada.</p>
+<p class="nota-smartscreen" data-solo-pc>Antes de descomprimir, botón derecho en el ZIP › Propiedades › marca <b>Desbloquear</b> › Aceptar. Si aun así sale un aviso, pulsa <b>Más información › Ejecutar de todas formas</b>.</p>
+<p class="nota-smartscreen"><a href="/es/seguridad/">¿Es seguro? Compruébalo tú mismo →</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_es 2=b}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

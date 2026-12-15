@@ -56,6 +56,11 @@
 <p>When you press the AI analysis button on a lost game, it sends that game's data (result, deck, hands, cards seen and timeline), with no player names (the name you give your deck is included).</p>
 <p>When you send a bug report from Settings, our server receives what you write, your email if you add one, the app version, your system and language, whether Arena and Magic Online are in use, an anonymous ID of your PC and, if you tick it, the last lines of <code>registro.log</code> without your username or codes. No games or decks are sent. The server forwards it by email and does not store it. More in the <a href="/privacy/#en">privacy policy</a>.</p>
 </section>
+<section class="tarjeta" id="marcador">
+<h2>Scoreboard for OBS</h2>
+<p>The scoreboard is off until you turn it on in Settings › Overlay. When it's on, ManaLab opens a page that can only be seen from your own PC: it doesn't go out to the internet and no other computer can open it. The websites you visit can't read your numbers either. The page shows your session record, today's win rate, your deck colors (not its name) and your streak, counting only finished games. It never shows your hand, your cards or anything from the game in progress. When you turn it off, the page closes.</p>
+<p><a href="/obs/">Add your ManaLab scoreboard to OBS in 2 minutes →</a></p>
+</section>
 <section class="tarjeta" id="comprobar">
 <h2>How to check the file you downloaded</h2>
 <ol><li>Every release has its <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">SHA-256</a> and a <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">VirusTotal scan</a>.</li><li>In PowerShell, from the folder with the ZIP:<div class="cmd"><code>Get-FileHash .\ManaLab*.zip -Algorithm SHA256</code></div>The result should match the one I publish.</li><li>If you prefer, upload the ZIP to <a href="https://www.virustotal.com/" rel="noopener">virustotal.com</a> yourself.</li></ol>

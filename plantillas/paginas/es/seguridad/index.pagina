@@ -56,6 +56,11 @@
 <p>Cuando pulsas el botón de análisis con IA en una partida perdida, envía los datos de esa partida (resultado, mazo, manos, cartas vistas y cronología), sin nombres de jugador (el nombre que le pones a tu mazo sí va).</p>
 <p>Cuando envías un reporte de bug desde Ajustes, nuestro servidor recibe lo que escribes, tu correo si lo pones, la versión de la app, tu sistema e idioma, si usas Arena y Magic Online, un identificador anónimo de tu equipo y, si lo marcas, las últimas líneas de <code>registro.log</code> sin tu nombre de usuario ni códigos. No se envían partidas ni mazos. El servidor lo reenvía por correo y no lo guarda. Más en la <a href="/privacy/#es">política de privacidad</a>.</p>
 </section>
+<section class="tarjeta" id="marcador">
+<h2>Marcador para OBS</h2>
+<p>El marcador está apagado hasta que lo enciendes en Ajustes › Overlay. Al encenderlo, ManaLab abre una página que solo se puede ver desde tu propio PC: no sale a internet y ningún otro equipo puede abrirla. Las webs que visites tampoco pueden leer tus cifras. La página enseña tu récord de la sesión, tu % de victorias de hoy, los colores de tu mazo (no su nombre) y tu racha, contando solo las partidas ya terminadas. Nunca enseña tu mano, tus cartas ni nada de la partida en curso. Al apagarlo, la página se cierra.</p>
+<p><a href="/es/obs/">Pon tu marcador de ManaLab en OBS en 2 minutos →</a></p>
+</section>
 <section class="tarjeta" id="comprobar">
 <h2>Cómo comprobar el archivo que has descargado</h2>
 <ol><li>Cada versión tiene su <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">SHA-256</a> y su <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">análisis de VirusTotal</a>.</li><li>En PowerShell, desde la carpeta del ZIP:<div class="cmd"><code>Get-FileHash .\ManaLab*.zip -Algorithm SHA256</code></div>El resultado debe coincidir con el que publico.</li><li>Si prefieres, sube tú mismo el ZIP a <a href="https://www.virustotal.com/" rel="noopener">virustotal.com</a>.</li></ol>

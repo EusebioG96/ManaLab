@@ -235,6 +235,11 @@ html[lang="ja"] .eti { letter-spacing: 1px; }</style><script type="application/l
 <p>Cuando pulsas el botón de análisis con IA en una partida perdida, envía los datos de esa partida (resultado, mazo, manos, cartas vistas y cronología), sin nombres de jugador (el nombre que le pones a tu mazo sí va).</p>
 <p>Cuando envías un reporte de bug desde Ajustes, nuestro servidor recibe lo que escribes, tu correo si lo pones, la versión de la app, tu sistema e idioma, si usas Arena y Magic Online, un identificador anónimo de tu equipo y, si lo marcas, las últimas líneas de <code>registro.log</code> sin tu nombre de usuario ni códigos. No se envían partidas ni mazos. El servidor lo reenvía por correo y no lo guarda. Más en la <a href="/privacy/#es">política de privacidad</a>.</p>
 </section>
+<section class="tarjeta" id="marcador">
+<h2>Marcador para OBS</h2>
+<p>El marcador está apagado hasta que lo enciendes en Ajustes › Overlay. Al encenderlo, ManaLab abre una página que solo se puede ver desde tu propio PC: no sale a internet y ningún otro equipo puede abrirla. Las webs que visites tampoco pueden leer tus cifras. La página enseña tu récord de la sesión, tu % de victorias de hoy, los colores de tu mazo (no su nombre) y tu racha, contando solo las partidas ya terminadas. Nunca enseña tu mano, tus cartas ni nada de la partida en curso. Al apagarlo, la página se cierra.</p>
+<p><a href="/es/obs/">Pon tu marcador de ManaLab en OBS en 2 minutos →</a></p>
+</section>
 <section class="tarjeta" id="comprobar">
 <h2>Cómo comprobar el archivo que has descargado</h2>
 <ol><li>Cada versión tiene su <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">SHA-256</a> y su <a href="https://github.com/EusebioG96/ManaLab/releases/latest" rel="noopener">análisis de VirusTotal</a>.</li><li>En PowerShell, desde la carpeta del ZIP:<div class="cmd"><code>Get-FileHash .\ManaLab*.zip -Algorithm SHA256</code></div>El resultado debe coincidir con el que publico.</li><li>Si prefieres, sube tú mismo el ZIP a <a href="https://www.virustotal.com/" rel="noopener">virustotal.com</a>.</li></ol>
@@ -266,7 +271,7 @@ html[lang="ja"] .eti { letter-spacing: 1px; }</style><script type="application/l
 <a href="/es/#contacto">Contacto</a>
 <a href="https://x.com/ManaLabApp" rel="noopener" target="_blank">Síguenos en X</a></div>
 <nav class="fila guias" aria-label="Guías"><b>Guía de uso:</b><a href="/guia/guia_manalab_en.html" hreflang="en" lang="en">Guide (English)</a><a href="/guia/guia_manalab_es.html" hreflang="es" lang="es">Guía (español)</a><a href="/guia/guia_manalab_fr.html" hreflang="fr" lang="fr">Guide (français)</a><a href="/guia/guia_manalab_de.html" hreflang="de" lang="de">Anleitung (Deutsch)</a><a href="/guia/guia_manalab_it.html" hreflang="it" lang="it">Guida (italiano)</a><a href="/guia/guia_manalab_pt.html" hreflang="pt-BR" lang="pt-BR">Guia (português)</a><a href="/guia/guia_manalab_ja.html" hreflang="ja" lang="ja">ガイド (日本語)</a><a href="/guia/guia_manalab_ko.html" hreflang="ko" lang="ko">가이드 (한국어)</a><a href="/guia/guia_manalab_zh.html" hreflang="zh" lang="zh">指南 (中文)</a></nav>
-<nav class="fila guias" aria-label="Guías web"><b>Guías:</b><a href="/es/player-log/">Guía del Player.log</a><a href="/es/registro-detallado/">Cómo activar el registro detallado</a></nav>
+<nav class="fila guias" aria-label="Guías web"><b>Guías:</b><a href="/es/player-log/">Guía del Player.log</a><a href="/es/registro-detallado/">Cómo activar el registro detallado</a><a href="/es/obs/">Marcador para OBS</a></nav>
 <p class="legal">ManaLab es contenido de fans no oficial permitido por la Política de contenido de fans. No está aprobado ni respaldado por Wizards. Partes de los materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Datos del meta: MTGGoldfish. Datos de cartas: Scryfall.</p>
 </div>
 </footer>

@@ -22,6 +22,7 @@
 ## Help
 - [Enable Detailed Logs in MTG Arena](https://manalab.es/detailed-logs/)
 - [Where Player.log is and why it's empty](https://manalab.es/player-log/)
+- [Scoreboard for OBS](https://manalab.es/obs/): how to show your match score on stream
 - [User guide](https://manalab.es/guia/guia_manalab_en.html)
 
 ## Other languages

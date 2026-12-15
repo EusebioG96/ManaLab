@@ -228,9 +228,15 @@ class Navegador(unittest.TestCase):
         k = next(i for i, s in enumerate(secciones) if s["bottom"] >= LIMITE_PRIMERA_SECCION)
         if k + 1 < len(secciones) and secciones[k + 1]["franja"]:
             k += 1
-        self.assertEqual(huecos[0]["previo"], secciones[k]["id"], f"el primer hueco debía ir tras {secciones[k]['id']}")
+        if Path(ruta).parent.name == "obs":
+            # obs: la cabecera mide más o menos de 560 px según el idioma y el ancho; el hueco va fijo tras la sección de los pasos
+            # (como detailed-logs) y es válido si la primera sección que llega a 560 px es esa o la cabecera.
+            self.assertEqual(huecos[0]["previo"], "pasos")
+            self.assertIn(secciones[k]["id"], ("portada solo", "pasos"))
+        else:
+            self.assertEqual(huecos[0]["previo"], secciones[k]["id"], f"el primer hueco debía ir tras {secciones[k]['id']}")
         # segundo: solo con siete secciones o más (sin contar la primera), justo antes de las preguntas
-        largas = len(secciones) - 1 >= 7
+        largas = len(secciones) - 1 >= 7 and Path(ruta).parent.name != "obs"   # obs: guía de pasos sin preguntas, 1 hueco como detailed-logs
         self.assertEqual(len(huecos), 2 if largas else 1)
         if largas:
             self.assertEqual(huecos[1]["previo"], secciones[[s["id"] for s in secciones].index("preguntas") - 1]["id"])
