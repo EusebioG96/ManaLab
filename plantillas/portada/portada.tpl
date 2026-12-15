@@ -11,10 +11,10 @@
 <h1>{{t:headline1}}<br><em>{{t:headline2}}<br>{{t:headline3}}</em></h1>
 <div data-movil-aqui></div>
 <p class="lead">{{t:lead}}</p>
-<div class="actions"><a class="btn" href="{{v:zip}}" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener">{{v:ico_descarga}}{{t:downloadFull}}</a><a class="btn alt" href="/video/manalab-3.0.mp4" data-open="video" data-titulo="{{a:overview}}">{{v:ico_play}}{{t:demo}}</a></div>
+<div class="actions"><a class="btn" href="{{v:zip}}" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener">{{v:ico_descarga}}{{t:downloadFull}}</a><a class="btn alt" href="/video/manalab-15s-audio.mp4" data-open="video" data-sonido data-titulo="{{a:overview}}">{{v:ico_play}}{{t:demo}}</a></div>
 {{CITA_SALVATTO}}
 <div class="meta"><span>{{t:requirements}}{{v:idiomas_meta}}</span> · <span>{{t:version}} <span data-version>{{VERSION}}</span></span> · <a href="{{v:seguridad}}"{{v:seguridad_attr}}>{{t:verify}}{{v:marca_seguridad}}</a></div><button class="copy" type="button" data-copiar data-copiado="{{a:copied}}" data-texto-copia="{{a:copy}}">{{t:copyPC}}</button></div>
-<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>{{t:inside}}</span><button type="button" data-open="video" data-src="/video/manalab-3.0.mp4" data-titulo="{{a:overview}}" aria-label="{{a:expand}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>{{t:inside}}</span><button type="button" data-open="video" data-sonido data-src="/video/manalab-15s-audio.mp4" data-titulo="{{a:overview}}" aria-label="{{a:expand}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
 <video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="{{a:overview}}"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
 </div>
 <div class="caption"><button type="button" id="toggle" hidden data-play="▷ {{a:play}}" data-pause="Ⅱ {{a:pause}}">Ⅱ {{t:pause}}</button><span>{{t:duration}} &nbsp; / &nbsp; {{t:sampleData}}</span></div><script>

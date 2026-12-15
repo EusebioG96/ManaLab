@@ -293,6 +293,21 @@ class TestPortadasNavegador(unittest.TestCase):
         self.assertFalse(pg.evaluate("document.getElementById('intro').paused"))
         ctx.close()
 
+    def test_la_demo_se_abre_con_sonido_y_solo_se_pide_al_pulsar(self):
+        """El bucle del héroe va en silencio; «Ver demo» y «ampliar» abren el máster con audio; los vídeos de funciones siguen en silencio."""
+        for c in ORDEN:
+            with self.subTest(c):
+                ctx, pg, pedidas = self.abrir(c)
+                self.assertFalse([u for u in pedidas if u.endswith("manalab-15s-audio.mp4")], "el máster con audio se pide sin pulsar")
+                self.assertTrue(pg.evaluate("document.getElementById('intro').muted"))
+                for selector, mudo in (("a.btn.alt[data-open]", False), ("#funciones a.frame", True), (".screen button[data-open]", False)):
+                    pg.click(selector)
+                    self.assertEqual(pg.evaluate("document.querySelector('dialog video').muted"), mudo, selector)
+                    self.assertEqual(pg.evaluate("document.querySelector('dialog video').src").endswith("manalab-15s-audio.mp4"), not mudo, selector)
+                    pg.keyboard.press("Escape")
+                    pg.wait_for_function("!document.querySelector('dialog video').hasAttribute('src')", timeout=2000)   # al cerrar no queda sonando
+                ctx.close()
+
     def test_video_del_heroe_en_ordenador_se_reproduce_y_tiene_boton_de_pausa(self):
         # el script del héroe va detrás de su botón: si fuera antes, no lo encuentra y no hace nada (fallo de QA, 14/12/2026)
         for c in ("en", "ja"):
