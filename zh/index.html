@@ -446,7 +446,7 @@ footer .fila{gap:0 20px}}
 </section></div>
 
 <section class="wrap split price" id="ia"><div><small>可选的 AI 分析</small><h2>输掉的那局，还有别的打法吗？</h2><p>把这局发给 AI，看看还有哪些选择。自己看回放始终免费。</p></div><div class="plans">
-<article><h3>ManaLab</h3><em>$0</em> 永久免费<p>对局记录、统计、回放、轮抽和教练工具。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-descarga data-goatcounter-click="descarga-portada-zh-ia" data-goatcounter-title="descarga-portada-zh-ia" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a></article>
+<article><h3>ManaLab</h3><em>$0</em> 永久免费<p>对局记录、统计、回放、轮抽和教练工具。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-zh-ia" data-goatcounter-title="descarga-portada-zh-ia" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a></article>
 <article><h3>ManaLab + AI</h3><em>$6</em> / 月<p>全部免费功能，另含每天最多 30 次 AI 分析。</p><a class="btn alt" href="https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&amp;utm_source=Manalab" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-ia-zh" rel="noopener" target="_blank"><span>了解 AI 分析 ↗</span></a></article></div></section>
 <div class="wrap"><div class="apoyo uno" id="apoyo">
 <div>
@@ -495,6 +495,38 @@ footer .fila{gap:0 20px}}
 
 <dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="关闭" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">示例数据</div></dialog>
 
+<template id="aviso-descarga">
+<style>
+.aviso-descarga { position: fixed; right: 16px; bottom: 16px; z-index: 50; box-sizing: border-box; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 18px 56px 8px 18px; background: var(--panel, #141917); color: var(--texto, #ece6d6); border: 1px solid var(--linea2, rgba(236, 230, 214, 0.26)); border-radius: 10px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6); font: 15px/1.5 var(--f-texto, system-ui, sans-serif); text-align: left; }
+.aviso-descarga:focus-visible { outline: 2px solid var(--hueso, #ece6d6); outline-offset: 2px; }
+.aviso-descarga.resalte { border-color: var(--oro, #e2b45c); box-shadow: 0 0 0 3px var(--oro-suave, rgba(226, 180, 92, 0.12)), 0 0 0 1px var(--oro, #e2b45c), 0 24px 50px rgba(0, 0, 0, 0.6); }
+.aviso-descarga .ad-titulo { margin: 0 0 10px; font: 400 20px/1.25 var(--f-display, Georgia, serif); color: var(--hueso, #ece6d6); }
+.aviso-descarga .ad-pasos { margin: 0; padding-left: 22px; color: var(--texto2, #b9b2a1); }
+.aviso-descarga .ad-pasos li { margin: 0 0 6px; padding: 0; }
+.aviso-descarga .ad-pasos b { color: var(--texto, #ece6d6); font-weight: 500; }
+.aviso-descarga .ad-nueva { margin: 4px 0 0; }
+.aviso-descarga .ad-nueva a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto, #ece6d6); text-decoration: underline; text-decoration-color: var(--linea2, rgba(236, 230, 214, 0.26)); text-underline-offset: 3px; }
+.aviso-descarga .ad-nueva a:hover { text-decoration-color: currentColor; }
+.aviso-descarga .ad-cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; margin: 0; padding: 0; display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--texto2, #b9b2a1); cursor: pointer; }
+.aviso-descarga .ad-cerrar:hover { color: var(--texto, #ece6d6); }
+.aviso-descarga .ad-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-descarga.resalte { animation: ad-pulso 0.9s ease-out; }
+  @keyframes ad-pulso { 0% { transform: scale(1.04); } 100% { transform: none; } }
+}
+</style>
+<div aria-labelledby="aviso-descarga-titulo" class="aviso-descarga" hidden role="group" tabindex="-1">
+<p aria-live="polite" class="ad-lector" role="status"></p>
+<p class="ad-titulo" id="aviso-descarga-titulo">下载已开始</p>
+<ol class="ad-pasos">
+<li>解压前，右键单击 ZIP 文件 › 属性 › 勾选<b>解除锁定</b> › 确定。</li>
+<li>解压 ZIP，打开 ManaLab.exe。</li>
+<li>如果仍然出现提示，请点击<b>更多信息 › 仍要运行</b>。</li>
+</ol>
+<p class="ad-nueva"><a data-descarga-nueva data-titulo="descarga-repetida-portada-zh" download href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" rel="noopener">没有开始？重新下载</a></p>
+<button aria-label="关闭" class="ad-cerrar" type="button"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</template>
 <script defer src="/descarga.js"></script>
 <script defer src="/portada.js"></script>
 <script defer src="/origen.js"></script>

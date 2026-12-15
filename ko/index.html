@@ -446,7 +446,7 @@ footer .fila{gap:0 20px}}
 </section></div>
 
 <section class="wrap split price" id="ia"><div><small>선택 사항 · AI 분석</small><h2>다른 수가 있었을까요?</h2><p>진 게임을 AI에 보내 다른 플레이를 제안받을 수 있어요. 직접 리플레이를 보는 건 언제나 무료예요.</p></div><div class="plans">
-<article><h3>ManaLab</h3><em>$0</em> 계속 무료<p>경기 기록, 통계, 리플레이, 드래프트, 코칭 도구.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-descarga data-goatcounter-click="descarga-portada-ko-ia" data-goatcounter-title="descarga-portada-ko-ia" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>무료 다운로드</a></article>
+<article><h3>ManaLab</h3><em>$0</em> 계속 무료<p>경기 기록, 통계, 리플레이, 드래프트, 코칭 도구.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-ko-ia" data-goatcounter-title="descarga-portada-ko-ia" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>무료 다운로드</a></article>
 <article><h3>ManaLab + AI</h3><em>$6</em> / 월<p>무료 기능 전체와 하루 최대 30회 AI 분석.</p><a class="btn alt" href="https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&amp;utm_source=Manalab" data-goatcounter-click="apoyo" data-goatcounter-title="metafy-ia-ko" rel="noopener" target="_blank"><span>AI 분석 알아보기 ↗</span></a></article></div></section>
 <div class="wrap"><div class="apoyo uno" id="apoyo">
 <div>
@@ -495,6 +495,38 @@ footer .fila{gap:0 20px}}
 
 <dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="닫기" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">예시 데이터</div></dialog>
 
+<template id="aviso-descarga">
+<style>
+.aviso-descarga { position: fixed; right: 16px; bottom: 16px; z-index: 50; box-sizing: border-box; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 18px 56px 8px 18px; background: var(--panel, #141917); color: var(--texto, #ece6d6); border: 1px solid var(--linea2, rgba(236, 230, 214, 0.26)); border-radius: 10px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6); font: 15px/1.5 var(--f-texto, system-ui, sans-serif); text-align: left; }
+.aviso-descarga:focus-visible { outline: 2px solid var(--hueso, #ece6d6); outline-offset: 2px; }
+.aviso-descarga.resalte { border-color: var(--oro, #e2b45c); box-shadow: 0 0 0 3px var(--oro-suave, rgba(226, 180, 92, 0.12)), 0 0 0 1px var(--oro, #e2b45c), 0 24px 50px rgba(0, 0, 0, 0.6); }
+.aviso-descarga .ad-titulo { margin: 0 0 10px; font: 400 20px/1.25 var(--f-display, Georgia, serif); color: var(--hueso, #ece6d6); }
+.aviso-descarga .ad-pasos { margin: 0; padding-left: 22px; color: var(--texto2, #b9b2a1); }
+.aviso-descarga .ad-pasos li { margin: 0 0 6px; padding: 0; }
+.aviso-descarga .ad-pasos b { color: var(--texto, #ece6d6); font-weight: 500; }
+.aviso-descarga .ad-nueva { margin: 4px 0 0; }
+.aviso-descarga .ad-nueva a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto, #ece6d6); text-decoration: underline; text-decoration-color: var(--linea2, rgba(236, 230, 214, 0.26)); text-underline-offset: 3px; }
+.aviso-descarga .ad-nueva a:hover { text-decoration-color: currentColor; }
+.aviso-descarga .ad-cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; margin: 0; padding: 0; display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--texto2, #b9b2a1); cursor: pointer; }
+.aviso-descarga .ad-cerrar:hover { color: var(--texto, #ece6d6); }
+.aviso-descarga .ad-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .aviso-descarga.resalte { animation: ad-pulso 0.9s ease-out; }
+  @keyframes ad-pulso { 0% { transform: scale(1.04); } 100% { transform: none; } }
+}
+</style>
+<div aria-labelledby="aviso-descarga-titulo" class="aviso-descarga" hidden role="group" tabindex="-1">
+<p aria-live="polite" class="ad-lector" role="status"></p>
+<p class="ad-titulo" id="aviso-descarga-titulo">다운로드가 시작되었습니다</p>
+<ol class="ad-pasos">
+<li>압축을 풀기 전에 ZIP 파일을 마우스 오른쪽 버튼으로 클릭 › 속성 › <b>차단 해제</b> 체크 › 확인을 누르세요.</li>
+<li>ZIP 압축을 풀고 ManaLab.exe를 실행하세요.</li>
+<li>그래도 경고가 나오면 <b>추가 정보 › 실행</b>을 누르세요.</li>
+</ol>
+<p class="ad-nueva"><a data-descarga-nueva data-titulo="descarga-repetida-portada-ko" download href="https://github.com/EusebioG96/ManaLab/releases/download/v3.1.2/ManaLab-3.1.2-portable.zip" rel="noopener">시작되지 않았나요? 다시 다운로드</a></p>
+<button aria-label="닫기" class="ad-cerrar" type="button"><svg aria-hidden="true" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</template>
 <script defer src="/descarga.js"></script>
 <script defer src="/portada.js"></script>
 <script defer src="/origen.js"></script>

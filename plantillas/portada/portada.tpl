@@ -71,7 +71,7 @@
 {{v:enlaces_empezar}}</section></div>
 
 <section class="wrap split price" id="ia"><div><small>{{t:optional}}</small><h2>{{t:aiHeading}}</h2><p>{{t:aiText}}</p></div><div class="plans">
-<article><h3>ManaLab</h3><em>$0</em> {{t:forever}}<p>{{t:freeFeatures}}</p><a class="btn" href="{{v:zip}}" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener">{{v:ico_descarga}}{{t:download}}</a></article>
+<article><h3>ManaLab</h3><em>$0</em> {{t:forever}}<p>{{t:freeFeatures}}</p><a class="btn" href="{{v:zip}}" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener">{{v:ico_descarga}}{{t:download}}</a></article>
 <article><h3>ManaLab + {{t:ai}}</h3><em>$6</em> {{t:month}}<p>{{t:paidFeatures}}</p>{{v:suscripcion_ia}}</article></div></section>
 {{#apoyo}}<div class="wrap">{{v:apoyo}}</div>
 {{/apoyo}}{{HUECO_MDN}}

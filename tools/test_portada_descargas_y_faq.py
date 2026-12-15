@@ -228,7 +228,7 @@ class TestPunto6Faq(unittest.TestCase):
             with self.subTest(idioma=idioma):
                 html = leer(ruta)
                 en_html, en_json = self.faq_html(html), self.faq_json(html)
-                self.assertEqual(len(en_json), 7)   # seis de la maqueta + pantalla negra
+                self.assertEqual(len(en_json), 10 if idioma == "en" else 7)   # seis de la maqueta + pantalla negra; en inglés, tres más (test_llms_y_faq_ia.py)
                 for q in self.NUEVAS[idioma]:
                     r_html = [a for n, a in en_html if n == q]
                     r_json = [a for n, a in en_json if n == q]

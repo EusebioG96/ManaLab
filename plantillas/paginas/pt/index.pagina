@@ -137,7 +137,7 @@
 </section></div>
 
 <section class="wrap split price" id="ia"><div><small>Análise opcional com IA</small><h2>Quer uma segunda opinião sobre a derrota?</h2><p>Envie a partida para a IA sugerir outras jogadas. Você sempre pode rever o jogo por conta própria de graça.</p></div><div class="plans">
-<article><h3>ManaLab</h3><em>$0</em> para sempre<p>Histórico, estatísticas, replays, drafts e ferramentas de treino.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar grátis</a></article>
+<article><h3>ManaLab</h3><em>$0</em> para sempre<p>Histórico, estatísticas, replays, drafts e ferramentas de treino.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar grátis</a></article>
 <article><h3>ManaLab + IA</h3><em>$6</em> / mês<p>Tudo do plano grátis e até 30 análises por dia.</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-pt" texto="Conhecer o plano com IA ↗" pronto="Assinatura no Metafy: em breve"}}</article></div></section>
 {{HUECO_MDN}}
 <section class="wrap" id="preguntas"><small>Dúvidas</small><h2>Antes de baixar</h2>

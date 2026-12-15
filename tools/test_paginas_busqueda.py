@@ -13,13 +13,13 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://manalab.es"
 PAGINAS = {
     "logs-en": dict(ruta="detailed-logs/index.html", lang="en", url="/detailed-logs/", otra="/es/registro-detallado/",
-                    title="How to Enable Detailed Logs in MTG Arena · ManaLab", h1="How to enable detailed logs in MTG Arena",
+                    title="How to Enable Detailed Logs in MTG Arena (MTGA) · ManaLab", h1="How to enable detailed logs in MTG Arena",
                     evento="descarga-logs-en"),
     "logs-es": dict(ruta="es/registro-detallado/index.html", lang="es", url="/es/registro-detallado/", otra="/detailed-logs/",
                     title="Cómo activar el registro detallado en MTG Arena · ManaLab", h1="Cómo activar el registro detallado en MTG Arena",
                     evento="descarga-logs-es"),
     "overlay-en": dict(ruta="overlay/index.html", lang="en", url="/overlay/", otra="/es/overlay/",
-                       title="Free MTG Arena Overlay: Library &amp; Draw Odds · ManaLab", h1="A free overlay and deck tracker for MTG Arena",
+                       title="Free MTG Arena Overlay (MTGA): Library &amp; Draw Odds · ManaLab", h1="A free overlay and deck tracker for MTG Arena (MTGA)",
                        evento="descarga-overlay-en"),
     "overlay-es": dict(ruta="es/overlay/index.html", lang="es", url="/es/overlay/", otra="/overlay/",
                        title="Overlay y deck tracker gratis para MTG Arena · ManaLab", h1="Overlay y deck tracker gratis para MTG Arena",
@@ -186,6 +186,7 @@ class TestEnlacesInternos(unittest.TestCase):
             with self.subTest(portada=ruta):
                 pie = html[html.index("<footer>"):]
                 cuerpo_ = html[:html.index("<footer>")]
+                cuerpo_ = re.sub(r"<details.*?</details>", "", cuerpo_, flags=re.S)   # las preguntas enlazan aparte
                 self.assertEqual(len(re.findall(r'<a [^>]*href="%s"' % re.escape(ENLACES_INICIO[ruta][0]), cuerpo_)), 1)
                 for destino in ENLACES_INICIO[ruta]:
                     self.assertIn('href="%s"' % destino, pie)

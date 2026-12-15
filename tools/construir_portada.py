@@ -50,6 +50,24 @@ IDIOMA_DE_DESTINO = {"learn": ("en", "es", "pt", "ja"), "mtgo": ("en", "es"), "d
 RUTA_INGLES = {"learn": "/learn/", "mtgo": "/magic-online/", "draft": "/mtg-arena-draft-tracker/", "logs": "/detailed-logs/", "seguridad": "/safety/"}
 RUTA_LOCAL = {"learn": LEARN, "mtgo": MTGO, "draft": DRAFT, "logs": LOGS, "seguridad": SEGURIDAD}
 
+# Preguntas tal como se le hacen a un asistente de IA (Marketing, 15/12): solo en inglés. Van tras la de Magic Online; la respuesta es HTML.
+PREGUNTAS_EXTRA = {
+    "en": (
+        ("How can I see my mulligan and play/draw stats in MTG Arena?",
+         'Turn on <a href="/detailed-logs/">Detailed Logs</a> in Arena once, then install ManaLab and play as usual. For every game it saves the hand you kept, '
+         "each mulligan and whether you were on the play or on the draw. In Statistics you see your win rate by number of mulligans for each deck, and on the play "
+         "vs. on the draw for each deck and each matchup. It works the same with Magic Online."),
+        ("Can I see my MTG Arena match history and win rate?",
+         "Yes. Once installed, ManaLab saves every Arena game you play: the result, your deck, the opponent's deck, hands, mulligans, play or draw and a "
+         "step-by-step replay. You see your win rate by game and by match, overall, by deck and by matchup. Bo1 and Bo3 are both recorded. "
+         'How it works: <a href="/mtg-arena-match-history/">MTG Arena match history</a>'),
+        ("Is there an MTG Arena overlay that shows draw odds?",
+         "Yes. ManaLab's optional overlay is a separate window with the cards left in your library, your odds of drawing each one and the cards your opponent has "
+         "revealed. It only uses public information or what follows from cards already played. It also works with Magic Online, where it can show less. "
+         'More: <a href="/overlay/">MTG Arena overlay</a>'),
+    ),
+}
+
 MESES = {
     "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
     "es": ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
@@ -218,6 +236,7 @@ def _preguntas(raiz: Path, codigo: str, t: dict) -> list[tuple[str, str, str]]:
         ("", t["freeQ"], _txt(t["freeA"])),
         ("", t["accountQ"], _txt(t["accountA"])),
         ("magic-online", t["mtgoQ"], _txt(t["mtgoA"])),
+        *(("", pregunta, respuesta) for pregunta, respuesta in PREGUNTAS_EXTRA.get(codigo, ())),
         ("", t["dataQ"], f'{_txt(t["dataPrefix"])}{sep}<a href="/privacy/">{_txt(t["privacyLink"])}</a>{sep}{_txt(t["dataSuffix"])}'),
         ("", t["verifyQ"], f'{_txt(t["verifyPrefix"])}{sep}<a href="{seguridad}"{hl}>{_txt(t["checkLink"])}{marca}</a>{sep}{_txt(t["verifySuffix"])}'),
         ("", t["macQ"], _txt(t["macA"])),
