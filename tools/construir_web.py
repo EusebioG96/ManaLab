@@ -100,26 +100,27 @@ PLANTILLA_AVISO = "aviso_descarga.tpl"
 _MARCA_AVISO = re.compile(r"\{\{AVISO:(\w+)\}\}")
 _SCRIPT_DESCARGA = re.compile(r'<script[^>]*src="/descarga\.js"[^>]*></script>')
 CLAVES_AVISO = ("titulo", "paso1", "paso2", "paso3", "enlace", "cerrar")
-# Los tres pasos son los de la portada de cada idioma, letra por letra (el paso 1 sin el punto final: en la portada sigue con dos puntos);
+# Los pasos 1 y 2 son los de la portada de cada idioma, letra por letra (el 1 sin el punto final: en la portada sigue con dos puntos); el 3 es la frase final de la
+# nota de las páginas interiores (coaches; ja: learn), que dice «un aviso» y no «el aviso» (en la tarjeta no hay otro antes, y «el aviso» sería la propia tarjeta);
 # test_aviso_descarga.py lo comprueba contra las portadas. Van como HTML (llevan <b>); el resto, como texto.
 # PENDIENTE-MARKETING: título, enlace y texto de cerrar son PROVISIONALES hasta que los confirme Marketing.
 TEXTOS_AVISO = {
     "en": {"titulo": "Your download has started", "enlace": "Didn't start? Download again", "cerrar": "Close",
-           "paso1": "Before unzipping, right-click the ZIP \u203a Properties \u203a tick <b>Unblock</b> \u203a OK.",
+           "paso1": "Before unzipping, right-click the ZIP › Properties › tick <b>Unblock</b> › OK.",
            "paso2": "Unzip the file and open ManaLab.exe.",
-           "paso3": "If the warning still appears, click <b>More info \u203a Run anyway</b>."},
-    "es": {"titulo": "La descarga ha empezado", "enlace": "\u00bfNo ha empezado? Descargar de nuevo", "cerrar": "Cerrar",
-           "paso1": "Antes de descomprimir, bot\u00f3n derecho en el ZIP \u203a Propiedades \u203a marca <b>Desbloquear</b> \u203a Aceptar.",
+           "paso3": "If a warning still appears, click <b>More info › Run anyway</b>."},
+    "es": {"titulo": "La descarga ha empezado", "enlace": "¿No ha empezado? Descargar de nuevo", "cerrar": "Cerrar",
+           "paso1": "Antes de descomprimir, botón derecho en el ZIP › Propiedades › marca <b>Desbloquear</b> › Aceptar.",
            "paso2": "Descomprime el ZIP y abre ManaLab.exe.",
-           "paso3": "Si aun as\u00ed sale el aviso, pulsa <b>M\u00e1s informaci\u00f3n \u203a Ejecutar de todas formas</b>."},
-    "pt": {"titulo": "O download come\u00e7ou", "enlace": "N\u00e3o come\u00e7ou? Baixar de novo", "cerrar": "Fechar",
-           "paso1": "Antes de extrair, clique com o bot\u00e3o direito no ZIP \u203a Propriedades \u203a marque <b>Desbloquear</b> \u203a OK.",
+           "paso3": "Si aun así sale un aviso, pulsa <b>Más información › Ejecutar de todas formas</b>."},
+    "pt": {"titulo": "O download começou", "enlace": "Não começou? Baixar de novo", "cerrar": "Fechar",
+           "paso1": "Antes de extrair, clique com o botão direito no ZIP › Propriedades › marque <b>Desbloquear</b> › OK.",
            "paso2": "Extraia o arquivo e abra o ManaLab.exe.",
-           "paso3": "Se o aviso ainda aparecer, clique em <b>Mais informa\u00e7\u00f5es \u203a Executar assim mesmo</b>."},
-    "ja": {"titulo": "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u958b\u59cb\u3057\u307e\u3057\u305f", "enlace": "\u59cb\u307e\u3089\u306a\u3044\u5834\u5408\u306f\u3001\u3082\u3046\u4e00\u5ea6\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9", "cerrar": "\u9589\u3058\u308b",
-           "paso1": "\u5c55\u958b\u3059\u308b\u524d\u306b\u3001ZIP\u3092\u53f3\u30af\u30ea\u30c3\u30af \u203a \u30d7\u30ed\u30d1\u30c6\u30a3 \u203a <b>\u30d6\u30ed\u30c3\u30af\u306e\u89e3\u9664</b>\u306b\u30c1\u30a7\u30c3\u30af \u203a OK\u3002",
-           "paso2": "ZIP\u3092\u5c55\u958b\u3057\u3066\u3001ManaLab.exe\u3092\u958b\u304d\u307e\u3059\u3002",
-           "paso3": "\u305d\u308c\u3067\u3082\u8b66\u544a\u304c\u51fa\u308b\u5834\u5408\u306f\u3001<b>\u8a73\u7d30\u60c5\u5831 \u203a \u5b9f\u884c</b>\u3092\u30af\u30ea\u30c3\u30af\u3057\u3066\u304f\u3060\u3055\u3044\u3002"},
+           "paso3": "Se ainda aparecer um aviso, clique em <b>Mais informações › Executar assim mesmo</b>."},
+    "ja": {"titulo": "ダウンロードを開始しました", "enlace": "始まらない場合は、もう一度ダウンロード", "cerrar": "閉じる",
+           "paso1": "展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。",
+           "paso2": "ZIPを展開して、ManaLab.exeを開きます。",
+           "paso3": "それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。"},
 }
 
 # Cita de Luis Salvatto junto al botón de descarga de las portadas en inglés y español (ML-281). Interruptor APAGADO: apagado, la cita

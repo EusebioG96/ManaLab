@@ -30,6 +30,8 @@ except ImportError:  # silencio: sin Playwright las pruebas de navegador se salt
 RAIZ = construir_web.RAIZ
 NO_PUBLICADO = {".git", "plantillas", "docs", "tools"}
 PORTADAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html"}
+# el paso 3 sale de la nota de estas páginas interiores (en la portada va detrás de otra frase y «el aviso» se confundiría con la tarjeta)
+INTERIORES = {"en": "coaches/index.html", "es": "es/coaches/index.html", "pt": "pt/coaches/index.html", "ja": "ja/learn/index.html"}
 # (ruta, página, idioma) de las cinco páginas del encargo
 PAGINAS = (("", "portada", "en"), ("es/", "portada", "es"), ("pt/", "portada", "pt"), ("ja/", "portada", "ja"), ("magic-online/", "magic-online", "en"))
 BOTON = "a[data-descarga][data-goatcounter-click]"
@@ -95,11 +97,7 @@ class TestEstatico(unittest.TestCase):
                 self.assertIn(t["paso1"].rstrip(".。"), html)   # en la portada el paso 1 sigue con dos puntos
                 self.assertTrue(t["paso1"].endswith(("。" if idioma == "ja" else ".")))
                 self.assertIn(t["paso2"], html)
-                self.assertIn(t["paso3"], html)
-                # el orden importa: desbloquear va antes de descomprimir
-                self.assertLess(t["paso1"].index("<b>"), len(t["paso1"]))
-                pagina = _leer(portada)
-                self.assertLess(pagina.index(t["paso1"].rstrip(".。")), pagina.index(t["paso3"]))
+                self.assertIn(t["paso3"], _leer(INTERIORES[idioma]), "el paso 3 es la frase final de la nota de la página interior")
 
     def test_los_pasos_salen_en_el_orden_del_encargo_en_el_html_generado(self):
         for idioma, portada in PORTADAS.items():
@@ -436,6 +434,18 @@ class TestConNavegador(unittest.TestCase):
         esperar_hasta(pagina, lambda: len(self.eventos(pagina)) >= 2, "la repetición")
         pagina.click(".aviso-descarga .ad-cerrar")
         self.assertEqual(pagina.evaluate(volcado), antes)
+        contexto.close()
+
+    def test_no_se_cierra_sola_aunque_pase_el_tiempo(self):
+        contexto = self.nav.new_context(viewport={"width": 1366, "height": 768})
+        pagina = contexto.new_page()
+        self.zips, self.bajadas, self.version, self.sin_plantilla = [], [], False, False
+        pagina.clock.install()
+        pagina.route("**/*", self.ruta_red)
+        pagina.goto(f"{self.web.url}/", wait_until="load")
+        pagina.locator(BOTON + ":visible").first.click()
+        pagina.clock.run_for(120000)   # dos minutos de reloj falso: ningún temporizador de la página debe cerrar el aviso
+        self.assertTrue(self.aviso_visible(pagina))
         contexto.close()
 
     def test_el_estado_no_sobrevive_a_recargar(self):
