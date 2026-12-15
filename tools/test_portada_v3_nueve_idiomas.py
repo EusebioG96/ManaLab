@@ -329,7 +329,7 @@ class TestPortadasNavegador(unittest.TestCase):
         pg.wait_for_selector("details.menu > summary[aria-expanded='true']", timeout=2000)
         pg.keyboard.press("Escape")
         pg.wait_for_function("!document.querySelector('details.menu').open", timeout=2000)
-        self.assertEqual(pg.get_attribute("details.menu > summary", "aria-expanded"), "false")
+        pg.wait_for_selector("details.menu > summary[aria-expanded='false']", timeout=2000)   # el atributo se actualiza en el evento «toggle», un instante después
         ctx.close()
 
     def test_formulario_de_pt_y_ja_envia_con_el_worker_interceptado_y_responde_en_su_idioma(self):

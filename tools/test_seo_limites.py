@@ -287,7 +287,7 @@ class TestEnlaceAGuia(unittest.TestCase):
 # SEO-08 (ML-342): los tres H2 nuevos de cada portada (descarga, seguridad, Arena y Magic Online) y los que sustituyen (decisión de Eusebio, 20/11)
 # Portada V3: los H2 salen de los textos de la maqueta aprobada (plantillas/portada/textos/<código>.json) y, en en/es, del formulario de contacto.
 H2_CLAVES = ("review", "both", "draftQ", "before", "aiHeading", "questions", "final")
-H2_CONTACTO = {"en": "Write to us", "es": "Escríbenos"}
+H2_CONTACTO = {"en": "Write to us", "es": "Escríbenos", "pt": "Fale com a gente", "ja": "お問い合わせ"}
 
 
 class TestTitulosDeSeccion(unittest.TestCase):
