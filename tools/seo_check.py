@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlparse
 SITE = "https://manalab.es"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
 DESC_MIN, DESC_MAX = 50, 170
+DESC_MIN_CJK = 25  # en japonés, coreano y chino cada carácter dice más (la descripción china de la portada es la entradilla de 46 caracteres)
 SKIP_DIRS = {".git", "tools", "node_modules"}
 # ML-342: únicas páginas de redirección permitidas (GitHub Pages no hace 301): ruta -> (destino, idioma). No van en el sitemap.
 REDIRECCIONES = {"sorteo/index.html": ("/novedades/", "en"), "sorteo/en/index.html": ("/novedades/", "en"),
@@ -252,7 +253,7 @@ def main():
         d = (pg.desc or "").strip()
         if not d:
             err(f"{n}: falta meta description")
-        elif not DESC_MIN <= len(d) <= DESC_MAX:
+        elif not (DESC_MIN_CJK if (pg.lang or "").split("-")[0].lower() in ("ja", "ko", "zh") else DESC_MIN) <= len(d) <= DESC_MAX:
             err(f"{n}: meta description de {len(d)} caracteres (rango {DESC_MIN}-{DESC_MAX})")
         # H1
         if pg.h1 != 1:
