@@ -8,7 +8,7 @@
 
   function aplicar(raiz) {
     if (!ultima) return;
-    var a = raiz.querySelectorAll("a[data-descarga]");
+    var a = raiz.querySelectorAll("a[data-descarga], a[data-descarga-nueva]");   // el segundo es «Descargar de nuevo» del aviso (ML-503)
     for (var i = 0; i < a.length; i++) a[i].setAttribute("href", ultima.u);
     var m = raiz.querySelectorAll("a[data-manual]");
     for (var k = 0; k < m.length; k++) m[k].setAttribute("href", BASE + "v" + ultima.v + "/" + MANUAL);
@@ -136,6 +136,99 @@
   }
   for (var q = 0; q < avisos.length; q++) avisos[q].addEventListener("click", bajarALosPasos);
 
+  /* ---------------- aviso tras pulsar «Descargar» en ordenador (ML-503) */
+  // El estado vive solo en esta página (la variable «aviso»): no se guarda nada en localStorage, sessionStorage ni cookies.
+  // Si algo del aviso falla, la descarga sigue como siempre: nada de aquí cancela un clic hasta que el aviso está montado y visible.
+  var BOTON_DESCARGA = "a[data-descarga][data-goatcounter-click]";   // en teléfono estos atributos se quitan (modo), así que ahí no hay aviso
+  var plantillaAviso = document.getElementById("aviso-descarga");
+  var aviso = null, ultimoBoton = null, temporizadorResalte = null;
+
+  function botonDeDescarga(e) {
+    if (caja) return null;
+    // un clic derecho (auxclick con button 2) no es una descarga; solo cuenta el botón central
+    if (e.type === "auxclick" && e.button !== 1) return null;
+    return e.target && e.target.closest ? e.target.closest(BOTON_DESCARGA) : null;
+  }
+
+  function montarAviso() {
+    var tarjeta = plantillaAviso.content.querySelector(".aviso-descarga").cloneNode(true), estilo = plantillaAviso.content.querySelector("style");
+    try {
+      if (estilo) document.head.appendChild(estilo.cloneNode(true));
+      document.body.appendChild(tarjeta);
+      aplicar(tarjeta);   // «Descargar de nuevo» con la versión de version.json, si ya se leyó (si no, la aplicará la lectura cuando llegue)
+      tarjeta.querySelector(".ad-cerrar").addEventListener("click", cerrarAviso);
+      var nueva = tarjeta.querySelector("a[data-descarga-nueva]");
+      nueva.addEventListener("click", alDescargarDeNuevo);
+      nueva.addEventListener("auxclick", alDescargarDeNuevo);
+      aviso = tarjeta;
+      mostrarAviso(false);
+      anunciarAviso();
+    } catch (err) {
+      // silencio: un aviso a medias se retira y no vuelve a bloquear nada; la descarga de este clic sigue su curso
+      aviso = null;
+      if (tarjeta.parentNode) tarjeta.parentNode.removeChild(tarjeta);
+    }
+  }
+
+  // Una región viva que se inserta ya con texto no siempre se anuncia: se monta vacía y el texto se escribe un instante después.
+  function anunciarAviso() {
+    var lector = aviso.querySelector(".ad-lector"), titulo = aviso.querySelector(".ad-titulo");
+    if (!lector || !titulo) return;
+    setTimeout(function () { lector.textContent = titulo.textContent; }, 150);
+  }
+
+  function mostrarAviso(resaltar) {
+    aviso.hidden = false;
+    if (!resaltar) return;   // el primer clic no mueve el foco; los siguientes lo llevan a la tarjeta
+    aviso.focus({ preventScroll: true });
+    clearTimeout(temporizadorResalte);
+    aviso.classList.remove("resalte");
+    void aviso.offsetWidth;   // reinicia la animación si se pulsa varias veces seguidas
+    aviso.classList.add("resalte");
+    temporizadorResalte = setTimeout(function () { aviso.classList.remove("resalte"); }, 1600);
+  }
+
+  function ocultarAviso() { if (aviso) aviso.hidden = true; }
+
+  function cerrarAviso() {
+    if (!aviso || aviso.hidden) return;
+    var teniaElFoco = aviso.contains(document.activeElement);
+    aviso.hidden = true;
+    // el foco no se queda en un elemento oculto: vuelve al botón que se pulsó
+    if (teniaElFoco && ultimoBoton && document.contains(ultimoBoton)) ultimoBoton.focus({ preventScroll: true });
+  }
+
+  // «¿No ha empezado? Descargar de nuevo»: la descarga la hace el propio enlace; aquí solo se cuenta (clic o botón central) con el evento de repetición
+  function alDescargarDeNuevo(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var nombre = e.currentTarget.getAttribute("data-titulo");
+    contar(nombre, nombre);
+  }
+
+  // En captura sobre document (count.js escucha en el propio botón, así que parando aquí el evento no llega a contar ni a descargar).
+  // origen.js también captura en document y no se toca: solo se usa stopPropagation, nunca stopImmediatePropagation.
+  function alPulsarDescarga(e) {
+    try {
+      var boton = botonDeDescarga(e);
+      if (!boton) return;
+      ultimoBoton = boton;
+      if (!aviso) { montarAviso(); return; }   // primer clic: descarga y evento como siempre, y además el aviso
+      mostrarAviso(true);                      // siguientes: solo se para el clic si el aviso salió bien
+      e.preventDefault();
+      e.stopPropagation();
+    } catch (err) {
+      // silencio: si el aviso falla, la descarga sigue como siempre (el clic no se ha parado: preventDefault va después de todo lo que puede fallar)
+    }
+  }
+
+  function alPulsarEscape(e) { if (e.key === "Escape") cerrarAviso(); }
+
+  if (plantillaAviso) {
+    document.addEventListener("click", alPulsarDescarga, true);
+    document.addEventListener("auxclick", alPulsarDescarga, true);
+    document.addEventListener("keydown", alPulsarEscape);
+  }
+
   function modo(movil) {
     if (!enlace || !plantilla) return;
     var p = enlace.parentNode;
@@ -146,6 +239,7 @@
       if (hueco) hueco.appendChild(caja);
       else p.parentNode.insertBefore(caja, p.nextSibling);
       p.hidden = true;
+      ocultarAviso();   // ML-503: en teléfono no hay aviso (los botones ya no descargan)
       document.documentElement.classList.add("movil");
       // el ancla #descargar pasa al bloque para que el botón «Descargar» deje a la vista justo lo que importa
       if (ancla && ancla.id === "descargar") { ancla.removeAttribute("id"); caja.id = "descargar"; }

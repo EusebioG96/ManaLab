@@ -34,8 +34,9 @@ class TestPrecioDeLaIa(unittest.TestCase):
 
     def test_la_portada_en_ingles_y_el_json_ld_dicen_6_dolares(self):
         html = (RAIZ / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<div class="ia-precio">$6 <small>per month</small></div>', html)
-        self.assertIn("Subscribe on Metafy ($6 per month)", html)  # respuesta de la FAQ (HTML y JSON-LD)
+        self.assertIn("<em>$6</em> / month", html)   # portada V3: el plan de pago de «IA opcional»
+        self.assertIn("<em>$0</em> forever", html)
+        self.assertIn("up to 30 AI reviews a day", html)
 
 
 if __name__ == "__main__":

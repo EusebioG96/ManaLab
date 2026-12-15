@@ -73,14 +73,14 @@ CLS_ENTRADA = """window.__cls = 0; try { new PerformanceObserver(function (l) { 
 MEDIR = """() => {
   const abs = (e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY), w: Math.round(r.width), h: Math.round(r.height) }; };
   const main = document.querySelector("main");
-  const secciones = [...main.children].filter((x) => x.tagName === "SECTION").map((s) => ({ id: s.id || s.className, ...abs(s), franja: s.classList.contains("confianza") }));
+  const secciones = [...main.children].filter((x) => x.tagName === "SECTION" || x.tagName === "DIV").map((s) => ({ id: s.id || s.className, ...abs(s), franja: s.classList.contains("confianza") || s.classList.contains("numbers") }));   // portada V3: el hero va en div.sky y las franjas de fondo son div.band
   const huecos = [...document.querySelectorAll(".hueco-mdn")].map((h) => {
     const caja = h.querySelector(".hm-caja"), eti = h.querySelector(".hm-eti"), previo = h.previousElementSibling;
     return { ...abs(h), suelto: h.classList.contains("suelto"), caja: abs(caja), eti: abs(eti), aria: h.getAttribute("aria-label"), etiqueta: eti.textContent,
              fuente: getComputedStyle(eti).fontFamily, tam: getComputedStyle(eti).fontSize, previo: previo ? (previo.id || previo.className || previo.tagName) : null,
              padre: h.parentElement.tagName.toLowerCase(), estado: caja.getAttribute("data-mdn-state"), propio: h.hasAttribute("data-propio") };
   });
-  const bot = [...document.querySelectorAll("a.boton")].find((a) => (a.hasAttribute("data-descarga") || (a.getAttribute("href") || "").endsWith("#descargar")) && a.offsetParent !== null);
+  const bot = [...document.querySelectorAll("a.boton, a.btn")].find((a) => (a.hasAttribute("data-descarga") || (a.getAttribute("href") || "").endsWith("#descargar")) && a.offsetParent !== null);
   return { desbordeX: document.documentElement.scrollWidth, alto: document.documentElement.scrollHeight, secciones, huecos, descarga: bot ? abs(bot) : null, cls: window.__cls };
 }"""
 
