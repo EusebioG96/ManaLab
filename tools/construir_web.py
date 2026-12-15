@@ -103,7 +103,7 @@ CLAVES_AVISO = ("titulo", "paso1", "paso2", "paso3", "enlace", "cerrar")
 # Los pasos 1 y 2 son los de la portada de cada idioma, letra por letra (el 1 sin el punto final: en la portada sigue con dos puntos); el 3 es la frase final de la
 # nota de las páginas interiores (coaches; ja: learn), que dice «un aviso» y no «el aviso» (en la tarjeta no hay otro antes, y «el aviso» sería la propia tarjeta);
 # test_aviso_descarga.py lo comprueba contra las portadas. Van como HTML (llevan <b>); el resto, como texto.
-# PENDIENTE-MARKETING: título, enlace y texto de cerrar son PROVISIONALES hasta que los confirme Marketing.
+# Título, enlace y texto de cerrar: confirmados por Marketing con OK de Eusebio (15/12/2026).
 TEXTOS_AVISO = {
     "en": {"titulo": "Your download has started", "enlace": "Didn't start? Download again", "cerrar": "Close",
            "paso1": "Before unzipping, right-click the ZIP › Properties › tick <b>Unblock</b> › OK.",
@@ -117,7 +117,7 @@ TEXTOS_AVISO = {
            "paso1": "Antes de extrair, clique com o botão direito no ZIP › Propriedades › marque <b>Desbloquear</b> › OK.",
            "paso2": "Extraia o arquivo e abra o ManaLab.exe.",
            "paso3": "Se ainda aparecer um aviso, clique em <b>Mais informações › Executar assim mesmo</b>."},
-    "ja": {"titulo": "ダウンロードを開始しました", "enlace": "始まらない場合は、もう一度ダウンロード", "cerrar": "閉じる",
+    "ja": {"titulo": "ダウンロードを開始しました", "enlace": "開始されない場合は、こちらから再ダウンロード", "cerrar": "閉じる",
            "paso1": "展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。",
            "paso2": "ZIPを展開して、ManaLab.exeを開きます。",
            "paso3": "それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。"},

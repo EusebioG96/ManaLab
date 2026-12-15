@@ -79,15 +79,11 @@ class TestEstatico(unittest.TestCase):
             "en": ("Your download has started", "Didn't start? Download again", "Close"),
             "es": ("La descarga ha empezado", "¿No ha empezado? Descargar de nuevo", "Cerrar"),
             "pt": ("O download começou", "Não começou? Baixar de novo", "Fechar"),
-            "ja": ("ダウンロードを開始しました", "始まらない場合は、もう一度ダウンロード", "閉じる"),
+            "ja": ("ダウンロードを開始しました", "開始されない場合は、こちらから再ダウンロード", "閉じる"),
         }
         for idioma, (titulo, enlace, cerrar) in esperado.items():
             t = construir_web.TEXTOS_AVISO[idioma]
             self.assertEqual((t["titulo"], t["enlace"], t["cerrar"]), (titulo, enlace, cerrar), idioma)
-        fuente = _leer("tools/construir_web.py")
-        self.assertIn("PENDIENTE-MARKETING", fuente)
-        for ruta in _paginas_publicadas():
-            self.assertNotIn("PENDIENTE-MARKETING", ruta.read_text(encoding="utf-8"), "el comentario va en el .py, no en el HTML")
 
     def test_cada_paso_esta_tal_cual_en_la_portada_de_su_idioma(self):
         for idioma, portada in PORTADAS.items():

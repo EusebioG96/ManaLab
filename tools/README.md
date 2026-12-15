@@ -64,8 +64,8 @@ salen en su propio prefijo en `metricas_semanales.py` y no se suman a las descar
 
 - La plantilla es `plantillas/aviso_descarga.tpl` (con su `<style>`). **No va en ninguna `.pagina`**: `construir_web.py` (`aplicar_aviso_descarga`) la
   inserta sola, justo antes de `/descarga.js`, en toda página con `id="enlace-descarga"`; así las portadas nuevas la heredan sin tocarlas.
-- Los textos por idioma están en `TEXTOS_AVISO` (en, es, pt, ja); un idioma sin textos hace fallar la generación. Título, enlace y «cerrar» son
-  provisionales (`PENDIENTE-MARKETING`). Los pasos 1 y 2 son los de la portada y el 3 la frase final de la nota de la página interior, letra por letra.
+- Los textos por idioma están en `TEXTOS_AVISO` (en, es, pt, ja); un idioma sin textos hace fallar la generación. Título, enlace y «cerrar»
+  son de Marketing (15/12). Los pasos 1 y 2 son los de la portada y el 3 la frase final de la nota de la página interior, letra por letra.
 - La lógica está en `descarga.js` (bloque «aviso tras pulsar»). Para el segundo clic se para el evento en captura sobre `document` (`count.js` escucha en
   el propio botón); `origen.js` también captura ahí: usar solo `stopPropagation`. Si el aviso falla, no se para ningún clic.
 - Pruebas: `tools/test_aviso_descarga.py` (estáticas y con Playwright; GitHub se intercepta).
