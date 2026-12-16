@@ -65,13 +65,13 @@
 <h1>一戦ごとに、<br><em>プレイに<br>磨きを。</em></h1>
 <div data-movil-aqui></div>
 <p class="lead">初手もマリガンも勝敗も、対戦中に ManaLab が記録します。対戦が終わったら、気になっていたあのターンに戻ってみましょう。</p>
-<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab を無料で入手</a><a class="btn alt" href="/video/manalab-15s-audio.mp4" data-open="video" data-sonido data-titulo="15秒で見る ManaLab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>15秒のデモを見る</a></div>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ManaLab を無料で入手</a><a class="btn alt" href="/video/manalab-15s-audio.mp4" data-open="video" data-titulo="15秒で見る ManaLab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>15秒のデモを見る</a></div>
 {{CITA_SALVATTO}}
 <div class="meta"><span>Windows 10・11 対応 · ZIP 版 · 登録不要</span> · <span>バージョン <span data-version>{{VERSION}}</span></span> · <a href="/ja/safety/">ファイルの確認方法</a></div><button class="copy" type="button" data-copiar data-copiado="リンクをコピーしました" data-texto-copia="リンクをコピー">PC 用のダウンロードリンクをコピー</button></div>
-<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>操作画面</span><button type="button" data-open="video" data-sonido data-src="/video/manalab-15s-audio.mp4" data-titulo="15秒で見る ManaLab" aria-label="デモを拡大"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>操作画面</span><button type="button" data-open="video" data-src="/video/manalab-15s-audio.mp4" data-titulo="15秒で見る ManaLab" aria-label="デモを拡大"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
 <video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="15秒で見る ManaLab"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
 </div>
-<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 再生" data-pause="Ⅱ 一時停止">Ⅱ 一時停止</button><span>15秒のデモ &nbsp; / &nbsp; サンプルデータ</span></div><script>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ 再生" data-pause="Ⅱ 一時停止">Ⅱ 一時停止</button><span>15秒のデモ</span></div><script>
 (function () {
   /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
   var v = document.getElementById("intro"), t = document.getElementById("toggle");
@@ -215,7 +215,7 @@
 </div>
 </footer>
 
-<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="閉じる" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">サンプルデータ</div></dialog>
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="閉じる" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden></dialog>
 <script defer src="/contacto.js"></script>
 
 <script defer src="/descarga.js"></script>

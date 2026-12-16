@@ -21,7 +21,7 @@
       titulo.textContent = el.getAttribute("data-titulo") || "";
       if (tipo === "video") {
         imagen.hidden = true; imagen.removeAttribute("src");
-        video.hidden = false; video.muted = !el.hasAttribute("data-sonido");   // solo suena la demo de 15 s, y solo porque se ha pulsado
+        video.hidden = false; video.muted = false;   // las demos llevan sonido y solo se abren al pulsar
         video.src = destino;
         var p = video.play(); if (p && p.catch) p.catch(function () {});
       } else {

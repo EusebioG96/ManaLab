@@ -65,13 +65,13 @@
 <h1>Jogue melhor.<br><em>Aprenda a<br>cada partida.</em></h1>
 <div data-movil-aqui></div>
 <p class="lead">O ManaLab salva suas mãos iniciais, mulligans e resultados enquanto você joga. Depois, é só abrir a partida e voltar àquele turno que não sai da cabeça.</p>
-<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar ManaLab grátis</a><a class="btn alt" href="/video/manalab-15s-audio.mp4" data-open="video" data-sonido data-titulo="ManaLab em 15 segundos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Ver demo de 15 s</a></div>
+<div class="actions"><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:hero}}" data-goatcounter-title="{{EVENTO:descarga:hero}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Baixar ManaLab grátis</a><a class="btn alt" href="/video/manalab-15s-audio.mp4" data-open="video" data-titulo="ManaLab em 15 segundos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Ver demo de 15 s</a></div>
 {{CITA_SALVATTO}}
 <div class="meta"><span>Windows 10 e 11 · ZIP portátil · Sem cadastro</span> · <span>Versão <span data-version>{{VERSION}}</span></span> · <a href="/safety/" hreflang="en">Como verificar o arquivo (EN)</a></div><button class="copy" type="button" data-copiar data-copiado="Link copiado" data-texto-copia="Copiar link">Copiar link para baixar no PC</button></div>
-<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>Por dentro do app</span><button type="button" data-open="video" data-sonido data-src="/video/manalab-15s-audio.mp4" data-titulo="ManaLab em 15 segundos" aria-label="Ampliar demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<div class="show"><div class="screen"><div class="cap"><span>ManaLab</span><span>Por dentro do app</span><button type="button" data-open="video" data-src="/video/manalab-15s-audio.mp4" data-titulo="ManaLab em 15 segundos" aria-label="Ampliar demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
 <video id="intro" width="1280" height="720" poster="/video/manalab-3.0-poster.jpg" preload="none" muted playsinline loop aria-label="ManaLab em 15 segundos"><source src="/video/manalab-3.0.mp4" type="video/mp4"></video>
 </div>
-<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Reproduzir" data-pause="Ⅱ Pausar">Ⅱ Pausar</button><span>Demo de 15 s &nbsp; / &nbsp; Dados de exemplo</span></div><script>
+<div class="caption"><button type="button" id="toggle" hidden data-play="▷ Reproduzir" data-pause="Ⅱ Pausar">Ⅱ Pausar</button><span>Demo de 15 s</span></div><script>
 (function () {
   /* con «reducir movimiento» o ahorro de datos: solo el póster (no se descarga el vídeo); en teléfono (pantalla táctil estrecha), también: el vídeo se descarga al tocar (ML-154) */
   var v = document.getElementById("intro"), t = document.getElementById("toggle");
@@ -210,7 +210,7 @@
 </div>
 </footer>
 
-<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="Fechar" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden><div class="caption">Dados de exemplo</div></dialog>
+<dialog aria-labelledby="dlg-titulo"><div class="cap"><span id="dlg-titulo"></span><button type="button" aria-label="Fechar" id="close">×</button></div><video controls playsinline muted preload="none" hidden></video><img alt="" hidden></dialog>
 <script defer src="/contacto.js"></script>
 
 <script defer src="/descarga.js"></script>
