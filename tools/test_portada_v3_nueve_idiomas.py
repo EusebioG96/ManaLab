@@ -294,16 +294,16 @@ class TestPortadasNavegador(unittest.TestCase):
         ctx.close()
 
     def test_la_demo_se_abre_con_sonido_y_solo_se_pide_al_pulsar(self):
-        """El bucle del héroe va en silencio; «Ver demo» y «ampliar» abren el máster con audio; los vídeos de funciones siguen en silencio."""
+        """El bucle del héroe va en silencio; «Ver demo», «ampliar» y las demos de funciones se abren con sonido."""
         for c in ORDEN:
             with self.subTest(c):
                 ctx, pg, pedidas = self.abrir(c)
                 self.assertFalse([u for u in pedidas if u.endswith("manalab-15s-audio.mp4")], "el máster con audio se pide sin pulsar")
                 self.assertTrue(pg.evaluate("document.getElementById('intro').muted"))
-                for selector, mudo in (("a.btn.alt[data-open]", False), ("#funciones a.frame", True), (".screen button[data-open]", False)):
+                for selector, master in (("a.btn.alt[data-open]", True), ("#funciones a.frame", False), (".screen button[data-open]", True)):
                     pg.click(selector)
-                    self.assertEqual(pg.evaluate("document.querySelector('dialog video').muted"), mudo, selector)
-                    self.assertEqual(pg.evaluate("document.querySelector('dialog video').src").endswith("manalab-15s-audio.mp4"), not mudo, selector)
+                    self.assertFalse(pg.evaluate("document.querySelector('dialog video').muted"), selector)
+                    self.assertEqual(pg.evaluate("document.querySelector('dialog video').src").endswith("manalab-15s-audio.mp4"), master, selector)
                     pg.keyboard.press("Escape")
                     pg.wait_for_function("!document.querySelector('dialog video').hasAttribute('src')", timeout=2000)   # al cerrar no queda sonando
                 ctx.close()

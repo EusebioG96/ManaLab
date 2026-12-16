@@ -67,6 +67,8 @@ class TestPaginasUsanSuIdioma(unittest.TestCase):
                 es, pt = RAIZ / "img" / f"es_{nombre}.{formato}", RAIZ / "img" / f"pt_{nombre}.{formato}"
                 with Image.open(pt) as imagen:
                     self.assertEqual(Image.open(es).size, imagen.size, pt.name)
+                if nombre == "mtgo_banquillo":   # la versión nueva con cartas (16/12/2026) solo existe en en y es; ninguna página usa la de pt
+                    continue
                 self.assertLess(abs(pt.stat().st_size - es.stat().st_size) / es.stat().st_size, 0.15, pt.name)
 
     def test_el_alt_de_cada_idioma_va_en_su_idioma_y_la_nota_de_pt_ya_no_dice_ingles(self):
