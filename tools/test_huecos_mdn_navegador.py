@@ -28,7 +28,7 @@ sys.path.insert(0, str(RAIZ / "tools"))
 import construir_mdn
 import construir_web
 from navegador_comun import esperar_pagina_estable
-from test_huecos_mdn import CON_ANUNCIO, ETIQUETA, RUTA_LEARN, idioma_de
+from test_huecos_mdn import CON_ANUNCIO, ETIQUETA, PORTADAS, RUTA_LEARN, idioma_de
 
 try:
     from playwright.sync_api import sync_playwright
@@ -224,6 +224,9 @@ class Navegador(unittest.TestCase):
             self.assertGreater(h["top"], m["descarga"]["bottom"], "hueco antes del botón de descarga")
             self.assertGreaterEqual(h["top"], secciones[0]["bottom"], "hueco dentro de la primera sección")
             self.assertEqual(h["padre"], "main")
+        if ruta in PORTADAS:   # un solo hueco, justo antes de las preguntas (Eusebio, 16/12/2026)
+            self.assertEqual([h["previo"] for h in huecos], [secciones[[s["id"] for s in secciones].index("preguntas") - 1]["id"]])
+            return
         # primer hueco: tras la primera sección que termina a 560 px o más; si sigue la franja de datos, tras la franja
         k = next(i for i, s in enumerate(secciones) if s["bottom"] >= LIMITE_PRIMERA_SECCION)
         if k + 1 < len(secciones) and secciones[k + 1]["franja"]:
@@ -309,12 +312,12 @@ class Navegador(unittest.TestCase):
     def test_un_hueco_que_aun_no_ha_pedido_nada_no_enseña_el_de_casa_al_acabar_el_plazo(self):
         p = self.abrir("es/index.html", 1366, modo="espera", reloj=True)   # MDN vivo, pero el hueco aún está lejos de la pantalla
         p.clock.run_for(construir_mdn.PLAZO_MDN_MS + 1000)
-        self.assertEqual([h["propio"] for h in self.medir(p)["huecos"]], [False, False])
+        self.assertEqual([h["propio"] for h in self.medir(p)["huecos"]], [False])
 
     def test_sin_javascript_se_ve_el_anuncio_de_casa(self):
         p = self.abrir("es/index.html", 1366, js=False)
         casa = p.locator(".hm-casa")
-        self.assertEqual(casa.count(), 2)
+        self.assertEqual(casa.count(), 1)
         self.assertEqual(casa.first.evaluate("e => getComputedStyle(e).visibility"), "visible")
         self.assertEqual(p.locator(".hueco-mdn").first.evaluate("e => e.getBoundingClientRect().height") > 100, True)
 

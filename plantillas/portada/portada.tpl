@@ -48,13 +48,11 @@
 <div><strong>{{v:descargas}}</strong> <span>{{t:downloads}}</span> <span class="corte">({{v:corte}})</span> <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">GitHub ↗</a></div>
 <div><strong>9</strong> <span>{{t:languages}}</span></div>
 </div></div>
-{{HUECO_MDN}}
 {{/franja}}<section class="wrap center" id="funciones"><h2>{{t:review}}</h2><p>{{t:reviewLead}}</p><div class="grid">
 <article><a class="frame" href="/video/funciones/03-opening-hand-mulligans.mp4" data-open="video" data-titulo="{{a:handsAlt}}"><img src="/video/funciones/03-opening-hand-mulligans.jpg" width="1280" height="720" loading="lazy" alt="{{a:handsAlt}}"><i>{{v:ico_play}}</i></a><small>01 &nbsp; / &nbsp; {{t:mulligans}}</small><h3>{{t:handQ}}</h3><p>{{t:handA}}</p></article>
 <article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="{{a:statsAlt}}"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="{{a:statsAlt}}"><i>{{v:ico_play}}</i></a><small>02 &nbsp; / &nbsp; {{t:stats}}</small><h3>{{t:statsQ}}</h3><p>{{t:statsA}}</p></article>
 <article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="{{a:replayAlt}}"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="{{a:replayAlt}}"><i>{{v:ico_play}}</i></a><small>03 &nbsp; / &nbsp; {{t:replay}}</small><h3>{{t:replayQ}}</h3><p>{{t:replayA}}</p></article></div><a class="btn" href="{{v:zip}}" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:funciones}}" data-goatcounter-title="{{EVENTO:descarga:funciones}}" rel="noopener">{{v:ico_descarga}}{{t:track}}</a></section>
-{{^franja}}{{HUECO_MDN}}
-{{/franja}}<div class="band">
+<div class="band">
 <section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="{{a:mtgoAlt}}"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="{{a:mtgoAlt}}"></picture><i>{{v:ico_expandir}}</i></a><div><small>MTG Arena &amp; Magic Online</small><h2>{{t:both}}</h2><p>{{t:bothText}}</p><p><b>Arena</b> {{t:arenaSetup}}<br><b>MTGO</b> {{t:mtgoSetup}}</p>{{v:enlace_mtgo}}</div></section></div>
 
 <section class="wrap split reverse" id="draft"><div><small>{{t:draft}}</small><h2>{{t:draftQ}}</h2><p>{{t:draftText}}</p>{{v:enlace_draft}}</div><a class="frame" href="/img/guias/draft_packs_picks_{{v:img_draft}}.webp" data-open="imagen" data-titulo="{{a:draftAlt}}"><img src="/img/guias/draft_packs_picks_{{v:img_draft}}.webp" width="1696" height="800" loading="lazy" alt="{{a:draftAlt}}"><i>{{v:ico_expandir}}</i></a></section>
