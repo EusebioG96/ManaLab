@@ -20,10 +20,12 @@ import construir_mdn  # noqa: E402
 import pendientes_eusebio  # noqa: E402
 
 SCRIPT_MDN = "https://mdn.metafy.gg/embed.js"
-# Páginas con anuncio y cuántos huecos lleva cada una en el HTML (WEB-09): portadas y coaches 2; Magic Online, overlay, novedades y registro
+# Páginas con anuncio y cuántos huecos lleva cada una en el HTML (WEB-09): portadas 1, el de antes de las
+# preguntas (Eusebio quitó el primero el 16/12/2026); coaches 2; Magic Online, overlay, novedades y registro
 # detallado 1; Learn 2 (uno dentro de la rejilla, tras la octava guía, y otro tras el paginador).
+PORTADAS = tuple(f"{p}index.html" for p in ("", "es/", "pt/", "ja/", "fr/", "de/", "it/", "ko/", "zh/"))
 CON_ANUNCIO = {
-    **{f"{p}index.html": 2 for p in ("", "es/", "pt/", "ja/", "fr/", "de/", "it/", "ko/", "zh/")},
+    **{ruta: 1 for ruta in PORTADAS},
     **{f"{p}coaches/index.html": 2 for p in ("", "es/", "pt/")},
     **{ruta: 1 for ruta in ("magic-online/index.html", "es/magic-online/index.html", "overlay/index.html", "es/overlay/index.html",
                             "novedades/index.html", "es/novedades/index.html", "detailed-logs/index.html", "es/registro-detallado/index.html")},
@@ -182,6 +184,10 @@ class TestPaginasConAnuncio(unittest.TestCase):
             if Path(ruta).parent.name in ("learn", "aprender"):
                 continue   # Learn: el segundo va tras el paginador (test propio abajo)
             with self.subTest(ruta):
+                if ruta in PORTADAS:
+                    self.assertEqual(len(e.huecos), 1)
+                    self.assertEqual(e.siguiente_seccion_tras_hueco[0], "preguntas", "el único hueco de la portada va justo antes de las preguntas")
+                    continue
                 largas = len(e.secciones) - 1 >= 7    # siete secciones o más, sin contar la primera (la cabecera de la página)
                 self.assertEqual(len(e.huecos), 2 if largas else 1)
                 if largas:
