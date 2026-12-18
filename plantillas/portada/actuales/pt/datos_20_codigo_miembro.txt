@@ -1,0 +1,1 @@
+Se você colocar um código de membro, esse código é enviado quando você salva e uma vez por semana, para conferir se continua ativo.

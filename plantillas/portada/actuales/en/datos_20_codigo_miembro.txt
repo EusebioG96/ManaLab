@@ -1,0 +1,1 @@
+If you add a member code, that code is sent when you save it and once a week, to check that it's still active.
