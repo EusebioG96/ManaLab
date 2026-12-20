@@ -3,7 +3,8 @@
   "enlace_apoyo_metafy": "https://metafy.gg/@manalab?utm_source=Manalab",
   "enlace_suscripcion_ia": "https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&utm_source=Manalab",
   "interruptores": {
-    "banner_mdn": true
+    "banner_mdn": true,
+    "creadores_listados": false
   },
   "destacados": [
     {
@@ -37,5 +38,25 @@
       "guias": "https://metafy.gg/@ethan-mtg/guides?utm_source=Manalab",
       "articulos": "https://metafy.gg/@ethan-mtg/posts?utm_source=Manalab"
     }
-  ]
+  ],
+  "miembros_sin_banner": [
+    "creator"
+  ],
+  "tienda_mazos": {
+    "activo": false,
+    "tienda": "manatraders",
+    "nombre": "ManaTraders",
+    "respaldo": "en",
+    "enlaces": {
+      "es": "https://www.manatraders.com/es/?medium=eusebiog76",
+      "en": "https://www.manatraders.com/en/?medium=eusebiog76",
+      "de": "https://www.manatraders.com/de/?medium=eusebiog76",
+      "fr": "https://www.manatraders.com/fr/?medium=eusebiog76",
+      "it": "https://www.manatraders.com/it/?medium=eusebiog76",
+      "pt": "https://www.manatraders.com/pt/?medium=eusebiog76",
+      "ja": "https://www.manatraders.com/ja/?medium=eusebiog76",
+      "ko": "https://www.manatraders.com/ko/?medium=eusebiog76",
+      "zh": "https://www.manatraders.com/zh/?medium=eusebiog76"
+    }
+  }
 }
