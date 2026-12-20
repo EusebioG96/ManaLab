@@ -203,6 +203,11 @@ class ContenidoRemotoTest(unittest.TestCase):
                        "fondo": "https://manalab.es/img/destacados/aggroacademy-fondo.webp", "guias": "https://metafy.gg/@ethan-mtg/guides?utm_source=Manalab",
                        "articulos": "https://metafy.gg/@ethan-mtg/posts?utm_source=Manalab"}]  # yuyan en pausa (ML-445): su entrada está en docs/destacados_en_pausa/
         esperado = dict(_con(**enlaces), destacados=destacados)
+        # ML-548 (3.2): Creators y tienda apagados; `creator` sin banner de MDN. Las claves nuevas las ignora la 3.1.
+        esperado["interruptores"] = {"banner_mdn": True, "creadores_listados": False}
+        esperado["miembros_sin_banner"] = ["creator"]
+        esperado["tienda_mazos"] = {"activo": False, "tienda": "manatraders", "nombre": "ManaTraders", "respaldo": "en", "enlaces": {
+            i: f"https://www.manatraders.com/{i}/?medium=eusebiog76" for i in ("es", "en", "de", "fr", "it", "pt", "ja", "ko", "zh")}}
         self.assertEqual(json.loads(ARCHIVO.read_text(encoding="utf-8")), esperado)
         self.assertEqual(validar(esperado, 100), [])
 
