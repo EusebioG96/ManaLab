@@ -43,7 +43,7 @@
     "creator"
   ],
   "tienda_mazos": {
-    "activo": false,
+    "activo": true,
     "tienda": "manatraders",
     "nombre": "ManaTraders",
     "respaldo": "en",
