@@ -79,11 +79,10 @@ dirección, `python3 tools/construir_web.py` y commit de los `.html`. Evento: `c
 
 ### Capturas de la app por idioma (ML-468)
 
-Las plantillas citan las capturas inglesas (`img/en_<nombre>.webp|jpg`). Al generar una página es, pt o ja, `construir_web.py` las cambia por
-`img/<idioma>_<nombre>` si existen sus dos formatos; si falta alguno, se queda la inglesa. Las capturas se hacen en el repositorio de la app con
-`tools/web_medios.py --salida <web> --solo-archivo pt_panel` (también `pt_partida`, `pt_estadisticas`, `pt_mtgo_panel` y `pt_mtgo_banquillo`). Para
-sumar un idioma (p. ej. ja): añádelo a `IDIOMAS_PREFIJO` y a `ACTIVIDAD` en esa herramienta, genera las cinco y regenera la web. Lo vigila
-`tools/test_capturas_idioma.py`. Las guías (`guia/img/`) y los vídeos siguen en inglés.
+Las plantillas citan las capturas inglesas (`img/en_<nombre>.webp|jpg`). Al generar una página en otro idioma, `construir_web.py` las cambia por
+`img/<idioma>_<nombre>` si existen sus dos formatos; si falta alguno, se queda la inglesa. Las de la 3.2 (22/12/2026, nueve idiomas, con cartas de
+Scryfall) se hicieron con `tools/capturas_web/` del repositorio de la app; `web_medios.py` las dibuja con cartas de relleno: no lo uses para
+estas. Las guías usan `guia/img/<idioma>_<nombre>.jpg`. Lo vigila `tools/test_capturas_idioma.py`. Los vídeos siguen en inglés.
 
 ### Versión y enlaces de descarga
 
