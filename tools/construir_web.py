@@ -91,7 +91,7 @@ PORTADAS_CON_VIDEO = ("index.html", "es/index.html", "pt/index.html", "ja/index.
 _POSTER_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+-poster\.jpg")
 _FUENTE_WEBM_HERO = re.compile(r'<source src="(?:\.\./|/)?video/hero/manalab-hero-\w+\.webm" type="video/webm"/>\n')
 # ML-468: capturas de la app por idioma (img/<idioma>_<nombre>.webp|jpg); la inglesa es el respaldo. El prefijo es la ruta tal cual está escrita
-# («img/», «../img/», «/img/» o la URL absoluta de los datos estructurados); la guía no entra: sus capturas viven en guia/img/.
+# («img/», «../img/», «/img/» o la URL absoluta de los datos estructurados); en las guías, la ruta relativa «img/» es guia/img/, solo en JPEG.
 FORMATOS_CAPTURA = ("webp", "jpg")
 _CAPTURA_EN = re.compile(r"(?<![\w/.])((?:https://manalab\.es)?(?:\.\./)*/?img/)en_(\w+)\.(webp|jpg)")
 _FUENTE_MP4_HERO = re.compile(r"((?:\.\./|/)?)video/hero/manalab-hero-\w+\.mp4")
@@ -493,16 +493,20 @@ def aplicar_video_lanzamiento(pagina: str, relativa: Path, raiz: Path) -> str:
 
 
 def aplicar_capturas_idioma(pagina: str, relativa: Path, raiz: Path) -> str:
-    """ML-468: en una página es, pt o ja, cada captura ``img/en_<nombre>`` pasa a ``img/<idioma>_<nombre>`` si existen sus dos formatos (WebP y JPEG);
-    si falta alguno, se queda la inglesa. Las páginas en inglés y las guías (que llevan sus capturas en ``guia/img/``) no cambian.
-    Las plantillas citan la inglesa, que es el respaldo; así añadir ``img/ja_*`` basta para que /ja/ use las suyas."""
-    _, idioma = pagina_e_idioma(relativa)
-    if idioma == "en" or relativa.parts[0] == "guia":
+    """ML-468: en una página que no es inglesa, cada captura ``img/en_<nombre>`` pasa a ``img/<idioma>_<nombre>`` si existen sus dos formatos
+    (WebP y JPEG); si falta alguno, se queda la inglesa. En las guías las capturas son ``guia/img/<idioma>_<nombre>.jpg`` y solo cambian las de
+    ruta relativa. Las plantillas citan la inglesa, que es el respaldo; así añadir ``img/ja_*`` basta para que /ja/ use las suyas."""
+    clase, idioma = pagina_e_idioma(relativa)
+    if idioma == "en":
         return pagina
+    guia = clase == "guia"
+    carpeta, formatos = (raiz / "guia" / "img", ("jpg",)) if guia else (raiz / "img", FORMATOS_CAPTURA)
 
     def cambiar(m: re.Match) -> str:
         prefijo, nombre, extension = m.groups()
-        if all((raiz / "img" / f"{idioma}_{nombre}.{formato}").is_file() for formato in FORMATOS_CAPTURA):
+        if guia and prefijo != "img/":
+            return m.group(0)
+        if all((carpeta / f"{idioma}_{nombre}.{formato}").is_file() for formato in formatos):
             return f"{prefijo}{idioma}_{nombre}.{extension}"
         return m.group(0)
     return _CAPTURA_EN.sub(cambiar, pagina)

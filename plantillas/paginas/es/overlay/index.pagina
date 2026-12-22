@@ -75,7 +75,7 @@
 <li><b>Lista de tierras</b> (novedad de la 2.3): pasa el ratón por la fila «Tierras» de Mi panel y se abre una lista con cada tierra que te queda, sus copias sobre el total y la probabilidad de robarla a continuación. Funciona en Arena y en Magic Online. Viene activada por defecto y se cambia en Ajustes › Overlay › Qué mostrar › Mi panel.</li>
 </ul></div>
 </div>
-<div class="ventana estrecha"><picture><source srcset="../../img/v22_overlay.webp" type="image/webp"><img alt="Overlay de ManaLab con nombres de cartas, costes de maná y la probabilidad de robar cada carta" height="820" loading="lazy" src="../../img/v22_overlay.jpg" width="684"/></picture></div>
+<div class="ventana estrecha"><picture><source srcset="../../img/en_overlay.webp" type="image/webp"><img alt="Overlay de ManaLab con nombres de cartas, costes de maná y la probabilidad de robar cada carta" height="820" loading="lazy" src="../../img/en_overlay.jpg" width="684"/></picture></div>
 </div>
 </div>
 </section>

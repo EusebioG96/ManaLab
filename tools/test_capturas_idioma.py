@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ML-468: cada portada enseña las capturas de la app en su idioma, con la inglesa de respaldo. Sin red ni navegador.
+"""ML-468: cada página enseña las capturas de la app en su idioma, con la inglesa de respaldo. Sin red ni navegador.
 
-Protege que /es/ y /pt/ usan sus capturas (img/es_*, img/pt_*), que en y ja siguen con las inglesas, que una captura que falta
-(en cualquiera de sus dos formatos) deja la inglesa y que las guías, con sus capturas en guia/img/, no se tocan.
+Protege que las nueve portadas y las nueve guías usan las suyas (img/<idioma>_*, guia/img/<idioma>_*.jpg), que todas existen con sus
+medidas, y que una captura que falta (en cualquiera de sus formatos) deja la inglesa.
 """
 import re
 import sys
@@ -14,9 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_web  # noqa: E402
 
 RAIZ = construir_web.RAIZ
+IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
 CAPTURAS = ("panel", "partida", "estadisticas", "mtgo_panel", "mtgo_banquillo")
+TAM_PORTADA = {"panel": (1366, 860), "partida": (1366, 860), "estadisticas": (1366, 860), "mtgo_panel": (1366, 860), "repeticion": (1041, 782)}
 TAM_JPG = {"mtgo_banquillo": (1000, 440)}  # el resto, 1366×860
-_IMG = re.compile(r"img/((?:en|es|pt|ja)_(?:panel|partida|estadisticas|mtgo_panel|mtgo_banquillo))\.(?:webp|jpg)")
+_IMG = re.compile(r"img/([a-z]{2}_(?:panel|partida|estadisticas|mtgo_panel|mtgo_banquillo|repeticion|overlay|informe_sesion|tendencias))\.(?:webp|jpg)")
 
 
 def _imagenes(ruta: str) -> set[str]:
@@ -35,24 +37,38 @@ def _raiz_de_prueba(carpeta: Path, existentes: tuple[str, ...]) -> Path:
 class TestPaginasUsanSuIdioma(unittest.TestCase):
     def test_portada_pt_usa_capturas_pt(self):
         usadas = _imagenes("pt/index.html")
-        self.assertEqual({"pt_mtgo_panel", "pt_panel", "pt_partida", "pt_estadisticas"}, usadas)   # portada V3: un solo visor (MTGO) + las capturas del JSON-LD
+        self.assertEqual({"pt_mtgo_panel", "pt_panel", "pt_partida", "pt_estadisticas", "pt_repeticion"}, usadas)   # portada V3: un solo visor (MTGO) + las capturas del JSON-LD
 
     def test_portada_es_usa_capturas_es(self):
         self.assertTrue(_imagenes("es/index.html") and all(n.startswith("es_") for n in _imagenes("es/index.html")))
         for ruta in ("es/magic-online/index.html", "es/novedades/index.html"):
             self.assertTrue(all(n.startswith("es_") for n in _imagenes(ruta)), ruta)
 
-    def test_en_y_ja_siguen_con_las_inglesas(self):
+    def test_cada_portada_usa_solo_las_de_su_idioma_y_existen_con_sus_medidas(self):
+        from PIL import Image
+        for idioma in IDIOMAS:
+            ruta = "index.html" if idioma == "en" else f"{idioma}/index.html"
+            with self.subTest(idioma=idioma):
+                self.assertEqual({f"{idioma}_{n}" for n in TAM_PORTADA}, _imagenes(ruta))
+                self.assertEqual({f"draft_packs_picks_{idioma}.webp"}, set(re.findall(r"draft_packs_picks_\w+\.webp", (RAIZ / ruta).read_text(encoding="utf-8"))))
+                self.assertEqual((1696, 800), Image.open(RAIZ / "img" / "guias" / f"draft_packs_picks_{idioma}.webp").size)
+                for nombre, tam in TAM_PORTADA.items():
+                    for formato in construir_web.FORMATOS_CAPTURA:
+                        self.assertEqual(tam, Image.open(RAIZ / "img" / f"{idioma}_{nombre}.{formato}").size)
+
+    def test_cada_guia_usa_las_de_su_idioma(self):
+        from PIL import Image
+        for idioma in IDIOMAS:
+            with self.subTest(idioma=idioma):
+                citadas = set(re.findall(r'src="img/(\w+)\.jpg"', (RAIZ / "guia" / f"guia_manalab_{idioma}.html").read_text(encoding="utf-8")))
+                self.assertEqual({f"{idioma}_{n}" for n in ("panel", "partida", "estadisticas")}, citadas)
+                for nombre in citadas:
+                    self.assertEqual((1366, 768), Image.open(RAIZ / "guia" / "img" / f"{nombre}.jpg").size)
+
+    def test_las_paginas_en_ingles_usan_las_inglesas(self):
         for ruta in ("index.html", "magic-online/index.html", "novedades/index.html"):
             usadas = _imagenes(ruta)
             self.assertTrue(usadas and all(n.startswith("en_") for n in usadas), ruta)
-
-    def test_portada_ja_usa_las_capturas_japonesas_del_mtgo(self):
-        """ML-500: el panel de Magic Online de /ja/ es el japonés (la portada V3 no enseña el aviso del banquillo); el resto sigue con las inglesas."""
-        usadas = _imagenes("ja/index.html")
-        self.assertIn("ja_mtgo_panel", usadas)
-        self.assertTrue(all(n.startswith(("en_", "ja_")) for n in usadas))
-        self.assertNotIn("en_mtgo_panel", usadas)
 
     def test_todas_las_capturas_citadas_existen_en_los_dos_formatos(self):
         for ruta in ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "es/magic-online/index.html"):
@@ -108,7 +124,16 @@ class TestRespaldoIngles(unittest.TestCase):
         self.assertEqual(fuente, self._aplicar(fuente, "ja/index.html", ("pt_panel.jpg", "pt_panel.webp")))
         self.assertEqual('<img src="/img/ja_panel.jpg">', self._aplicar(fuente, "ja/index.html", ("ja_panel.jpg", "ja_panel.webp")))
 
-    def test_las_guias_y_sus_capturas_no_se_tocan(self):
+    def test_la_guia_toma_las_de_su_carpeta_y_solo_con_ruta_relativa(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            raiz = Path(carpeta)
+            (raiz / "guia" / "img").mkdir(parents=True)
+            (raiz / "guia" / "img" / "pt_panel.jpg").write_bytes(b"x")
+            fuente = '<img src="img/en_panel.jpg"><img src="img/en_partida.jpg"><img src="../img/en_panel.jpg">'
+            salida = construir_web.aplicar_capturas_idioma(fuente, Path("guia/guia_manalab_pt.html"), raiz)
+            self.assertEqual('<img src="img/pt_panel.jpg"><img src="img/en_partida.jpg"><img src="../img/en_panel.jpg">', salida)
+
+    def test_la_guia_no_usa_las_de_img(self):
         fuente = '<img src="img/en_panel.jpg">'
         self.assertEqual(fuente, self._aplicar(fuente, "guia/guia_manalab_pt.html", ("pt_panel.jpg", "pt_panel.webp")))
         fuente = '<img src="https://manalab.es/guia/img/en_panel.jpg">'

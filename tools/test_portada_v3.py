@@ -66,6 +66,8 @@ def construir_temporal(raiz_temporal: Path, con_video: bool) -> Path:
     shutil.copytree(RAIZ / "datos", raiz_temporal / "datos")   # la franja de descargas de la portada V3 lee datos/descargas.json
     (raiz_temporal / "learn").mkdir()   # las páginas Learn llevan la primera página de guías de esta copia (ML-324)
     shutil.copy(RAIZ / "learn" / "guias.json", raiz_temporal / "learn" / "guias.json")
+    for carpeta in ("img", "guia/img"):   # las capturas que existan deciden cuáles cita cada idioma
+        shutil.copytree(RAIZ / carpeta, raiz_temporal / carpeta, ignore=shutil.ignore_patterns("*.png", "*.svg", "og*"))
     if con_video:
         (raiz_temporal / "video").mkdir()
         (raiz_temporal / construir_web.VIDEO_LANZAMIENTO).write_bytes(b"x")

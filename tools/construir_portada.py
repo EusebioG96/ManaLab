@@ -351,7 +351,7 @@ def _cabecera_actual(raiz: Path, codigo: str, t: dict) -> dict:
     alt = raiz / CARPETA / "actuales" / codigo / "og_image_alt.txt"   # el texto alternativo que ya tiene la guía de ese idioma
     return {"title": f"ManaLab — {t['category']}", "description": t["lead"], "og_image_alt": _leer(alt).strip() if alt.is_file() else t["mtgoAlt"],
             "app_subcategory": "MTG Arena and Magic Online match tracker",
-            "screenshot": [SITIO + "/img/v22_repeticion.jpg", SITIO + "/img/en_panel.jpg", SITIO + "/img/en_partida.jpg", SITIO + "/img/en_estadisticas.jpg"]}
+            "screenshot": [SITIO + "/img/en_repeticion.jpg", SITIO + "/img/en_panel.jpg", SITIO + "/img/en_partida.jpg", SITIO + "/img/en_estadisticas.jpg"]}
 
 
 def _head(raiz: Path, codigo: str, datos: dict, t: dict, preguntas: list) -> str:
@@ -425,7 +425,7 @@ def construir_pagina(raiz: Path, codigo: str) -> str:
         "corte": _txt(t["downloadsAsOf"].format(fecha=fecha_legible(descargas["corte"], codigo))) if descargas else "",
         "enlace_mtgo": enlace_marcado(codigo, "mtgo", t["mtgoLink"], flecha=True),
         "enlace_draft": enlace_marcado(codigo, "draft", t["draftLink"], flecha=True),
-        "img_draft": "ja" if codigo == "ja" else "en",
+        "img_draft": codigo,
         "sep": sep, "enlace_logs": enlace_marcado(codigo, "logs", t["logs"]),
         "nota_descarga": nota, "bloque_movil": movil, "smartscreen": smart, "codigo_guia": codigo, "html_lang": d["html"],
         "suscripcion_ia": _suscripcion_ia(raiz, codigo, t), "apoyo": apoyo,

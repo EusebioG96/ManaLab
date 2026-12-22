@@ -152,12 +152,12 @@ class TestOverlay(unittest.TestCase):
                 self.assertIn("muted", video)
                 base = Path(PAGINAS[k]["ruta"]).parent
                 for ref in re.findall(r'(?:src|poster|srcset)="([^"#]*)"', html):
-                    if "video/funciones/09-in-game-overlay" in ref or "v22_overlay" in ref:
+                    if "video/funciones/09-in-game-overlay" in ref or "_overlay." in ref:
                         self.assertTrue((RAIZ / base / ref).resolve().exists(), ref)
                 self.assertIn('<figure class="video" id="video-in-game-overlay">', html)
                 self.assertTrue((RAIZ / "video/funciones/09-in-game-overlay.mp4").exists())
-                self.assertIn("v22_overlay.webp", html)
-                self.assertIn("v22_overlay.jpg", html)
+                self.assertIn(f"img/{k[-2:]}_overlay.webp", html)
+                self.assertIn(f"img/{k[-2:]}_overlay.jpg", html)
                 self.assertNotIn('<video autoplay', html)
 
     def test_enlaces_a_seguridad_y_a_magic_online(self):
