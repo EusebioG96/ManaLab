@@ -204,9 +204,13 @@ class ContenidoRemotoTest(unittest.TestCase):
                        "articulos": "https://metafy.gg/@ethan-mtg/posts?utm_source=Manalab"}]  # yuyan en pausa (ML-445): su entrada está en docs/destacados_en_pausa/
         esperado = dict(_con(**enlaces), destacados=destacados)
         # ML-548 (3.2): Creators y tienda apagados; `creator` sin banner de MDN. Las claves nuevas las ignora la 3.1.
-        esperado["interruptores"] = {"banner_mdn": True, "creadores_listados": False}
+        esperado["enlace_tienda_metafy"] = "https://metafy.gg/@manalab/shop?utm_source=Manalab"
+        # salida de la 3.2 (22/12/2026): Eusebio enciende todo
+        esperado["interruptores"] = dict.fromkeys(("banner_mdn", "creadores_listados", "analisis_gratis", "plan_coach", "miembros", "informe_semanal", "packs",
+                                                   "temas"), True)
         esperado["miembros_sin_banner"] = ["creator"]
-        esperado["tienda_mazos"] = {"activo": False, "tienda": "manatraders", "nombre": "ManaTraders", "respaldo": "en", "enlaces": {
+        esperado["tienda_mazos"] = {"activo": True, "tienda": "manatraders", "nombre": "ManaTraders", "respaldo": "en",
+                                    "cargar_mazo": "https://www.manatraders.com/load-deck?medium=eusebiog76", "enlaces": {
             i: f"https://www.manatraders.com/{i}/?medium=eusebiog76" for i in ("es", "en", "de", "fr", "it", "pt", "ja", "ko", "zh")}}
         self.assertEqual(json.loads(ARCHIVO.read_text(encoding="utf-8")), esperado)
         self.assertEqual(validar(esperado, 100), [])

@@ -2,9 +2,16 @@
   "v": 1,
   "enlace_apoyo_metafy": "https://metafy.gg/@manalab?utm_source=Manalab",
   "enlace_suscripcion_ia": "https://metafy.gg/@manalab/members?membershipId=6696173a-b185-4a9e-ad09-abce63885f73&utm_source=Manalab",
+  "enlace_tienda_metafy": "https://metafy.gg/@manalab/shop?utm_source=Manalab",
   "interruptores": {
     "banner_mdn": true,
-    "creadores_listados": false
+    "creadores_listados": true,
+    "analisis_gratis": true,
+    "plan_coach": true,
+    "miembros": true,
+    "informe_semanal": true,
+    "packs": true,
+    "temas": true
   },
   "destacados": [
     {
