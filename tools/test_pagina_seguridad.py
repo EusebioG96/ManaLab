@@ -11,7 +11,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = {"en": RAIZ / "safety" / "index.html", "es": RAIZ / "es" / "seguridad" / "index.html"}
 URLS = {"en": "https://manalab.es/safety/", "es": "https://manalab.es/es/seguridad/"}
-IDS = ["lee", "conexiones", "comprobar", "firma", "codigo", "dudas"]
+IDS = ["lee", "conexiones", "marcador", "comprobar", "firma", "codigo", "dudas"]
 
 
 def leer(lang):
