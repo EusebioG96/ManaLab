@@ -5,7 +5,7 @@
 - What it records: every Arena and Magic Online match, with opening hands, mulligans, play or draw, the opponent's deck, statistics and a step-by-step replay. Arena drafts are recorded pick by pick (from version 3.1).
 - Overlay: optional separate window with the cards left in your library and the odds of drawing each one. It shows only public information or what follows from cards already played, never hidden information.
 - Limited: Draft and Sealed games are recorded too.
-- Price: the tracker is free. The only paid part is the optional AI analysis of your losses, a $6-per-month membership on Metafy.
+- Price: the tracker is free, with one free AI analysis of a lost game every week. Paying is optional: more AI analysis ($6 per month, or in packs) and memberships that support the project, all on Metafy.
 - Privacy: games, screenshots and statistics are stored on your PC. ManaLab reads the log files the games write; it doesn't modify the games, read their memory or connect to their servers.
 - Not available for Mac, Linux or phones.
 - ManaLab is unofficial and not affiliated with Wizards of the Coast.
@@ -22,6 +22,7 @@
 ## Help
 - [Enable Detailed Logs in MTG Arena](https://manalab.es/detailed-logs/)
 - [Where Player.log is and why it's empty](https://manalab.es/player-log/)
+- [Scoreboard for OBS](https://manalab.es/obs/): how to show your match score on stream
 - [User guide](https://manalab.es/guia/guia_manalab_en.html)
 
 ## Other languages

@@ -1,0 +1,1 @@
+If you use the free weekly analysis, pressing the button sends that game's data, without names, and an anonymous device ID.

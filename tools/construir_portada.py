@@ -226,6 +226,16 @@ def _suscripcion_ia(raiz: Path, codigo: str, t: dict) -> str:
     return ('{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-' + codigo + '" texto="' + _attr(texto) + '" pronto="' + pronto + '"}}')
 
 
+def _datos_extra(raiz: Path, codigo: str) -> str:
+    """Las frases aprobadas sobre otros envíos de datos (``actuales/<idioma>/datos_*.txt``, por orden de nombre), a continuación de la respuesta.
+
+    Un archivo por función, para que las PR que añaden una no choquen entre sí. Un idioma sin archivo remite a la política de privacidad.
+    """
+    rutas = sorted((raiz / CARPETA / "actuales" / codigo).glob("datos_*.txt"))
+    sep = "" if codigo in CJK else " "
+    return "".join(sep + _txt(_leer(r).strip()) for r in rutas)
+
+
 def _preguntas(raiz: Path, codigo: str, t: dict) -> list[tuple[str, str, str]]:
     """Las preguntas visibles: (id, pregunta, respuesta en HTML). Las seis de la maqueta y, donde ya existía, la de la pantalla negra."""
     sep = "" if codigo in CJK else " "
@@ -237,7 +247,7 @@ def _preguntas(raiz: Path, codigo: str, t: dict) -> list[tuple[str, str, str]]:
         ("", t["accountQ"], _txt(t["accountA"])),
         ("magic-online", t["mtgoQ"], _txt(t["mtgoA"])),
         *(("", pregunta, respuesta) for pregunta, respuesta in PREGUNTAS_EXTRA.get(codigo, ())),
-        ("", t["dataQ"], f'{_txt(t["dataPrefix"])}{sep}<a href="/privacy/">{_txt(t["privacyLink"])}</a>{sep}{_txt(t["dataSuffix"])}'),
+        ("", t["dataQ"], f'{_txt(t["dataPrefix"])}{sep}<a href="/privacy/">{_txt(t["privacyLink"])}</a>{sep}{_txt(t["dataSuffix"])}{_datos_extra(raiz, codigo)}'),
         ("", t["verifyQ"], f'{_txt(t["verifyPrefix"])}{sep}<a href="{seguridad}"{hl}>{_txt(t["checkLink"])}{marca}</a>{sep}{_txt(t["verifySuffix"])}'),
         ("", t["macQ"], _txt(t["macA"])),
     ]

@@ -88,7 +88,7 @@ FRASES = {
     G1_JA: ("見られるのはここまでです。誰と対戦したか、相手が何を使っていたか、先攻か後攻か、どのデッキがどれくらい勝っているかは表示されません。",
             "つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。", "結論を出すのは20対戦以上から。10ゲームでは、ほとんど偶然の差です。",
             "ManaLabはMTGアリーナとMagic Onlineの全対戦をPCに保存し、デッキ別・相手別・先攻後攻別の勝率、初手とマリガン、ターンごとのリプレイを表示します。",
-            "アプリは無料。有料はAI分析のみです。"),
+            "アプリは無料。有料なのは、追加のAI分析と応援メンバーシップ（どちらも任意）だけです。"),
     G2: ("Magic Online installs into a folder with a generated name inside C:\\Users\\<your user>\\AppData\\Local\\Apps\\2.0\\. The quickest way:",
          "Open File Explorer and paste %localappdata%\\Apps\\2.0 in the address bar.", "AppData is hidden, which is why browsing for it by hand fails.",
          "Options in 2026 include ManaLab, MTGO-Tracker (an open-source analytics tool that imports the logs) and Extra Turn.",
@@ -103,9 +103,9 @@ TITULOS_H2 = {
 }
 ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides» / «Guías» / «ガイド»
     "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtg-arena-draft-tracker/", "MTG Arena draft tracker"), ("/mtgo-match-history/", "Magic Online match history"),
-           ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker")],
-    "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado")],
-    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録")],
+           ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker"), ("/obs/", "Scoreboard for OBS")],
+    "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado"), ("/es/obs/", "Marcador para OBS")],
+    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"), ("/ja/obs/", "OBS用スコアボード")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
 
