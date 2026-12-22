@@ -62,6 +62,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
   h1 { font-size: clamp(34px, 5vw, 48px); line-height: 1.08; color: var(--texto); margin-bottom: 10px; }
   .sub { color: var(--texto2); font-size: 18px; }
   nav.indice { border-radius: 8px; padding: 20px 24px; }
+  nav.indice ol { column-gap: 40px; }   /* sitio para el número de la segunda columna: con 16 px se pisaba en alemán y francés */
   nav.indice h2 { font-family: var(--f-texto); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro); margin-bottom: 12px; }
   nav.indice a { color: var(--texto2); text-decoration: none; }
   nav.indice a:hover { color: var(--texto); text-decoration: underline; }
