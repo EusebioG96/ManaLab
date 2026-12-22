@@ -71,6 +71,15 @@ b{color:var(--paper);font-weight:600}
 .grid small{margin-top:24px}
 h3{font-size:25px;margin:10px 0}
 .split{grid-template-columns:54% 40%;gap:6%}
+.tienda{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.tienda p{margin:0;font-size:17px;font-weight:500;color:var(--paper)}
+.tienda-accion{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:14px 0 12px;color:var(--muted)}
+.tienda-accion b{color:var(--paper);font-weight:600}
+.btn.tienda-boton{min-height:54px;padding:0 20px 0 8px;gap:13px;background:var(--gold);box-shadow:0 6px 26px #e2b45c3d}
+.btn.tienda-boton:hover{background:#f0c878;color:#0d100f}
+.tienda-icono{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:4px;background:#0d100f}
+.tienda-icono img{display:block;width:34px;height:34px}
+.tienda p.tienda-aviso{font-size:13px;font-weight:400;color:var(--muted)}
 .reverse,.price{grid-template-columns:40% 54%}
 .steps em,.plans em{font:34px var(--f-display)}
 .steps article{border-top:1px solid #e2b45c55;padding-top:20px}

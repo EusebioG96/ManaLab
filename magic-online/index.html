@@ -398,7 +398,16 @@ details[id] { scroll-margin-top: 90px; }
 :where(p.nota-smartscreen a) { padding-block: 5px; margin-block: -5px; }
 :where(footer a:not([class]), nav.indice li a, nav.inicio a:not([class])) { min-width: 24px; }
 /* en línea el ancho mínimo no cuenta (en coreano un enlace de una sola letra, «덱», medía 16 px): como bloque en línea sí, y la letra se queda donde estaba */
-:where(nav.indice li a) { display: inline-block; vertical-align: top; }</style><style>/* huecos de anuncio de MDN (WEB-09). Cada hueco reserva su alto exacto antes de que MDN responda (728x90 si el hueco mide 728 px o más, 300x250 si
+:where(nav.indice li a) { display: inline-block; vertical-align: top; }
+.mtgo-caja p b { color: var(--texto); font-weight: 600; }
+.alquilar { margin-top: 88px; scroll-margin-top: 90px; }
+.mtgo-caja .tienda-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.boton.tienda-boton { min-height: 54px; padding: 0 20px 0 8px; gap: 13px; font-size: 16px; font-weight: 600; background: #e2b45c; color: var(--fondo); box-shadow: 0 6px 26px rgba(226, 180, 92, 0.24); }
+.boton.tienda-boton:hover { background: #f0c878; }
+.tienda-icono { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 4px; background: var(--fondo); }
+.tienda-icono img { display: block; width: 34px; height: 34px; }
+.mtgo-caja .tienda-aviso { margin-top: 12px; font-size: 13.5px; }
+</style><style>/* huecos de anuncio de MDN (WEB-09). Cada hueco reserva su alto exacto antes de que MDN responda (728x90 si el hueco mide 728 px o más, 300x250 si
    no; MDN elige el formato por el ancho de la caja, y la caja y la consulta miden lo mismo), así que la página no salta al cargar el anuncio */
 .hueco-mdn { container-type: inline-size; display: grid; justify-items: center; gap: 8px; padding: 24px 0; border-block: 1px solid var(--linea); }
 .hm-eti { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); }
@@ -512,6 +521,18 @@ details[id] { scroll-margin-top: 90px; }
 <p>Magic Online doesn&#x27;t send your sideboarded list in time, so between games a small notice asks «Did you change your sideboard?» with three buttons: «Use this change» repeats what you did last time, «No changes» keeps your list as it is and «Edit» opens the editor.</p>
 <p>Until you confirm, the overlay shows «Unconfirmed list» and the chances of drawing each card are approximate (marked ≈).</p></div>
 </div>
+</div>
+</div>
+<div class="envoltura alquilar" id="alquilar">
+<div class="cab-sec">
+<div class="eti">Renting decks</div>
+<h2>Like a deck you don’t own? Rent it</h2>
+</div>
+<div class="mtgo-caja sola">
+<p>Open a Magic Online decklist in the app and click <b>“Get it on ManaTraders”</b>: it loads in their Deck Builder, where you can rent it. Then play it, and ManaLab saves your games.</p>
+<p>ManaLab sends the card list to ManaTraders only when you click that button in the app.</p>
+<p class="tienda-accion"><a class="boton tienda-boton" href="https://www.manatraders.com/en/?medium=eusebiog76" target="_blank" rel="sponsored noopener" data-goatcounter-click="manatraders-magic-online-en" data-goatcounter-title="manatraders-magic-online-en"><span class="tienda-icono"><img src="/img/tiendas/manatraders.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>Go to ManaTraders ↗</a><span>Code: <b>Manalab</b></span></p>
+<p class="tienda-aviso">Affiliate link: ManaLab may earn a commission if you rent.</p>
 </div>
 </div>
 </section>
