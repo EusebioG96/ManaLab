@@ -30,7 +30,7 @@
 <meta content="2分でできる：ManaLabのスコアボードをOBSに表示" name="twitter:title"/>
 <meta content="MTGアリーナとMagic OnlineのOBS用無料スコアボード。配信画面に、戦績、今日の勝率、デッキの色、連勝・連敗を表示できます。" name="twitter:description"/>
 <meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/ja/obs/#webpage", "url": "https://manalab.es/ja/obs/", "name": "2分でできる：ManaLabのスコアボードをOBSに表示", "description": "MTGアリーナとMagic OnlineのOBS用無料スコアボード。配信画面に、戦績、今日の勝率、デッキの色、連勝・連敗を表示できます。", "inLanguage": "ja", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}, {"@type": "HowTo", "@id": "https://manalab.es/ja/obs/#howto", "name": "2分でできる：ManaLabのスコアボードをOBSに表示", "inLanguage": "ja", "description": "MTGアリーナとMagic OnlineのOBS用無料スコアボード。配信画面に、戦績、今日の勝率、デッキの色、連勝・連敗を表示できます。", "step": [{"@type": "HowToStep", "position": 1, "name": "オンにする", "text": "ManaLabの「設定」›「オーバーレイ」›「OBS用スコアボード」で、「スコアボードをオンにする」をオンにします。"}, {"@type": "HowToStep", "position": 2, "name": "アドレスをコピーする", "text": "「アドレスをコピー」を押します。http://127.0.0.1:47163/marcador のようなアドレスです。"}, {"@type": "HowToStep", "position": 3, "name": "OBSにブラウザソースを追加する", "text": "「ソース」の + を押して ブラウザ を選びます。名前は「ManaLab」などで大丈夫です。"}, {"@type": "HowToStep", "position": 4, "name": "貼り付けてサイズを決める", "text": "URL にアドレスを貼り付け、幅 を1920、高さ を1080にします（720pなら1280×720）。OK を押します。"}, {"@type": "HowToStep", "position": 5, "name": "配置する", "text": "背景は透明です。好きな場所にドラッグしてください。"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/ja/obs/#webpage", "url": "https://manalab.es/ja/obs/", "name": "2分でできる：ManaLabのスコアボードをOBSに表示", "description": "MTGアリーナとMagic OnlineのOBS用無料スコアボード。配信画面に、戦績、今日の勝率、デッキの色、連勝・連敗を表示できます。", "inLanguage": "ja", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}, {"@type": "HowTo", "@id": "https://manalab.es/ja/obs/#howto", "name": "2分でできる：ManaLabのスコアボードをOBSに表示", "inLanguage": "ja", "description": "MTGアリーナとMagic OnlineのOBS用無料スコアボード。配信画面に、戦績、今日の勝率、デッキの色、連勝・連敗を表示できます。", "step": [{"@type": "HowToStep", "position": 1, "name": "オンにする", "text": "ManaLabの「設定」›「オーバーレイ」を開き、「OBS用スコアボード」のスイッチをオンにします。"}, {"@type": "HowToStep", "position": 2, "name": "アドレスをコピーする", "text": "「アドレスをコピー」を押します。http://127.0.0.1:47163/marcador のようなアドレスです。"}, {"@type": "HowToStep", "position": 3, "name": "OBSにブラウザソースを追加する", "text": "「ソース」の + を押して ブラウザ を選びます。名前は「ManaLab」などで大丈夫です。"}, {"@type": "HowToStep", "position": 4, "name": "貼り付けてサイズを決める", "text": "URL にアドレスを貼り付け、幅 を1920、高さ を1080にします（720pなら1280×720）。OK を押します。"}, {"@type": "HowToStep", "position": 5, "name": "配置する", "text": "背景は透明です。好きな場所にドラッグしてください。"}]}]}</script>
 <link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style></head>
 <body>
 {{> cabecera_ja_interior 1=d}}
@@ -53,7 +53,7 @@
 <div class="eti">手順1</div>
 <h2>オンにする</h2>
 </div>
-<div class="mtgo-caja sola"><p>ManaLabの「設定」›「オーバーレイ」›「OBS用スコアボード」で、「スコアボードをオンにする」をオンにします。</p></div>
+<div class="mtgo-caja sola"><p>ManaLabの「設定」›「オーバーレイ」を開き、「OBS用スコアボード」のスイッチをオンにします。</p></div>
 </div>
 <div class="ventana"><picture><source srcset="/img/obs_encender_ja.webp" type="image/webp"><img alt="ManaLabの「設定」›「オーバーレイ」。「OBS用スコアボード」のスイッチがオフの状態" height="680" loading="lazy" src="/img/obs_encender_ja.jpg" width="1040"/></picture></div>
 </div>
@@ -139,7 +139,7 @@
 <div class="eti">次のステップ</div>
 <h2>ManaLabで戦績を残す</h2>
 <p>ManaLabはMTGアリーナとMagic Onlineの全対戦をPCに保存し、デッキ別・相手別・先攻後攻別の勝率、初手とマリガン、ターンごとのリプレイを表示します。</p>
-<p>アプリは無料。有料はAI分析のみです。</p>
+<p>アプリは無料。有料なのは、追加のAI分析と応援メンバーシップ（どちらも任意）だけです。</p>
 <div class="desc-bloque" id="descargar">
 <p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
 <p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
