@@ -23,10 +23,10 @@ NOVEDADES = {"en": "novedades/index.html", "es": "es/novedades/index.html"}
 URL_NOTAS_3_1 = "https://github.com/EusebioG96/ManaLab/releases/latest"  # el aviso lleva a las notas de la última release (no hay página de novedades de la 3.1); «latest» no cambia con cada versión
 # (texto del aviso, texto del enlace, destino del enlace)
 AVISOS = {
-    "en": ("ManaLab 3.1 is out, and it tracks your drafts.", "See what's new", URL_NOTAS_3_1),
-    "es": ("Ya está ManaLab 3.1, y registra tus drafts.", "Mira las novedades", URL_NOTAS_3_1),
-    "pt": ("Saiu o ManaLab 3.1, e agora registra seus drafts.", "Veja as novidades", URL_NOTAS_3_1),
-    "ja": ("ManaLab 3.1を公開しました。ドラフトの記録に対応しています。", "新機能を見る", URL_NOTAS_3_1),
+    "en": ("ManaLab 3.2 is out: a new design, and Metagame with your own win rate.", "See what's new", URL_NOTAS_3_1),
+    "es": ("Ya está ManaLab 3.2: nuevo diseño y Metagame con tu win rate.", "Mira las novedades", URL_NOTAS_3_1),
+    "pt": ("Saiu o ManaLab 3.2: novo design e Metagame com o seu win rate.", "Veja as novidades", URL_NOTAS_3_1),
+    "ja": ("ManaLab 3.2を公開しました。新デザインと、自分の勝率がわかる「メタゲーム」を追加。", "新機能を見る", URL_NOTAS_3_1),
 }
 LINEAS = {
     "en": ["A new look: your matches on a Magic table", "Replays on a 3D table, with the real cards",
