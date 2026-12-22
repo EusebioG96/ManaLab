@@ -133,7 +133,7 @@
 <p class="meta"><a href="/guia/guia_manalab_it.html" hreflang="it">Guida rapida</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">Verifica del file (EN)</a></p>
 </section></div>
 
-<section class="wrap split price" id="ia"><div><small>Analisi IA facoltativa</small><h2>Un secondo parere sulla sconfitta?</h2><p>Invia la partita all’IA per valutare altre giocate. Puoi sempre rivederla gratis per conto tuo.</p></div><div class="plans">
+<section class="wrap split price" id="ia"><div><small>Analisi IA facoltativa</small><h2>Un secondo parere sulla sconfitta?</h2><p>Invia la partita all’IA per valutare altre giocate. Puoi sempre rivederla gratis per conto tuo. Ogni settimana hai un’analisi gratuita.</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> per sempre<p>Cronologia, statistiche, replay, draft e strumenti per il coaching.</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Scarica gratis</a></article>
 <article><h3>ManaLab + IA</h3><em>$6</em> / mese<p>Tutto il piano gratuito e fino a 30 analisi al giorno.</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-it" texto="Scopri l’IA ↗" pronto="Scopri l’IA"}}</article></div></section>
 <div class="wrap">{{APOYO_METAFY eti="Sostieni il progetto" titulo="Aiuta ManaLab ad andare avanti" texto="ManaLab è sviluppato nel tempo libero. Il programma resta gratuito." boton="Sostieni su Metafy" medicion="metafy-apoyo-it"}}</div>

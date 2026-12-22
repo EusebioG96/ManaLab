@@ -133,7 +133,7 @@
 <p class="meta"><a href="/guia/guia_manalab_zh.html" hreflang="zh-Hans">入门指南</a> &nbsp; · &nbsp; <a href="/safety/" hreflang="en">验证下载文件 (EN)</a></p>
 </section></div>
 
-<section class="wrap split price" id="ia"><div><small>可选的 AI 分析</small><h2>输掉的那局，还有别的打法吗？</h2><p>把这局发给 AI，看看还有哪些选择。自己看回放始终免费。</p></div><div class="plans">
+<section class="wrap split price" id="ia"><div><small>可选的 AI 分析</small><h2>输掉的那局，还有别的打法吗？</h2><p>把这局发给 AI，看看还有哪些选择。自己看回放始终免费。每周提供一次免费分析。</p></div><div class="plans">
 <article><h3>ManaLab</h3><em>$0</em> 永久免费<p>对局记录、统计、回放、轮抽和教练工具。</p><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="{{EVENTO:descarga:ia}}" data-goatcounter-title="{{EVENTO:descarga:ia}}" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>免费下载</a></article>
 <article><h3>ManaLab + AI</h3><em>$6</em> / 月<p>全部免费功能，另含每天最多 30 次 AI 分析。</p>{{SUSCRIPCION_IA clase="btn alt" estilo="" medicion="metafy-ia-zh" texto="了解 AI 分析 ↗" pronto="了解 AI 分析"}}</article></div></section>
 <div class="wrap">{{APOYO_METAFY eti="支持这个项目" titulo="帮助 ManaLab 继续走下去" texto="ManaLab 是利用业余时间开发的，软件会一直免费。" boton="在 Metafy 上支持" medicion="metafy-apoyo-zh"}}</div>
