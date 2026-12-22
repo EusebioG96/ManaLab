@@ -36,7 +36,7 @@ Contenido inicial:
 - Claves de la 3.2 (ML-548), todas apagadas hoy y ignoradas por la 3.1:
   - `interruptores.creadores_listados`: `false` = la lista automática de Creators de Aprender no sale. Para encenderla, ponlo en `true`.
   - `miembros_sin_banner`: tipos de miembro que no ven el banner de MDN. Hoy `["creator"]` (la 3.2 también lee `coach` como `creator`).
-  - `tienda_mazos`: el botón «Conseguir este mazo» (solo Magic Online). Con `"activo": false` no sale. Para encenderlo, cambia solo ese `false` por `true`. Los enlaces solo pueden ser de `manatraders.com` o `www.manatraders.com`.
+  - `tienda_mazos`: el botón «Conseguir este mazo» (solo Magic Online). Con `"activo": false` no sale. Para encenderlo, cambia solo ese `false` por `true`. Los enlaces solo pueden ser de `manatraders.com` o `www.manatraders.com`. La web usa esos mismos enlaces en las portadas y en Magic Online, con `activo` en `true` o en `false`: si cambias alguno, ejecuta `python3 tools/construir_web.py` y haz commit de los `.html`.
 
 El archivo entero no puede pasar de 64 KB.
 

@@ -127,6 +127,15 @@ b{color:var(--paper);font-weight:600}
 .grid small{margin-top:24px}
 h3{font-size:25px;margin:10px 0}
 .split{grid-template-columns:54% 40%;gap:6%}
+.tienda{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.tienda p{margin:0;font-size:17px;font-weight:500;color:var(--paper)}
+.tienda-accion{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:14px 0 12px;color:var(--muted)}
+.tienda-accion b{color:var(--paper);font-weight:600}
+.btn.tienda-boton{min-height:54px;padding:0 20px 0 8px;gap:13px;background:var(--gold);box-shadow:0 6px 26px #e2b45c3d}
+.btn.tienda-boton:hover{background:#f0c878;color:#0d100f}
+.tienda-icono{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:4px;background:#0d100f}
+.tienda-icono img{display:block;width:34px;height:34px}
+.tienda p.tienda-aviso{font-size:13px;font-weight:400;color:var(--muted)}
 .reverse,.price{grid-template-columns:40% 54%}
 .steps em,.plans em{font:34px var(--f-display)}
 .steps article{border-top:1px solid #e2b45c55;padding-top:20px}
@@ -419,7 +428,10 @@ footer .fila{gap:0 20px}}
 <article><a class="frame" href="/video/funciones/05-statistics.mp4" data-open="video" data-titulo="Matchup statistics"><img src="/video/funciones/05-statistics.jpg" width="1280" height="720" loading="lazy" alt="Matchup statistics"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>02 &nbsp; / &nbsp; Statistics</small><h3>How often do I beat Dimir?</h3><p>Check your record against Dimir with this deck. Then see how it changes when you’re on the draw.</p></article>
 <article><a class="frame" href="/video/funciones/02-replay.mp4" data-open="video" data-titulo="Turn-by-turn replay"><img src="/video/funciones/02-replay.jpg" width="1280" height="720" loading="lazy" alt="Turn-by-turn replay"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></i></a><small>03 &nbsp; / &nbsp; Replays</small><h3>Did I use removal too soon?</h3><p>Step through the game and see what your opponent played next. Flag the turn to show your testing partner.</p></article></div><a class="btn" href="https://github.com/EusebioG96/ManaLab/releases/download/v3.2.0/ManaLab-3.2.0-portable.zip" download data-a-bloque data-descarga data-goatcounter-click="descarga-portada-en-funciones" data-goatcounter-title="descarga-portada-en-funciones" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Start tracking for free</a></section>
 <div class="band">
-<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="Arena and MTGO on the same dashboard"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="Arena and MTGO on the same dashboard"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>Play on both?</h2><p>Your Magic Online league and last night’s Arena games share a match history. Look for the MTGO tag next to each league match.</p><p><b>Arena</b> · Enable Detailed Logs once.<br><b>MTGO</b> · Tracking works without extra setup.</p><a href="/magic-online/">What ManaLab records in MTGO →</a></div></section></div>
+<section class="wrap split" id="mtgo"><a class="frame" href="/img/en_mtgo_panel.webp" data-open="imagen" data-titulo="Arena and MTGO on the same dashboard"><picture><source srcset="/img/en_mtgo_panel.webp" type="image/webp"><img src="/img/en_mtgo_panel.jpg" width="1366" height="860" loading="lazy" alt="Arena and MTGO on the same dashboard"></picture><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a><div><small>MTG Arena &amp; Magic Online</small><h2>Play on both?</h2><p>Your Magic Online league and last night’s Arena games share a match history. Look for the MTGO tag next to each league match.</p><p><b>Arena</b> · Enable Detailed Logs once.<br><b>MTGO</b> · Tracking works without extra setup.</p><a href="/magic-online/">What ManaLab records in MTGO →</a>
+<div class="tienda"><p>Missing a deck on MTGO?</p>
+<div class="tienda-accion"><a class="btn tienda-boton" href="https://www.manatraders.com/en/?medium=eusebiog76" target="_blank" rel="sponsored noopener" data-goatcounter-click="manatraders-portada-en" data-goatcounter-title="manatraders-portada-en"><span class="tienda-icono"><img src="/img/tiendas/manatraders.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>Rent it on ManaTraders ↗</a><span>Code: <b>Manalab</b></span></div>
+<p class="tienda-aviso">Affiliate link: ManaLab may earn a commission if you rent.</p></div></div></section></div>
 
 <section class="wrap split reverse" id="draft"><div><small>Arena Draft</small><h2>What else was in that pack?</h2><p>Go back to the pick where you switched colors. Look through the cards you passed and see which of your picks made the final 40.</p><a href="/mtg-arena-draft-tracker/">Explore draft tracking →</a></div><a class="frame" href="/img/guias/draft_packs_picks_en.webp" data-open="imagen" data-titulo="Pack two, pick two"><img src="/img/guias/draft_packs_picks_en.webp" width="1696" height="800" loading="lazy" alt="Pack two, pick two"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></i></a></section>
 <div class="band">

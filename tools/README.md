@@ -47,6 +47,13 @@ En una página se escriben como bloques, no como enlaces:
 
 Para poner un enlace: edita `contenido.json`, ejecuta `python3 tools/construir_web.py` y haz commit de los `.html`.
 
+### Enlaces de ManaTraders
+
+Salen de `tienda_mazos.enlaces` en `contenido.json`, los mismos del botón de la app. En una página se escribe un tramo
+`{{TIENDA:es}}…{{URL_TIENDA}}…{{/TIENDA}}`: `{{URL_TIENDA}}` es el enlace de ese idioma o, si falta, el de respaldo; sin ninguno, el tramo
+entero no se genera. No depende de `activo`, que es solo de la app. Los clics van con `{{EVENTO:manatraders}}` (p. ej.
+`manatraders-portada-es`) y el enlace lleva siempre `rel="sponsored"` y el aviso de afiliado al lado. `tools/test_tienda_mazos.py` lo vigila.
+
 ### Eventos de descarga de GoatCounter (ML-280)
 
 Cada botón de descarga envía un evento propio: `<tipo>-<página>-<idioma>[-<posición>]` (tipo `descarga`, `descarga-movil` o

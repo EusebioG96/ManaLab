@@ -424,6 +424,7 @@ def construir_pagina(raiz: Path, codigo: str) -> str:
         "descargas": numero_legible(descargas["total"], codigo) if descargas else "",
         "corte": _txt(t["downloadsAsOf"].format(fecha=fecha_legible(descargas["corte"], codigo))) if descargas else "",
         "enlace_mtgo": enlace_marcado(codigo, "mtgo", t["mtgoLink"], flecha=True),
+        "tienda": "{{TIENDA:" + codigo + "}}",   # tramo de la tienda de mazos: lo resuelve construir_web.py con contenido.json
         "enlace_draft": enlace_marcado(codigo, "draft", t["draftLink"], flecha=True),
         "img_draft": codigo,
         "sep": sep, "enlace_logs": enlace_marcado(codigo, "logs", t["logs"]),

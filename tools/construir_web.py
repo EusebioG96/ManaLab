@@ -62,8 +62,11 @@ _PARAMETRO = re.compile(r'(\w+)="([^"]*)"')
 
 # {{EVENTO:tipo}} o {{EVENTO:tipo:posicion}}: nombre del evento de GoatCounter de un botón (ML-280).
 # Esquema único: <tipo>-<pagina>-<idioma>[-<posicion>]; página e idioma salen de la ruta de la página que se genera.
-TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa", "descarga-repetida")
+TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa", "descarga-repetida", "manatraders")
 IDIOMAS_RUTA = ("es", "pt", "ja", "fr", "de", "it", "ko", "zh")  # carpetas de idioma; el resto de rutas son inglés
+# {{TIENDA:idioma}}…{{URL_TIENDA}}…{{/TIENDA}}: tramo con el enlace de afiliado de la tienda de mazos (contenido.json, tienda_mazos.enlaces)
+_TRAMO_TIENDA = re.compile(r"\{\{TIENDA:([a-z]{2})\}\}(.*?)\{\{/TIENDA\}\}", re.S)
+_URL_TIENDA_VALIDA = re.compile(r"https://(?:www\.)?manatraders\.com/[^\s\"<>]*")
 _EVENTO = re.compile(r"\{\{EVENTO:([a-z-]+)(?::([a-z0-9]+))?\}\}")
 _PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado": "logs", "aprender": "learn"}  # lo demás: su carpeta
 
@@ -336,6 +339,32 @@ def aplicar_enlaces(fuente: str, enlaces: dict[str, str]) -> str:
     return _BLOQUE_ENLACE.sub(resolver, fuente)
 
 
+def leer_tienda(raiz: Path) -> dict[str, str]:
+    """Los enlaces de afiliado por idioma de ``tienda_mazos`` en contenido.json (los mismos del botón de la app); ``{}`` si no hay.
+
+    No mira ``activo``: ese interruptor es solo de la app y se cambia sin regenerar la web. Lanza ValueError si un enlace no es de la tienda.
+    """
+    datos = json.loads(_leer(raiz / ARCHIVO_CONTENIDO)).get("tienda_mazos") or {}
+    enlaces = dict(datos.get("enlaces") or {})
+    for idioma, url in enlaces.items():
+        if not isinstance(url, str) or len(url) > MAX_ENLACE or not _URL_TIENDA_VALIDA.fullmatch(url):
+            raise ValueError(f"{ARCHIVO_CONTENIDO}: tienda_mazos.enlaces.{idioma} no es válido: {url!r}")
+    if datos.get("respaldo") in enlaces:
+        enlaces[""] = enlaces[datos["respaldo"]]
+    return enlaces
+
+
+def aplicar_tienda(fuente: str, enlaces: dict[str, str]) -> str:
+    """Resuelve los tramos ``{{TIENDA:idioma}}…{{/TIENDA}}``: dentro, ``{{URL_TIENDA}}`` es el enlace de ese idioma o el de respaldo.
+
+    Sin ninguno de los dos no se genera nada (nunca un enlace muerto), como en los bloques de Metafy.
+    """
+    def resolver(coincidencia: re.Match) -> str:
+        url = enlaces.get(coincidencia.group(1)) or enlaces.get("")
+        return coincidencia.group(2).replace("{{URL_TIENDA}}", html.escape(url, quote=True)) if url else ""
+    return _TRAMO_TIENDA.sub(resolver, fuente)
+
+
 def url_con_utm(url: str) -> str:
     """Devuelve ``url`` (sin escapar) con ``utm_source=Manalab``; si ya lo lleva, igual."""
     base, almohadilla, ancla = url.partition("#")
@@ -527,6 +556,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     carpeta = raiz / CARPETA_PLANTILLAS
     version = leer_version(raiz)
     enlaces = leer_enlaces(raiz)
+    tienda = leer_tienda(raiz)
     citas = leer_citas(raiz)   # MON-16: falla aquí, antes de escribir nada, si una cita no vale
     portadas = construir_portada.generar(raiz)
     escritas = []
@@ -535,7 +565,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         en_memoria = portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         fuente = en_memoria if en_memoria is not None else _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
-        pagina = aplicar_correo(aplicar_enlaces(expandida, enlaces), relativa)
+        pagina = aplicar_correo(aplicar_tienda(aplicar_enlaces(expandida, enlaces), tienda), relativa)
         pagina = aplicar_aviso_descarga(pagina, relativa, raiz)   # ML-503: antes de los eventos (la plantilla lleva su {{EVENTO:descarga-repetida}})
         pagina = aplicar_fecha_blog(pagina, relativa)   # ML-345: fecha única del blog
         pagina = aplicar_mdn(pagina, relativa, pagina_e_idioma(relativa)[1], raiz)   # ML-325: huecos de anuncio de MDN (antes de los eventos: el anuncio de casa lleva el suyo)
