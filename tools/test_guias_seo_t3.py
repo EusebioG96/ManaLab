@@ -119,7 +119,7 @@ PIE_POR_IDIOMA = {"en": ("index.html", "safety/index.html", "player-log/index.ht
                   "ja": ("ja/index.html", "ja/learn/index.html", "ja/safety/index.html", "ja/blog/learn-mtg-arena-guides/index.html")}
 EVENTO = {G1: "descarga-mtg-arena-match-history-en", G1_JA: "descarga-mtg-arena-match-history-ja", G2: "descarga-mtgo-match-history-en"}
 # Nombres de la app en japonés: salen de idiomas/ja.json (rama integracion/ML-449-3.1 de ManaLab-source), no del texto del encargo
-NOMBRES_DE_LA_APP_JA = ("「瞬間を撮る」", "「今すぐアップデート」", "設定 › データと情報", "「学ぶ」", "「バグを報告」", "パネルの最後で")
+NOMBRES_DE_LA_APP_JA = ("「瞬間を撮る」", "「今すぐアップデート」", "設定 › データと情報", "「学ぶ」", "「バグを報告」", "マイテーブルの最後で")
 NO_SALEN_EN_JA_SAFETY = ("場面を保存", "今すぐ更新", "データとManaLabについて", "ダッシュボード")
 PALABRAS_VETADAS = ("no ads", "ad-free", "sin anuncios", "広告なし", "supported by Metafy", "Ko-fi", "Patreon", "no tracking")
 
