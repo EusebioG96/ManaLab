@@ -34,6 +34,7 @@ from construir_accesibilidad import aplicar_saltar_contenido, aplicar_script_men
 from construir_learn import aplicar_learn  # noqa: E402
 from construir_mdn import aplicar_mdn  # noqa: E402
 import construir_portada  # noqa: E402
+import construir_repeticion  # noqa: E402
 from datos_estructurados import aplicar_datos_estructurados  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -68,7 +69,7 @@ IDIOMAS_RUTA = ("es", "pt", "ja", "fr", "de", "it", "ko", "zh")  # carpetas de i
 _TRAMO_TIENDA = re.compile(r"\{\{TIENDA:([a-z]{2})\}\}(.*?)\{\{/TIENDA\}\}", re.S)
 _URL_TIENDA_VALIDA = re.compile(r"https://(?:www\.)?manatraders\.com/[^\s\"<>]*")
 _EVENTO = re.compile(r"\{\{EVENTO:([a-z-]+)(?::([a-z0-9]+))?\}\}")
-_PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado": "logs", "aprender": "learn"}  # lo demás: su carpeta
+_PAGINA_DE_RUTA = {"": "portada", "detailed-logs": "logs", "registro-detallado": "logs", "aprender": "learn", "replay": "repeticion"}  # lo demás: su carpeta
 
 # Fecha del primer post del blog «Learn» (ML-345). Se cambia el día del lanzamiento de la 3.0, y solo aquí: de ella salen el texto visible
 # bajo el H1 (``{{FECHA_BLOG_LEARN:texto}}``, en el idioma de la página) y ``datePublished`` y ``dateModified`` (``{{FECHA_BLOG_LEARN}}``).
@@ -396,6 +397,9 @@ def pagina_e_idioma(relativa: Path) -> tuple[str, str]:
         idioma = partes.pop(0)
     if partes and partes[-1] == "index":
         partes.pop()
+    slug = construir_repeticion.slug_de(relativa)
+    if slug:   # una partida de ejemplo: «repeticion-<slug>»
+        return f"repeticion-{slug}", idioma
     clave = "-".join(partes)
     return _PAGINA_DE_RUTA.get(clave, clave), idioma
 
@@ -545,7 +549,8 @@ def listar_paginas(raiz: Path) -> list[Path]:
     """Rutas (relativas a la raíz) de los .html que se generan, ordenadas."""
     base = raiz / CARPETA_PLANTILLAS / CARPETA_PAGINAS
     en_disco = {p.relative_to(base).with_suffix(".html") for p in base.rglob("*" + SUFIJO_PAGINA)}
-    return sorted(en_disco | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
+    repeticiones = {p.relative_to(construir_repeticion.CARPETA_PAGINAS).with_suffix(".html") for p in construir_repeticion.generar(raiz)}
+    return sorted(en_disco | set(construir_portada.rutas_portadas()) | repeticiones)   # las generadas cuentan aunque su .pagina aún no esté escrita
 
 
 def construir(raiz: Path, destino: Path) -> list[Path]:
@@ -558,11 +563,11 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     enlaces = leer_enlaces(raiz)
     tienda = leer_tienda(raiz)
     citas = leer_citas(raiz)   # MON-16: falla aquí, antes de escribir nada, si una cita no vale
-    portadas = construir_portada.generar(raiz)
+    generadas = {**construir_portada.generar(raiz), **construir_repeticion.generar(raiz)}
     escritas = []
     for relativa in listar_paginas(raiz):
-        # las nueve portadas salen de plantillas/portada/ (tools/construir_portada.py), no de lo que haya en disco
-        en_memoria = portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
+        # las portadas (tools/construir_portada.py) y las repeticiones (tools/construir_repeticion.py) no salen de lo que haya en disco
+        en_memoria = generadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         fuente = en_memoria if en_memoria is not None else _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
         pagina = aplicar_correo(aplicar_tienda(aplicar_enlaces(expandida, enlaces), tienda), relativa)
@@ -575,6 +580,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         pagina = aplicar_datos_estructurados(pagina, relativa, raiz)   # ML-341: migas y vídeos en JSON-LD (después del vídeo de lanzamiento)
         pagina = aplicar_script_menu(aplicar_saltar_contenido(pagina))   # ML-412: «Saltar al contenido» y menu.js
         pagina = aplicar_utm_metafy(pagina)   # ML-374: al final, para cubrir los enlaces de todas las piezas
+        pagina = construir_repeticion.rematar(pagina, relativa, URL_ENLACE_CORREO)   # ML-553: la CSP lleva la huella de las hojas ya definitivas
         datos = pagina.replace(MARCA_VERSION, version).encode("utf-8")
         salida = destino / relativa
         if salida.is_file() and salida.read_bytes() == datos:
@@ -594,7 +600,7 @@ def actualizar_sitemap(raiz: Path) -> bool:
     """
     ruta = raiz / "sitemap.xml"
     texto = _leer(ruta)
-    nuevo, cambios = actualizar_lastmod(texto, raiz)
+    nuevo, cambios = actualizar_lastmod(construir_repeticion.actualizar_sitemap(texto, raiz), raiz)
     if nuevo == texto:
         return False
     ruta.write_bytes(nuevo.encode("utf-8"))
@@ -625,12 +631,13 @@ def principal(argumentos: list[str] | None = None) -> int:
             distintas = paginas_distintas(RAIZ, Path(temporal))
         for relativa in distintas:
             print(f"desactualizada: {relativa.as_posix()}")
-        pendientes = construir_portada.distintas(RAIZ)
+        pendientes = construir_portada.distintas(RAIZ) + construir_repeticion.distintas(RAIZ)
         for ruta in pendientes:
             print(f"desactualizada: {ruta.as_posix()}")
         return 1 if distintas or pendientes else 0
     if opciones.salida is None:
         construir_portada.escribir(RAIZ)   # las .pagina de las nueve portadas salen de plantillas/portada/
+        construir_repeticion.escribir(RAIZ)
     escritas = construir(RAIZ, opciones.salida or RAIZ)
     print(f"{len(escritas)} páginas generadas")
     if opciones.salida is None:

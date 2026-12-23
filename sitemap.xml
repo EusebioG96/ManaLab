@@ -516,4 +516,40 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/blog/learn-mtg-arena-guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/blog/learn-mtg-arena-guides/"/>
   </url>
+  <url>
+    <loc>https://manalab.es/replay/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/replay/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/repeticion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/replay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/replay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/replay/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/es/repeticion/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/replay/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/repeticion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/replay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/replay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/replay/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/pt/replay/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/replay/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/repeticion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/replay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/replay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/replay/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/ja/replay/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/replay/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/repeticion/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/replay/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/replay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/replay/"/>
+  </url>
 </urlset>

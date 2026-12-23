@@ -16,6 +16,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construir_repeticion  # noqa: E402
+
 SITIO = "https://manalab.es"
 ARCHIVO_FECHAS = "plantillas/video_fechas.json"  # fecha y hora ISO 8601 con zona (Google la exige) del último commit de cada vídeo, por ruta relativa
 PORTADAS = ("index.html", "es/index.html", "pt/index.html", "ja/index.html", "fr/index.html", "de/index.html", "it/index.html", "ko/index.html", "zh/index.html")  # sin migas: son el inicio de su idioma
@@ -38,6 +41,8 @@ NOMBRE_PAGINA = {
     "mtg-arena-draft-tracker/index.html": "MTG Arena draft tracker", "ja/mtg-arena-draft-tracker/index.html": "MTGアリーナのドラフト記録",
     "mtgo-match-history/index.html": "Magic Online match history", "ja/safety/index.html": "安全性",
     "obs/index.html": "Scoreboard for OBS", "es/obs/index.html": "Marcador para OBS", "pt/obs/index.html": "Placar para OBS", "ja/obs/index.html": "OBS用スコアボード",
+    "replay/index.html": "Watch a game turn by turn", "es/repeticion/index.html": "Mira una partida turno a turno",
+    "pt/replay/index.html": "Veja uma partida turno a turno", "ja/replay/index.html": "ゲームをターンごとに見返す",
 }
 # Post del blog «Learn» (ML-345): la miga final es su H1 (el título del post) y, entre el inicio y ella, va «Novedades» donde el idioma la tiene
 RUTAS_BLOG = tuple(f"{p}blog/learn-mtg-arena-guides/index.html" for p in ("", "es/", "pt/", "ja/"))
@@ -129,7 +134,7 @@ def migas(relativa: Path, arbol: _Arbol, pagina: str) -> dict | None:
     else:
         idioma = IDIOMA_DE_PAGINA.get(ruta) or (ruta.split("/")[0] if ruta.split("/")[0] in ("es", "pt", "ja") else "en")
         inicio = INICIO[idioma]
-        if ruta in RUTAS_BLOG:
+        if ruta in RUTAS_BLOG or construir_repeticion.slug_de(relativa):   # las partidas de ejemplo tampoco tienen nombre fijo
             final = arbol.raiz.buscar(("h1",))
             nombre = final.contenido() if final is not None else ""
         else:
