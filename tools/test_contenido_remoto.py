@@ -212,7 +212,23 @@ class ContenidoRemotoTest(unittest.TestCase):
         esperado["tienda_mazos"] = {"activo": True, "tienda": "manatraders", "nombre": "ManaTraders", "respaldo": "en",
                                     "cargar_mazo": "https://www.manatraders.com/load-deck?medium=eusebiog76", "enlaces": {
             i: f"https://www.manatraders.com/{i}/?medium=eusebiog76" for i in ("es", "en", "de", "fr", "it", "pt", "ja", "ko", "zh")}}
-        self.assertEqual(json.loads(ARCHIVO.read_text(encoding="utf-8")), esperado)
+        real = json.loads(ARCHIVO.read_text(encoding="utf-8"))
+        real.pop("avisos", None)   # cambian con cada aviso u oferta: los mira test_los_avisos_los_acepta_la_app
+        self.assertEqual(real, esperado)
+
+    def test_los_avisos_los_acepta_la_app(self):
+        """Las reglas de `manalab_avisos_remotos` (3.2.1): un aviso que las incumple no sale, y la app no lo dice en pantalla."""
+        for aviso in json.loads(ARCHIVO.read_text(encoding="utf-8")).get("avisos", []):
+            self.assertRegex(aviso["id"], r"^[a-z0-9-]{1,40}$")
+            self.assertIn(aviso["tipo"], ("aviso", "oferta"))
+            self.assertRegex(aviso.get("enlace", "https://manalab.es/"), r"^https://(metafy\.gg|manalab\.es)/")
+            for limite in ("desde", "hasta"):
+                self.assertRegex(aviso.get(limite, "2026-01-01T00:00:00Z"), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+            self.assertEqual(set(aviso["textos"]), {"de", "en", "es", "fr", "it", "ja", "ko", "pt", "zh"})
+            for textos in aviso["textos"].values():
+                self.assertLessEqual({campo: len(texto) for campo, texto in textos.items()}.items(),
+                                     {campo: len(texto) for campo, texto in textos.items()
+                                      if 0 < len(texto) <= {"titulo": 60, "texto": 220, "boton": 30}[campo]}.items())
         self.assertEqual(validar(esperado, 100), [])
 
     def test_no_esta_en_el_sitemap_ni_cuenta_goatcounter(self):

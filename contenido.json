@@ -66,5 +66,62 @@
       "zh": "https://www.manatraders.com/zh/?medium=eusebiog76"
     },
     "cargar_mazo": "https://www.manatraders.com/load-deck?medium=eusebiog76"
-  }
+  },
+  "avisos": [
+    {
+      "id": "navidad-2026",
+      "tipo": "oferta",
+      "desde": "2026-12-22T00:00:00Z",
+      "hasta": "2027-01-06T14:00:00Z",
+      "miembros": false,
+      "enlace": "https://metafy.gg/@manalab?utm_source=Manalab",
+      "textos": {
+        "es": {
+          "titulo": "Oferta de Navidad: 15 % de descuento en Metafy",
+          "texto": "En todas las membresías (primer pago) y en los packs de análisis con IA. Sin código, hasta el 6 de enero.",
+          "boton": "Ver la oferta"
+        },
+        "en": {
+          "titulo": "Holiday sale: 15% off on Metafy",
+          "texto": "On every membership (first payment) and AI analysis pack. No code needed, ends January 6.",
+          "boton": "See the offer"
+        },
+        "de": {
+          "titulo": "Weihnachtsangebot: 15 % Rabatt auf Metafy",
+          "texto": "Auf alle Mitgliedschaften (erste Zahlung) und KI-Analysepakete. Ohne Code, bis 6. Januar.",
+          "boton": "Zum Angebot"
+        },
+        "fr": {
+          "titulo": "Offre de Noël : 15 % de réduction sur Metafy",
+          "texto": "Sur tous les abonnements (premier paiement) et les packs d'analyses par IA. Sans code, jusqu'au 6 janvier.",
+          "boton": "Voir l'offre"
+        },
+        "it": {
+          "titulo": "Offerta di Natale: 15% di sconto su Metafy",
+          "texto": "Su tutti gli abbonamenti (primo pagamento) e sui pacchetti di analisi con IA. Senza codice, fino al 6 gennaio.",
+          "boton": "Vedi l'offerta"
+        },
+        "pt": {
+          "titulo": "Oferta de Natal: 15% de desconto no Metafy",
+          "texto": "Em todas as assinaturas (primeiro pagamento) e nos pacotes de análises com IA. Sem código, até 6 de janeiro.",
+          "boton": "Ver a oferta"
+        },
+        "ja": {
+          "titulo": "年末年始セール：Metafyで15%オフ",
+          "texto": "すべてのメンバーシップ（初回のお支払い）とAI分析パックが対象です。コード不要、1月6日まで。",
+          "boton": "セールを見る"
+        },
+        "ko": {
+          "titulo": "연말연시 할인: Metafy에서 15% 할인",
+          "texto": "모든 멤버십(첫 결제)과 AI 분석 팩에 적용됩니다. 코드 필요 없음, 1월 6일까지.",
+          "boton": "할인 보기"
+        },
+        "zh": {
+          "titulo": "圣诞优惠：Metafy 全场八五折",
+          "texto": "适用于所有会员（首次付款）和 AI 分析包。无需优惠码，1 月 6 日截止。",
+          "boton": "查看优惠"
+        }
+      }
+    }
+  ]
 }
