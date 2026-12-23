@@ -72,7 +72,10 @@ DATOS = {
         preguntas={
             "Do I need to turn anything on, like in Arena?": "No. Magic Online writes its log with nothing to set up.",
             "How far back does it go?": "As far as the files on your PC. Reinstalling Magic Online or cleaning AppData can delete them, so back up the folder if you care about old games.",
-            "Can a tool read my sideboarded list?": "Not reliably: Magic Online doesn't always write it in time. Good tools ask you to confirm it between games.",
+            "Can a tool read my sideboarded list?":
+                ("Yes, in Constructed. When a game starts, before you see your hand, the log shows which cards are in your sideboard, and the rest is your "
+                 "main deck. ManaLab reads it there and, if part of the log is missing, says so instead of making up a list. In Draft and Sealed it asks "
+                 "you, because the log may not show the basic lands you swap between games."),
         },
         actualizado="Updated 1 December 2026 · ManaLab",
         siguiente="Let ManaLab read them for you"),

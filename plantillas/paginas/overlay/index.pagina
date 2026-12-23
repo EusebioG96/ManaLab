@@ -101,7 +101,7 @@
 <div class="mtgo-caja sola"><ul>
 <li>The overlay shows the cards left in your deck and the ones your opponent has shown, over Magic Online.</li>
 <li>When the log has table lines, ManaLab works out your hand and your library and shows their probabilities. When it has none, the overlay shows less: only the deck list, with copies left and total copies, and no hand, no library count and no draw chance. It never shows made-up numbers.</li>
-<li>Magic Online doesn&#x27;t give your sideboarded list in time, so ManaLab asks you to confirm your changes between games with one click. Until you do, the overlay shows «Unconfirmed list» and the chances of drawing each card are approximate (marked ≈).</li>
+<li>In Constructed, the overlay uses your exact list for every game, including games 2 and 3: ManaLab reads it from the log before you see your hand. It only asks about your changes between games if it can&#x27;t read it. In Draft and Sealed it still asks, because the log may not show the basic lands you swap. Until you answer, the overlay shows «Unconfirmed list» and the chances of drawing each card are approximate (marked ≈).</li>
 </ul>
 <p><a href="/magic-online/">ManaLab for Magic Online: what it saves and how it works →</a></p></div>
 </div>

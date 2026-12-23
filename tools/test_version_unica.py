@@ -125,7 +125,8 @@ class TestReleaseNueva(unittest.TestCase):
         antes, despues = self._nueva_release()
         for relativa, datos in antes.items():
             esperado = datos.decode("utf-8")
-            esperado = re.sub(r"(?<![\d.])" + re.escape(actual) + r"(?![\d.])", NUEVA, esperado)
+            # «Desde la 3.2.1» / «From 3.2.1» dice cuándo llegó una función: es historia y no cambia con la release siguiente
+            esperado = re.sub(r"(?<!Desde la )(?<!From )(?<![\d.])" + re.escape(actual) + r"(?![\d.])", NUEVA, esperado)
             self.assertEqual(esperado, despues[relativa].decode("utf-8"), relativa.as_posix())
 
 
