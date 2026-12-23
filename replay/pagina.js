@@ -55,7 +55,7 @@
       if (estado.visor) { M.contar(evento, true); if (raiz.dataset.ejemplo === undefined || archivo instanceof File) hueco.scrollIntoView({ block: "start" }); }
     } catch (error) {
       if (intento !== estado.intento) return;
-      cerrarVisor(); caja.hidden = true; zona.classList.remove("con-partida");
+      caja.hidden = true; zona.classList.remove("con-partida");
       avisar(error instanceof M.leer.ErrorDeArchivo ? error.clave : "otro");
     } finally {
       if (intento === estado.intento) zona.classList.remove("leyendo");

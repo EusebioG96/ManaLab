@@ -126,7 +126,7 @@
     }
     /* La carta de relleno (nombre sobre su color) con la imagen encima cuando llega */
     imagen(carta) {
-      const img = crear("img", { alt: "", decoding: "async", draggable: "false", referrerpolicy: "no-referrer" });
+      const img = crear("img", { alt: "", decoding: "async", draggable: "false" });
       const marco = crear("span", { clase: ["cp-img", "cp-relleno", this.colorDe(carta)] }, crear("b", { clase: "cp-rn", texto: this.nombre(carta) }),
         carta.col ? crear("span", { clase: "cp-gema" }, gemas(carta.col)) : null, img);
       this.imagenes.poner(img, carta, "small", () => img.remove());
@@ -181,7 +181,7 @@
     abrir(carta, elemento, fija) {
       clearTimeout(this.reloj);
       this.fija = fija; this.origen = elemento;
-      const img = crear("img", { alt: this.cartas.nombre(carta), referrerpolicy: "no-referrer", width: "488", height: "680" });
+      const img = crear("img", { alt: this.cartas.nombre(carta), width: "488", height: "680" });
       this.hueco.replaceChildren(img);
       this.titulo.textContent = this.cartas.nombre(carta);
       this.estado.textContent = "";

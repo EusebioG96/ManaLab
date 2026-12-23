@@ -168,7 +168,7 @@ class TestLoQueSeVe(Base):
             "Vida del rival: 20 → 16", "Se crea la ficha Elemental", "Forest es exiliada", "Final · Victoria"])
 
     def test_las_frases_de_magic_online_sin_nombres_y_en_los_cuatro_idiomas(self):
-        esperadas = {"es": ["Endurance hace 3 de daño al rival", "Rival: otro evento", "Endurance recibe contadores (+1 aturdimiento)"],
+        esperadas = {"es": ["Endurance hace 3 de daño al rival", "Rival: otro evento", "Endurance recibe contadores (+1 aturdimiento)", "Windswept Heath es sacrificada"],
                      "en": ["Endurance deals 3 damage to the opponent", "Opponent: other event", "Endurance gets counters (+1 stun)"],
                      "pt": ["Endurance causa 3 de dano ao oponente", "Oponente: outro evento", "Endurance recebe marcadores (+1 atordoamento)"],
                      "ja": ["Enduranceが相手に3点のダメージを与える", "相手：その他のイベント", "Enduranceにカウンターが置かれる（+1 麻痺）"]}
@@ -191,6 +191,8 @@ class TestLoQueSeVe(Base):
         pagina.click(".rh.k-ataque")
         self.assertEqual(pagina.get_attribute(".rt.yo .permanentes .cp", "title"), "Omnath, Locus of Creation · girada")
         self.assertEqual(pagina.locator(".rt.yo .cp.ataca").count(), 1)
+        pagina.click(".rl-seg >> nth=17")
+        self.assertEqual(pagina.eval_on_selector_all(".rt.yo .permanentes .cp", "x => x.map(e => e.title.split(' · ')[0])"), ["Elemental", "Omnath, Locus of Creation"], "por nombre")
         pagina.click("[data-zona=cementerio_yo]")
         self.assertEqual(pagina.get_attribute(".rz-panel .cp", "title"), "Llanowar Elves")
         pagina.click(".rh.k-fin")
@@ -224,6 +226,8 @@ class TestLoQueSeVe(Base):
         pagina.click(".rep-reproducir")
         pagina.locator(".rt.yo .cp").first.click()
         pagina.wait_for_selector(".rep-zoom.fijo img")
+        pagina.keyboard.press("Tab")
+        self.assertEqual(pagina.evaluate("document.activeElement.textContent"), "Cerrar", "el foco no sale de la carta ampliada")
         pagina.keyboard.press("Escape")
         self.assertTrue(pagina.is_hidden(".rep-zoom"))
 
@@ -393,6 +397,14 @@ class TestLoQueSale(Base):
             for (let k = 0; k < 500; k++) { clearTimeout(im.reloj); im.siguiente(); }
             im.parar(); return im.pedidas; }""")
         self.assertEqual(pedidas, 400)
+        pedidas = pagina.evaluate("""async () => { const im = new window.ManaLabRepeticion.cartas.Imagenes('arena'), caja = document.querySelector('.rep-visor');
+            const iguales = [1, 2, 3].map(() => { const img = document.createElement('img'); caja.append(img); return img; });
+            const poner = (img) => im.poner(img, { g: 7 }, 'small', () => {});
+            poner(iguales[0]); clearTimeout(im.reloj); im.siguiente(); poner(iguales[1]); poner(iguales[2]);
+            const enCola = im.cola.length;
+            while (!iguales.every((i) => i.classList.contains('lista'))) await new Promise((r) => setTimeout(r, 20));
+            im.parar(); return [im.pedidas, enCola]; }""")
+        self.assertEqual(pedidas, [1, 0], "tres cartas iguales, una sola petición")
 
     def test_no_contar(self):
         pagina = self.abrir("es", guion="localStorage.setItem('skipgc', 't');")

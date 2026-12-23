@@ -15,6 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construir_repeticion  # noqa: E402
 PORTADAS = {"en": RAIZ / "index.html", "es": RAIZ / "es" / "index.html"}
 IDIOMAS_GUIA = ["en", "es", "fr", "de", "it", "pt", "ja", "ko", "zh"]
 TEXTO_GUIA = {"en": "Download free", "es": "Descargar gratis", "fr": "Télécharger gratuitement", "de": "Kostenlos herunterladen",
@@ -190,7 +191,7 @@ class TestPunto4Logo(unittest.TestCase):
             for m in re.finditer(r'<a class="marca"[^>]*><img[^>]*src="([^"]*)"', html):
                 usadas += 1
                 self.assertTrue(m.group(1).endswith("img/logo-claro.png"), f"{ruta}: {m.group(1)}")
-        self.assertEqual(usadas, 35)   # 4 de /obs/ (MON-43) + /logs/ (envío de logs) + 4 de SEO T3 (3 guías y /ja/safety/) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 9 páginas + las dos de novedades (ML-153) + la 404 (ML-154) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157)
+        self.assertEqual(usadas, 39 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # 4 de repetición y 4 por cada partida de ejemplo (ML-553) + 4 de /obs/ (MON-43) + /logs/ (envío de logs) + 4 de SEO T3 (3 guías y /ja/safety/) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 9 páginas + las dos de novedades (ML-153) + la 404 (ML-154) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157)
         self.assertTrue((RAIZ / "img" / "logo.png").exists())
 
 
@@ -253,7 +254,7 @@ class TestPunto7Sitemap(unittest.TestCase):
     def test_sitemap_sin_rutas_de_sorteo(self):
         sitemap = leer(RAIZ / "sitemap.xml")
         self.assertNotIn("/sorteo", sitemap)
-        self.assertEqual(sitemap.count("<loc>"), 52)   # 4 de /obs/ (MON-43) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 19 + novedades (ML-153) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sitemap.count("<loc>"), 56 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # 4 de repetición y 4 por cada partida de ejemplo (ML-553) + 4 de /obs/ (MON-43) + 4 del blog Learn (ML-345) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 páginas Learn (ML-324) + 19 + novedades (ML-153) + las portadas ja y pt (ML-156) + 4 páginas de búsquedas (ML-157) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
 
     def test_cada_url_del_sitemap_tiene_su_archivo(self):
         import actualizar_sitemap as u

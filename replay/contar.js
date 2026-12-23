@@ -14,7 +14,6 @@
   function contar(nombre, esEvento) {
     if (location.hostname !== SITIO || excluido() || typeof nombre !== "string" || nombre.length > MAX_NOMBRE || !NOMBRE.test(nombre)) return;
     const imagen = new Image();
-    imagen.referrerPolicy = "no-referrer";
     imagen.src = `${CONTADOR}?p=${encodeURIComponent(nombre)}${esEvento ? "&e=true" : ""}&rnd=${Math.random().toString(36).slice(2, 7)}`;
   }
 

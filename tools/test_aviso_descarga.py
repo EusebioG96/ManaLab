@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_web  # noqa: E402
+import construir_repeticion  # noqa: E402
 from navegador_comun import esperar_hasta  # noqa: E402
 from test_origen_eventos import CONTADOR_FALSO  # noqa: E402
 from test_pagina_learn_navegador import Servidor  # noqa: E402
@@ -70,7 +71,7 @@ class TestEstatico(unittest.TestCase):
                     self.assertRegex(html, r'</template>\n<script[^>]*src="/descarga\.js"')
                 else:
                     self.assertNotIn("aviso-descarga", html)
-        self.assertEqual(con_boton, 37)
+        self.assertEqual(con_boton, 37 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # con 4 por cada partida de ejemplo (ML-553)
 
     def test_ninguna_pagina_fuente_lleva_el_aviso_escrito(self):
         for ruta in (RAIZ / "plantillas" / "paginas").rglob("*.pagina"):

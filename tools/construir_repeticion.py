@@ -110,6 +110,11 @@ def _leer(ruta: Path) -> str:
         return f.read()
 
 
+def _escapar(texto: str) -> str:
+    """Para el cuerpo y para atributos entre comillas dobles; el apóstrofo se queda como en el resto de la web."""
+    return html.escape(texto, quote=False).replace('"', "&quot;")
+
+
 # ------------------------------------------------------------------ partidas de ejemplo
 def leer_ejemplos(raiz: Path) -> list[dict]:
     """Las partidas de ejemplo de ``raiz``, por su número. Lanza ValueError si a alguna le falta algo (antes de escribir nada)."""
@@ -141,7 +146,7 @@ def _html_ejemplos(idioma: str, ejemplos: list[dict]) -> str:
         return ""
     tarjetas = "".join(
         f'<li><a href="{_ruta(idioma, e)}"><img alt="" height="630" loading="lazy" src="/{e["imagen"]}" width="1200"/>'
-        f'<b>{html.escape(e["textos"][idioma]["titulo"])}</b></a></li>\n' for e in ejemplos)
+        f'<b>{_escapar(e["textos"][idioma]["titulo"])}</b></a></li>\n' for e in ejemplos)
     return (f'<section class="seccion" id="ejemplos">\n<div class="envoltura">\n<h2>{TEXTOS[idioma]["ejemplos"]}</h2>\n'
             f'<ul class="rep-ejemplos">\n{tarjetas}</ul>\n</div>\n</section>\n')
 
@@ -161,7 +166,7 @@ def _datos(idioma: str, ruta: str, ejemplo: dict | None) -> str:
     datos = {"idioma": idioma, "ruta": ruta, **{"e-" + clave: texto for clave, texto in TEXTOS[idioma]["errores"].items()}}
     if ejemplo:
         datos.update({"ejemplo": "/" + ejemplo["archivo"], "ejemplo-n": str(ejemplo["n"])})
-    return " ".join(f'data-{clave}="{html.escape(texto, quote=True)}"' for clave, texto in datos.items())
+    return " ".join(f'data-{clave}="{_escapar(texto)}"' for clave, texto in datos.items())
 
 
 def _alternativas(ejemplo: dict | None) -> str:
@@ -175,8 +180,8 @@ def construir_pagina(raiz: Path, idioma: str, ejemplo: dict | None, ejemplos: li
     propios = ejemplo["textos"][idioma] if ejemplo else t
     ruta, imagen = _ruta(idioma, ejemplo), ejemplo["imagen"] if ejemplo else IMAGEN
     valores = {
-        **{clave: html.escape(t[clave], quote=True) for clave in ("zona", "privado", "descarga", "elige")},
-        **{clave: html.escape(propios[clave], quote=True) for clave in ("titulo", "descripcion", "imagen_alt")},
+        **{clave: _escapar(t[clave]) for clave in ("zona", "privado", "descarga", "elige")},
+        **{clave: _escapar(propios[clave]) for clave in ("titulo", "descripcion", "imagen_alt")},
         "lang": ETIQUETAS[idioma], "locale": LOCALES[idioma], "ruta": ruta, "imagen": imagen, "alternativas": _alternativas(ejemplo),
         "json_ld": _json_ld(idioma, ruta, propios["titulo"], propios["descripcion"], imagen), "datos": _datos(idioma, ruta, ejemplo),
         "cabecera": "{{> %s}}" % CABECERAS[idioma], "pie": "{{> %s}}" % PIES[idioma],

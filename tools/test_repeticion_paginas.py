@@ -70,7 +70,7 @@ def poner_ejemplos(raiz: Path, ejemplos: list[dict]) -> None:
 class TestTextosEIdiomas(unittest.TestCase):
     def test_los_textos_aprobados_estan_en_la_pagina(self):
         for idioma, textos in APROBADOS.items():
-            pagina = html_de(idioma).replace("&#x27;", "'")
+            pagina = html_de(idioma)
             for clave, texto in textos.items():
                 with self.subTest(idioma=idioma, clave=clave):
                     self.assertIn(texto, pagina)
