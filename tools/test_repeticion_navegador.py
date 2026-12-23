@@ -112,6 +112,11 @@ class Base(unittest.TestCase):
     def sin_desplazamiento_lateral(self, pagina):
         self.assertLessEqual(pagina.evaluate("document.documentElement.scrollWidth"), pagina.evaluate("innerWidth"), "la página se desplaza de lado")
 
+    def quieta(self, pagina):
+        """Espera a que acabe el desplazamiento suave hasta la mesa que sigue a abrir un archivo."""
+        pagina.evaluate("""() => new Promise((listo) => { let y = -1, veces = 0;
+            const mirar = () => { veces = scrollY === y ? veces + 1 : 0; y = scrollY; if (veces > 10) listo(); else requestAnimationFrame(mirar); }; mirar(); })""")
+
     def recorrer(self, pagina) -> list[str]:
         """Avanza hasta el último paso y devuelve lo que anuncia cada uno."""
         anuncios = [pagina.text_content(".rep-tit [role=status]")]
@@ -191,6 +196,15 @@ class TestLoQueSeVe(Base):
         pagina.click(".rh.k-fin")
         self.assertEqual(pagina.eval_on_selector_all(".rj-vida b", "x => x.map(e => e.textContent)"), ["16", "20"])
 
+    def test_al_abrirla_la_mesa_queda_entera_a_la_vista(self):
+        pagina = self.abrir("es")
+        self.ver(pagina, pruebas.documento(pruebas.arena()))
+        arriba = lambda: pagina.evaluate("document.querySelector('.rep-mesa').getBoundingClientRect().top - document.querySelector('.cab').getBoundingClientRect().bottom")  # noqa: E731
+        esperar_hasta(pagina, lambda: 0 <= arriba() < 40, "la mesa queda justo debajo de la cabecera", 5000)
+        pagina.wait_for_timeout(400)
+        self.assertTrue(0 <= arriba() < 40, arriba())
+        self.assertLess(pagina.evaluate("document.querySelector('.rep-sup').getBoundingClientRect().bottom"), 768, "los controles también")
+
     def test_teclado_reproduccion_y_carta_ampliada(self):
         pagina = self.abrir("es")
         self.ver(pagina, pruebas.documento(pruebas.arena()))
@@ -217,6 +231,8 @@ class TestLoQueSeVe(Base):
         """La mesa inclinada pasa a 3D bajo el ratón: ninguna carta puede perder el clic en ese momento."""
         pagina = self.abrir("es")
         self.ver(pagina, pruebas.documento(pruebas.arena()))
+        self.quieta(pagina)
+        pagina.evaluate("document.documentElement.style.scrollBehavior = 'auto'")   # que Playwright no pulse con la página moviéndose
         probadas = 0
         while pagina.is_enabled(".rep-cab .primario"):
             for k in range(pagina.locator(".mesa-tapete .cp").count()):
@@ -370,6 +386,14 @@ class TestLoQueSale(Base):
         self.assertIn("Forest", pagina.inner_text(".rt-mano .cp >> nth=0"))
         self.assertEqual(len([p for p in self.peticiones if "named?exact=Forest&" in p.url]), 1, "la misma carta no se pide dos veces")
 
+    def test_un_archivo_no_puede_pedir_miles_de_imagenes(self):
+        pagina = self.abrir("es")
+        pedidas = pagina.evaluate("""() => { const im = new window.ManaLabRepeticion.cartas.Imagenes('arena'), caja = document.querySelector('.rep-visor');
+            for (let g = 1; g <= 500; g++) { const img = document.createElement('img'); caja.append(img); im.poner(img, { g }, 'small', () => {}); }
+            for (let k = 0; k < 500; k++) { clearTimeout(im.reloj); im.siguiente(); }
+            im.parar(); return im.pedidas; }""")
+        self.assertEqual(pedidas, 400)
+
     def test_no_contar(self):
         pagina = self.abrir("es", guion="localStorage.setItem('skipgc', 't');")
         self.ver(pagina, pruebas.documento(pruebas.arena()))
@@ -486,7 +510,7 @@ class TestArchivoMalintencionado(Base):
         self.assertGreater(len(caminos), 200)
         docs, etiquetas = [], []
         for base, camino in caminos:
-            for valor in (NOMBRE, self.HTML, f"yo lanza: {self.HTML}", f"rival lanza: {NOMBRE}", f"yo daño: Opt → {NOMBRE} (3)", f"yo ataca con: Opt, {NOMBRE}, Elk",
+            for valor in (NOMBRE, self.HTML, "yo lanza: Opt<b>x</b>", "Opt<b>x</b>", f"yo lanza: {self.HTML}", f"rival lanza: {NOMBRE}", f"yo daño: Opt → {NOMBRE} (3)", f"yo ataca con: Opt, {NOMBRE}, Elk",
                           f"{NOMBRE}'s Opt creates a {NOMBRE} token.", f"rival puts a {NOMBRE} counter on {NOMBRE}.", f"{NOMBRE} blocks {NOMBRE}."):
                 docs.append(_con(base, camino, valor))
                 etiquetas.append((camino, valor))

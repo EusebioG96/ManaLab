@@ -69,7 +69,7 @@
       }
       return contraer(salida, idioma);
     }
-    return { trozos, texto: (e) => trozos(e).map((t) => t.texto).join(""), nombres, inicio: F.inicio, desconocida: F.desconocida };
+    return { trozos, texto: (e) => trozos(e).map((t) => t.texto).join(""), nombres, separador, desconocida: F.desconocida };
   }
 
   window.ManaLabRepeticion = Object.assign(window.ManaLabRepeticion || {}, { frases: { crear } });

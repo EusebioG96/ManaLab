@@ -448,6 +448,9 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 .mlrep button { font-family: inherit; }
 .mlrep .rep-ir { min-width: 32px; min-height: 32px; border: 1px solid var(--borde2); border-radius: var(--r-control); background: none; color: var(--texto); font: 500 var(--t-s) var(--f-mono); cursor: pointer; }
 .mlrep :is(button, select, [tabindex="0"]):focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+.rep-resumen td:first-child { white-space: nowrap; }
+.rep-resumen .quien { white-space: nowrap; display: inline-block; }
+.rep-rejilla.en-resumen > * , .rep-rejilla.en-resumen > .rep-donde > * { grid-column: 1 / -1; }   /* sin la columna de lo que pasó, todo el ancho */
 /* en el resumen no hay mesa: el turno vuelve a verse entre las flechas */
 .rep-rejilla:not(.en-resumen) .rep-tit-turno { display: none; }
 
@@ -465,7 +468,7 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 .rep-pagina { padding-block: 8px 48px; }
 .rep-pagina [hidden] { display: none !important; }
 .rep-zona { position: relative; display: grid; place-items: center; gap: 8px; min-height: 220px; padding: 28px 20px; text-align: center; cursor: pointer;
-  border: 2px dashed var(--linea2); border-radius: 10px; background: var(--panel); color: var(--texto); font-size: 20px; line-height: 1.35; transition: border-color .15s, background .15s, min-height .15s; }
+  border: 2px dashed var(--linea2); border-radius: 10px; background: var(--panel); color: var(--texto); font-size: 20px; line-height: 1.35; transition: border-color .15s, background .15s; }
 .rep-zona > span { max-width: 28em; text-wrap: balance; }
 .rep-zona svg { width: 40px; height: 40px; fill: none; stroke: var(--texto2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; align-self: end; }
 .rep-zona > span { align-self: start; }
@@ -476,7 +479,7 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 /* con una partida abierta, la zona se recoge para dejar sitio a la mesa */
 .rep-zona.con-partida { min-height: 0; padding: 12px 20px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 16px; }
 .rep-zona.con-partida svg { width: 24px; height: 24px; align-self: center; }
-.rep-zona.con-partida > span { align-self: center; }
+.rep-zona.con-partida > span { align-self: center; max-width: none; }
 .rep-privado { margin: 12px 0 0; color: var(--texto2); font-size: 15px; text-align: center; text-wrap: balance; }
 .rep-aviso { margin: 20px 0 0; padding: 14px 18px; border: 1px solid var(--ko); border-radius: 6px; background: var(--ko-suave); color: var(--texto); }
 .rep-eleccion { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 20px 0 0; }

@@ -229,7 +229,7 @@
       if (!this.turnos.length) return [crear("p", { clase: "ayuda", texto: r.sinJugadas })];
       const porLado = (fn) => LADOS.map((q) => { const s = fn(q); return s ? crear("div", {}, this.quien(q), " ", s) : null; });
       const cambio = (n) => (n ? crear("span", { clase: n > 0 ? "bien" : "mal", texto: conSigno(n) }) : crear("span", { clase: "guion", texto: "0" }));
-      const jugadas = (t, q) => [t.tierras[q] ? rellenar(r.tierras, { n: t.tierras[q] }) : "", t.lanza[q].length ? this.frases.nombres(t.lanza[q]) : ""].filter(Boolean).join(", ");
+      const jugadas = (t, q) => [t.tierras[q] ? rellenar(r.tierras, { n: t.tierras[q] }) : "", t.lanza[q].length ? this.frases.nombres(t.lanza[q]) : ""].filter(Boolean).join(this.frases.separador);
       const filas = this.turnos.map((t) => crear("tr", { clase: t.i <= this.i && this.i <= t.fin ? "actual" : "", datos: { i: t.i } },
         crear("td", {}, crear("button", { type: "button", clase: "rep-ir", datos: { i: t.i }, "aria-label": rellenar(r.turnoDe, { n: t.turno, w: this.mesa.nombreDe(t.activo) }) }, String(t.turno)), " ", this.quien(t.activo)),
         crear("td", {}, porLado((q) => jugadas(t, q))), crear("td", {}, t.ataca.length ? this.frases.nombres(t.ataca) : crear("span", { clase: "guion", texto: "—" })),
