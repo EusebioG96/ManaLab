@@ -236,7 +236,9 @@
 /* sin nada en la pila, la raya del centro sigue entera */
 .mesa-tapete .rf.tierras { --wf: var(--lw); }
 /* cada fila en su capa: al pasar de paso solo se vuelve a pintar la que cambia (con 80 cartas, el paso pintaba en el doble de tiempo) */
-.mesa-tapete .rf { will-change: transform; }
+.mesa-tapete .rf { will-change: transform; transform: translateZ(1px); }
+/* y cada plano un poco por encima del que lo contiene: al entrar en 3D, dos planos a la misma altura se disputan el ratón y el clic se perdía */
+.mesa-tapete .rf > .cp:hover { translate: 0 0 1px; }
 .mesa-tapete .rf > .cp + .cp { margin-left: min(var(--e2), calc((100% - var(--u, 1) * var(--wf)) / max(var(--n, 1) - 1, 1))); }
 .mesa-tapete .cp { transition: transform var(--mov); }
 /* la caja de la carta no se mueve: suben lo que lleva dentro (imagen e insignias), que no recibe el ratón. Así el clic y el :hover se
@@ -450,7 +452,6 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 
 /* ---------------- la página */
 .rep-pagina { padding-block: 8px 48px; }
-.rep-pagina .envoltura { max-width: 1480px; }
 .rep-pagina [hidden] { display: none !important; }
 .rep-zona { position: relative; display: grid; place-items: center; gap: 8px; min-height: 220px; padding: 28px 20px; text-align: center; cursor: pointer;
   border: 2px dashed var(--linea2); border-radius: 10px; background: var(--panel); color: var(--texto); font-size: 20px; line-height: 1.35; transition: border-color .15s, background .15s, min-height .15s; }

@@ -7,6 +7,21 @@
   const CON_SUJETO = new Set(["PlayLand", "CastSpell", "Discard"]);
   const SOLO_CARTA = new Set(["Countered", "Destroy", "SBA_Damage", "SBA_ZeroToughness", "Sacrifice", "Exile", "Mill"]);
 
+  // «a» seguido de «el rival»: el artículo se une a la preposición
+  const CONTRACCIONES = { es: [/ a $/, "el rival", " al ", "rival"], pt: [/ a $/, "o oponente", " ao ", "oponente"] };
+  function contraer(trozos, idioma) {
+    const regla = CONTRACCIONES[idioma];
+    if (!regla) return trozos;
+    const [preposicion, conArticulo, unida, sinArticulo] = regla;
+    trozos.forEach((t, k) => {
+      const siguiente = trozos[k + 1];
+      if (!siguiente || !preposicion.test(t.texto) || !siguiente.texto.startsWith(conArticulo)) return;
+      t.texto = t.texto.replace(preposicion, unida);
+      siguiente.texto = sinArticulo + siguiente.texto.slice(conArticulo.length);
+    });
+    return trozos;
+  }
+
   /* `idioma`: en | es | pt | ja */
   function crear(idioma) {
     const F = FRASES[idioma];
@@ -52,7 +67,7 @@
       if ((e.tipo === "CastSpell" || e.tipo === "habilidad") && e.objetivos && e.objetivos.length) {
         salida.push({ texto: " · ", fuerte: false }, ...trozosDe(F.apunta, { c: nombres(e.cartas), o: nombres(e.objetivos) }));
       }
-      return salida;
+      return contraer(salida, idioma);
     }
     return { trozos, texto: (e) => trozos(e).map((t) => t.texto).join(""), nombres, inicio: F.inicio, desconocida: F.desconocida };
   }

@@ -36,7 +36,8 @@ SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-contar/i
               "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
               "player-log/index.html", "es/player-log/index.html", "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
               "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
-              "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
+              "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html",
+              "replay/index.html", "es/repeticion/index.html", "pt/replay/index.html", "ja/replay/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
 ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告", "fr": "Publicité", "de": "Werbung", "it": "Pubblicità", "ko": "광고", "zh": "广告"}
 RUTA_LEARN = {"en": "/learn/", "es": "/es/aprender/", "pt": "/pt/aprender/", "ja": "/ja/learn/", "fr": "/learn/", "de": "/learn/", "it": "/learn/", "ko": "/learn/", "zh": "/learn/"}
 EXCLUIDOS = {".git", "docs", "plantillas", "tools", "node_modules"}

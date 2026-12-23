@@ -55,7 +55,8 @@
   class Imagenes {
     constructor(juego) {
       this.juego = juego;
-      this.estado = new Map();   // dirección -> "bien" | "mal"
+      this.estado = new Map();     // dirección -> "pedida" | "bien" | "mal"
+      this.esperan = new Map();    // dirección -> [funciones a las que avisar cuando se sepa]
       this.pedidas = 0;
       this.cola = [];
       this.reloj = 0;
@@ -69,13 +70,13 @@
     }
     /* Pone en `img` la imagen de la carta en cuanto se pueda; `alFallar()` si no hay ninguna */
     poner(img, carta, tamano, alFallar) {
-      const pendientes = this.direcciones(carta, tamano).filter((u) => this.estado.get(u) !== "mal");
+      const pendientes = this.direcciones(carta, tamano);
       const probar = () => {
-        const url = pendientes.shift();
-        if (!url) { alFallar(); return; }
-        img.onload = () => { this.estado.set(url, "bien"); img.classList.add("lista"); };
-        img.onerror = () => { this.estado.set(url, "mal"); probar(); };
-        if (this.estado.get(url) === "bien") { img.decoding = "sync"; img.src = url; } else this.encolar({ img, url, alFallar });
+        while (pendientes.length && this.estado.get(pendientes[0]) === "mal") pendientes.shift();
+        const url = pendientes[0];
+        if (!url) alFallar();
+        else if (this.estado.get(url) === "bien") { img.decoding = "sync"; img.src = url; img.classList.add("lista"); } else if (this.estado.get(url) === "pedida") this.esperan.get(url).push(probar);
+        else this.encolar({ img, url, probar });
       };
       probar();
     }
@@ -83,15 +84,32 @@
       this.cola.push(peticion);
       if (!this.reloj) this.reloj = setTimeout(() => this.siguiente(), 0);
     }
+    /* Pide la primera de la cola que siga haciendo falta y programa la siguiente */
     siguiente() {
       this.reloj = 0;
       let p = this.cola.shift();
-      while (p && !p.img.isConnected) p = this.cola.shift();   // su paso ya no está a la vista
+      while (p && (!p.img.isConnected || this.estado.has(p.url))) {   // su paso ya no está a la vista, o la ha pedido otra carta igual
+        if (p.img.isConnected) p.probar();
+        p = this.cola.shift();
+      }
       if (!p) return;
-      if (this.estado.get(p.url) === "bien") p.img.src = p.url;
-      else if (this.pedidas >= MAX_IMAGENES) p.alFallar();
-      else { this.pedidas++; p.img.src = p.url; }
-      this.reloj = setTimeout(() => this.siguiente(), this.estado.get(p.url) === "bien" ? 0 : ESPERA_ENTRE_IMAGENES_MS);
+      if (this.pedidas >= MAX_IMAGENES) this.resolver(p, "mal"); else this.pedir(p);
+      this.reloj = setTimeout(() => this.siguiente(), ESPERA_ENTRE_IMAGENES_MS);
+    }
+    pedir(p) {
+      this.pedidas++;
+      this.estado.set(p.url, "pedida");
+      this.esperan.set(p.url, []);
+      p.img.onload = () => { p.img.classList.add("lista"); this.resolver(p, "bien"); };
+      p.img.onerror = () => { this.resolver(p, "mal"); };
+      p.img.src = p.url;
+    }
+    resolver(p, estado) {
+      this.estado.set(p.url, estado);
+      const esperan = this.esperan.get(p.url) || [];
+      this.esperan.delete(p.url);
+      if (estado === "mal") p.probar();
+      for (const avisar of esperan) avisar();
     }
     parar() { clearTimeout(this.reloj); this.reloj = 0; this.cola = []; }
   }

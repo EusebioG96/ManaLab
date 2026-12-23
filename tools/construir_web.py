@@ -580,7 +580,7 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
         pagina = aplicar_datos_estructurados(pagina, relativa, raiz)   # ML-341: migas y vídeos en JSON-LD (después del vídeo de lanzamiento)
         pagina = aplicar_script_menu(aplicar_saltar_contenido(pagina))   # ML-412: «Saltar al contenido» y menu.js
         pagina = aplicar_utm_metafy(pagina)   # ML-374: al final, para cubrir los enlaces de todas las piezas
-        pagina = construir_repeticion.rematar(pagina, relativa, URL_ENLACE_CORREO)   # ML-553: la CSP lleva la huella de las hojas ya definitivas
+        pagina = construir_repeticion.rematar(pagina, relativa)   # ML-553: la CSP lleva la huella de las hojas ya definitivas
         datos = pagina.replace(MARCA_VERSION, version).encode("utf-8")
         salida = destino / relativa
         if salida.is_file() and salida.read_bytes() == datos:

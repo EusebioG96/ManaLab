@@ -248,19 +248,19 @@ def _sin_estilos_en_linea(pagina: str) -> str:
     return pagina.replace("</head>", f"<style>{reglas}</style>\n</head>", 1) if reglas else pagina
 
 
-def politica(pagina: str, url_correo: str) -> str:
+def politica(pagina: str) -> str:
     """La política de seguridad de una página ya montada: solo guiones propios (ninguno en línea), hojas propias o con la huella de las que
-    lleva el HTML, imágenes propias, de Scryfall y del contador, y conexiones con la web y con el envío del enlace por correo.
+    lleva el HTML, imágenes propias, de Scryfall y del contador, y conexiones solo con la propia web.
     Con Trusted Types, además, ningún guion puede escribir HTML a partir de un texto (donde el navegador lo admite)."""
     huellas = " ".join(dict.fromkeys(_huella(hoja) for hoja in _HOJA.findall(pagina)))
     return "; ".join([
         "default-src 'none'", "script-src 'self'", f"style-src 'self' {huellas}", "font-src 'self'",
         "img-src 'self' https://api.scryfall.com https://cards.scryfall.io https://manalab.goatcounter.com",
-        f"connect-src 'self' {url_correo}".rstrip(), "base-uri 'none'", "form-action 'none'",
+        "connect-src 'self'", "base-uri 'none'", "form-action 'none'",
         "require-trusted-types-for 'script'", "trusted-types 'none'"])
 
 
-def rematar(pagina: str, relativa: Path, url_correo: str) -> str:
+def rematar(pagina: str, relativa: Path) -> str:
     """Lo último que se hace con una página de la familia; las demás quedan igual. En las de ejemplo, los enlaces de idioma de la cabecera
     llevan al mismo ejemplo; y en todas se escribe la CSP, que depende del HTML definitivo."""
     slug = slug_de(relativa)
@@ -270,7 +270,7 @@ def rematar(pagina: str, relativa: Path, url_correo: str) -> str:
         for ruta in RUTAS.values():
             pagina = pagina.replace(f'class="idioma" href="{ruta}"', f'class="idioma" href="{ruta}{slug}/"')
     pagina = _sin_estilos_en_linea(pagina)
-    return pagina.replace(MARCA_CSP, f'<meta content="{politica(pagina, url_correo)}" http-equiv="Content-Security-Policy"/>', 1)
+    return pagina.replace(MARCA_CSP, f'<meta content="{politica(pagina)}" http-equiv="Content-Security-Policy"/>', 1)
 
 
 def actualizar_sitemap(texto: str, raiz: Path) -> str:
