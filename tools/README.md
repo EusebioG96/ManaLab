@@ -61,6 +61,16 @@ Cada botón de descarga envía un evento propio: `<tipo>-<página>-<idioma>[-<po
 se escribe el nombre: se pone `{{EVENTO:descarga}}` o `{{EVENTO:descarga:hero}}` (con posición si la página tiene varios botones) y
 `construir_web.py` lo completa con la página y el idioma de la ruta. `tools/test_eventos_descarga.py` vigila el patrón y que no se repita ningún nombre.
 
+### Páginas para los alumnos de un coach (ML-555)
+
+`/c/<id>/` es la página que un coach manda a sus alumnos antes de la primera clase. Las tres salen de `plantillas/coach/coach.tpl` y de la lista
+`COACHES` de `tools/construir_coaches.py` (no tienen `.pagina`). Para añadir un coach: una línea en `COACHES` con su id (solo minúsculas y cifras),
+nombre e idioma, `python3 tools/construir_web.py` y commit del `.html` nuevo. Si su idioma no está en `TEXTOS`, hay que escribir también los textos.
+
+Llevan `noindex`, no van en el sitemap, no tienen anuncio y ninguna página las enlaza. Sin logo ni foto del coach hasta que él dé su OK. Eventos, sin
+idioma: `descarga-coach-<id>`, `descarga-movil-coach-<id>`, `compartir-movil-coach-<id>` y `descarga-repetida-coach-<id>`; `origen.js` les añade el
+origen como a los demás (p. ej. `descarga-coach-palhares-ref-metafy`). Lo vigila `tools/test_paginas_coach.py`.
+
 ### Aviso tras pulsar «Descargar» (ML-503)
 
 En ordenador, el primer clic en un botón de descarga (`a[data-descarga][data-goatcounter-click]`, sin la caja de teléfono) baja el ZIP y cuenta
