@@ -11,7 +11,12 @@ Páginas: la lista sale de https://manalab.es/sitemap.xml (las nuevas entran sol
 local y de RUTAS_PRINCIPALES). GoatCounter responde 404 con {"count": "0"} a una ruta sin visitas: eso es «0 visitas», no
 un fallo. Aparte se comprueba que cada página del sitemap responde (siguiendo redirecciones: 3xx no es 404).
 Eventos: el contador público solo cuenta por RUTA del evento (data-goatcounter-click / g.count({path})), no por título.
-Se leen las rutas conocidas y, por si algún día la ruta lleva el idioma, la rejilla prefijo-idioma; se agrupan por prefijo.
+Se leen las rutas conocidas y la rejilla prefijo-idioma; se agrupan por prefijo, sin lista fija (GRUPOS_EVENTOS), y por origen
+(-ref-<clase> o -utm-<campaña>, que añade origen.js). Las rutas CON origen no se pueden pedir: el contador público no las lista
+(la API que las lista, /api/v0/stats/hits, responde 401 sin token). Si algún día llegan en la foto, el agrupado ya las cuenta.
+Descargas: ZIP, PDF y .sha256 van por separado. Descargas nuevas estimadas = ZIP de la semana - .sha256 de la semana (la app baja el ZIP y
+su .sha256 al actualizarse; la web, solo el ZIP).
+El repositorio y historico.json son públicos: aquí no entra ninguna clave ni cifra de usuarios de la app.
 Todo es de solo lectura (GET/HEAD); no toca la web publicada.
 
 Uso:  python tools/metricas_semanales.py --historico RUTA.json [--sin-guardar] [--fuente auto|http|gh]
@@ -74,6 +79,17 @@ EVENTOS_PREFIJOS = ["descarga-portada", "descarga-aviso", "descarga-mtgo", "desc
                     "descarga-repetida-portada"]
 EVENTOS_IDIOMAS = ("en", "es", "pt", "ja")
 
+
+# Origen al final del nombre (origen.js): «descarga-portada-es-hero-ref-chatgpt», «correo-movil-portada-ja-utm-lanzamiento»
+RE_ORIGEN = re.compile(r"-((?:utm-[a-z0-9_]+)|(?:ref-[a-z]+))$")
+SIN_ORIGEN = "sin origen"
+# Grupos de eventos: (nombre, prefijos que entran, prefijos que no). Por prefijo: una página o un botón nuevo entra solo.
+GRUPOS_EVENTOS = [
+    ("descarga_clics", ("descarga-",), ("descarga-repetida-",)),
+    ("descarga_repetida", ("descarga-repetida-",), ()),          # quien ya descargó pulsa «Descargar de nuevo» (ML-503): no son descargas nuevas
+    ("descarga_movil", ("descarga-movil-",), ()),                # dato aparte: ya está dentro de descarga_clics
+    ("caja_movil", ("compartir-movil-", "correo-movil-"), ()),   # la caja del teléfono: compartir el enlace o mandarlo por correo
+]
 
 RE_EVENTO_HTML = re.compile(r'(?:data-goatcounter-click|data-titulo)="((?:descarga|compartir-movil)[a-z0-9-]*)"')
 
@@ -213,13 +229,52 @@ def leer_eventos(nombres=None, base=GOATCOUNTER):
     return leer_visitas(nombres or eventos_candidatos(), base)
 
 
+def separar_origen(nombre):
+    """(nombre sin el origen, origen): «descarga-portada-es-ref-x» -> («descarga-portada-es», «ref-x»); sin origen, SIN_ORIGEN."""
+    m = RE_ORIGEN.search(nombre)
+    return (nombre[:m.start()], m.group(1)) if m else (nombre, SIN_ORIGEN)
+
+
+def prefijo_e_idioma(nombre):
+    """(prefijo, idioma|None) de un nombre de evento, sin su origen ni la posición del botón."""
+    base, _ = separar_origen(nombre)
+    m = RE_IDIOMA.match(base)
+    return (m.group(1), m.group(2)) if m else (base, None)
+
+
+def resumir_grupos(eventos):
+    """{grupo: {"total": n, "origenes": {origen: n}}} de GRUPOS_EVENTOS a partir de {nombre: n}. Un evento puede estar en dos grupos
+    (descarga_movil es una parte de descarga_clics). Los orígenes a cero no salen."""
+    grupos = {nombre: {"total": 0, "origenes": {}} for nombre, _, _ in GRUPOS_EVENTOS}
+    for evento, n in (eventos or {}).items():
+        origen = separar_origen(evento)[1]
+        for nombre, entran, no_entran in GRUPOS_EVENTOS:
+            if n and evento.startswith(entran) and not (no_entran and evento.startswith(no_entran)):
+                g = grupos[nombre]
+                g["total"] += n
+                g["origenes"][origen] = g["origenes"].get(origen, 0) + n
+    return grupos
+
+
+def lineas_grupos(eventos, diferencias, periodo):
+    """Las líneas del resumen con los grupos que tienen algo: total, lo nuevo de la semana y el desglose por origen, de más a menos."""
+    lineas, nuevos = [], resumir_grupos(diferencias) if diferencias else None
+    for nombre, g in resumir_grupos(eventos).items():
+        if not g["total"]:
+            continue
+        dif = f" (+{nuevos[nombre]['total']} {periodo})" if nuevos else ""
+        parte = " (incluido en descarga_clics)" if nombre == "descarga_movil" else ""
+        origenes = ", ".join(f"{o} {n}" for o, n in sorted(g["origenes"].items(), key=lambda x: (-x[1], x[0])))
+        lineas.append(f"- {nombre}: **{g['total']}**{dif}{parte} [{origenes}]")
+    return lineas
+
+
 def agrupar_eventos(eventos):
     """{prefijo: {"total": n, "idiomas": {idioma: n}}} a partir de {nombre: n}. «descarga-mtgo-es» -> prefijo
-    «descarga-mtgo», idioma «es»; un nombre sin idioma (p. ej. «descarga») es su propio prefijo, sin desglose."""
+    «descarga-mtgo», idioma «es»; un nombre sin idioma (p. ej. «descarga») es su propio prefijo, sin desglose. El origen no cuenta."""
     grupos = {}
     for nombre, n in (eventos or {}).items():
-        m = RE_IDIOMA.match(nombre)
-        pref, idioma = (m.group(1), m.group(2)) if m else (nombre, None)
+        pref, idioma = prefijo_e_idioma(nombre)
         g = grupos.setdefault(pref, {"total": 0, "idiomas": {}})
         g["total"] += n
         if idioma:
@@ -252,23 +307,31 @@ def foto(releases, hoy=None, visitas=None, eventos=None):
 
 def clasificar(nombre):
     """zip_version = ManaLab-X.Y.Z-portable.zip (lo que bajan el botón de la web Y la app al actualizar);
-    zip_estable = ManaLab-portable.zip; sha256 = suma de verificación (la app la baja en cada actualización); otro."""
+    zip_estable = ManaLab-portable.zip; sha256 = suma de verificación (la app la baja en cada actualización); pdf = el manual; otro."""
     if RE_ZIP_VERSION.match(nombre):
         return "zip_version"
     if nombre == "ManaLab-portable.zip":
         return "zip_estable"
     if nombre.endswith(".sha256"):
         return "sha256"
+    if nombre.endswith(".pdf"):
+        return "pdf"
     return "otro"
 
 
 def totales(f):
-    t = {"zip_version": 0, "zip_estable": 0, "sha256": 0, "otro": 0}
+    """Descargas de la foto (o de una diferencia) por clase de archivo; "descargas" son solo los ZIP."""
+    t = {"zip_version": 0, "zip_estable": 0, "sha256": 0, "pdf": 0, "otro": 0}
     for assets in f["versiones"].values():
         for nombre, n in assets.items():
             t[clasificar(nombre)] += n
-    t["descargas"] = t["zip_version"] + t["zip_estable"] + t["otro"]  # sin los .sha256
+    t["descargas"] = t["zip_version"] + t["zip_estable"]
     return t
+
+
+def descargas_nuevas(t):
+    """Estimación de descargas de gente nueva en unos `totales` de la semana: ZIP menos .sha256, nunca por debajo de 0."""
+    return max(0, t["descargas"] - t["sha256"])
 
 
 def diferencia(actual, previa):
@@ -328,7 +391,10 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
     t = totales(actual)
     L = [f"# ManaLab: métricas a {actual['fecha']}", "", "## Descargas (GitHub, acumulado)",
          f"- Total ZIP: **{t['descargas']}** (ZIP con versión {t['zip_version']}, ZIP estable {t['zip_estable']})",
-         f"- Archivos .sha256: {t['sha256']} (indicio APROXIMADO de actualizaciones desde la app: puede incluir comprobaciones manuales y descargas repetidas)"]
+         f"- Archivos .sha256: {t['sha256']} (indicio APROXIMADO de actualizaciones desde la app: puede incluir comprobaciones manuales y descargas repetidas)",
+         f"- PDF (manual): {t['pdf']}"]
+    if t["otro"]:
+        L.append(f"- Otros archivos: {t['otro']}")
     tags = sorted(actual["versiones"], key=lambda k: [int(x) for x in re.findall(r"\d+", k)])
     if tags:
         ult = tags[-1]
@@ -342,7 +408,9 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
         nota = "" if dias == DIAS_SEMANA else f" (la foto anterior es de hace {dias} días, no 7)"
         L += ["", f"## Desde {previa['fecha']}{nota}",
               f"- ZIP nuevos: **{td['descargas']}** (con versión {td['zip_version']}, estable {td['zip_estable']})",
-              f"- .sha256 nuevos: {td['sha256']}"]
+              f"- .sha256 nuevos: {td['sha256']}",
+              f"- PDF nuevos: {td['pdf']}",
+              f"- Descargas nuevas estimadas: **{descargas_nuevas(td)}** (ZIP menos .sha256: quita las actualizaciones desde la app)"]
         nuevas = [tag for tag in actual["versiones"] if tag not in previa["versiones"]]
         if nuevas:
             L.append("- Versiones nuevas: " + ", ".join(nuevas))
@@ -376,7 +444,7 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
             L.append("- Eventos: sin datos" + (f" [{ev_motivo}]" if ev_motivo else ""))
         else:
             de = diferencia_visitas(actual, previa, "eventos")
-            nuevos = lambda k: f" (+{de[k]} {periodo})" if de and k in de else ""
+            L += lineas_grupos(ev, de, periodo)
             hay = False
             for pref, g in sorted(agrupar_eventos(ev).items()):
                 if not g["total"]:
@@ -386,7 +454,7 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
                 dif = ""
                 if de:
                     # diferencia del grupo = suma de las diferencias de sus miembros
-                    miembros = [k for k in de if (RE_IDIOMA.match(k).group(1) if RE_IDIOMA.match(k) else k) == pref]
+                    miembros = [k for k in de if prefijo_e_idioma(k)[0] == pref]
                     dif = f" (+{sum(de[k] for k in miembros)} {periodo})"
                 repeticion = " (repeticiones: no son descargas nuevas)" if pref.startswith("descarga-repetida") else ""
                 L.append(f"- {pref}: **{g['total']}**{dif}{repeticion}" + (f" [{idiomas}]" if idiomas else ""))
@@ -394,8 +462,8 @@ def resumen_markdown(actual, previa, dias, visitas=None, eventos=None, paginas=N
                 L.append("- Sin eventos registrados todavía.")
             if ev_motivo:
                 L.append(f"- Aviso: faltan eventos ({ev_motivo})")
-            L.append("- Nota: el contador público solo cuenta por ruta del evento; los títulos con idioma (descarga-mtgo-es...) "
-                     "no se pueden leer sin token, así que el desglose por idioma solo aparece si la ruta del evento lleva el idioma.")
+            L.append("- Nota: los clics de descarga de la web llevan el origen en el nombre (-ref-... o -utm-...) y GoatCounter no deja listar esos nombres "
+                     "sin token: los grupos y su desglose por origen solo salen si la foto los trae. No son «cero clics».")
     if paginas is not None:
         L += ["", "## Páginas del sitemap (¿responden?)"]
         malas = [p for p in paginas if p["estado"] in ("no_encontrada", "error")]
