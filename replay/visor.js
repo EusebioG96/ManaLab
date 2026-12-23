@@ -33,6 +33,7 @@
       this.montarMarco();
       this.escuchar();
       this.pintar();
+      this.despejarNumeros();
     }
 
     /* ---------------- textos de un paso */
@@ -149,6 +150,15 @@
         : [crear("div", { clase: "rep-paso" }, this.mesa.turno(p, this.titulo(p), fase))];
       const extra = this.extra(p);
       return [...centro, extra.length ? crear("div", { clase: "rep-extra" }, extra) : null, crear("div", { clase: "rep-lateral" }, this.cambios(p), this.quePaso(p))].filter(Boolean);
+    }
+    /* Oculta los números de turno que se montarían sobre el anterior */
+    despejarNumeros() {
+      let fin = -Infinity;
+      for (const n of this.linea.querySelectorAll(".rl-num")) {
+        const caja = n.getBoundingClientRect(), cabe = caja.left >= fin + 2;
+        n.classList.toggle("oculto", !cabe);
+        if (cabe) fin = caja.right;
+      }
     }
     /* El ancho de las filas, para que el estilo sepa qué insignias caben en una carta solapada */
     medirFilas() {
@@ -281,7 +291,7 @@
       donde.addEventListener("pointerover", (e) => { const el = e.pointerType === "mouse" && cartaDe(e); if (el) this.ampliada.abrirPronto(this.cartas.porElemento.get(el), el); });
       donde.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && cartaDe(e)) this.ampliada.cerrar(false); });
       document.addEventListener("keydown", (e) => this.alTeclear(e), { signal });
-      window.addEventListener("resize", () => this.medirFilas(), { signal });
+      window.addEventListener("resize", () => { this.medirFilas(); this.despejarNumeros(); }, { signal });
     }
     alPulsar(donde) {
       const vista = donde.closest("[data-vista]"), zona = donde.closest("[data-zona]"), paso = donde.closest("[data-i]"), carta = donde.closest(".cp, .rcb");

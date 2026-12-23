@@ -71,7 +71,8 @@
 .mlrep .gemas { display: inline-flex; align-items: center; flex: none; vertical-align: middle; margin-right: var(--e1); line-height: 0; }
 .mlrep .gema { width: 16px; height: 16px; display: block; flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg); background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
 .mlrep .gema + .gema { margin-left: -4px; }
-.mlrep .gema.grande { width: 28px; height: 28px; }
+.mlrep .gema.grande { width: 22px; height: 22px; }
+.mlrep .gema.grande + .gema.grande { margin-left: -6px; }
 .mlrep .gema-W { background-image: url(simbolos/W.svg); }
 .mlrep .gema-U { background-image: url(simbolos/U.svg); }
 .mlrep .gema-B { background-image: url(simbolos/B.svg); }
@@ -450,7 +451,17 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 /* en el resumen no hay mesa: el turno vuelve a verse entre las flechas */
 .rep-rejilla:not(.en-resumen) .rep-tit-turno { display: none; }
 
+/* en el teléfono, el nombre de cada jugador va en su propia línea: al lado de la vida no cabe entero */
+@container rep (max-width: 520px) {
+  .rj-linea { flex-wrap: wrap; gap: 2px var(--e2); }
+  .rj-nom { flex: 1 0 100%; order: -1; }
+  .rj.yo .rj-nom { text-align: right; }
+  .rj-vida b { font-size: 36px; }
+}
+.rl-num.oculto { visibility: hidden; }
+
 /* ---------------- la página */
+.portada.solo .envoltura { max-width: var(--ancho); }   /* el título, alineado con la zona del archivo */
 .rep-pagina { padding-block: 8px 48px; }
 .rep-pagina [hidden] { display: none !important; }
 .rep-zona { position: relative; display: grid; place-items: center; gap: 8px; min-height: 220px; padding: 28px 20px; text-align: center; cursor: pointer;
