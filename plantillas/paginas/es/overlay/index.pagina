@@ -101,7 +101,7 @@
 <div class="mtgo-caja sola"><ul>
 <li>El overlay muestra las cartas que te quedan en el mazo y las que ha enseñado el rival, sobre Magic Online.</li>
 <li>Cuando el registro trae líneas de la mesa, ManaLab deduce tu mano y tu biblioteca y enseña sus probabilidades. Cuando no trae ninguna, el overlay enseña menos: solo la lista del mazo, con las copias que quedan y las totales, sin mano, sin número de cartas en la biblioteca y sin probabilidad de robo. Nunca enseña números inventados.</li>
-<li>Magic Online no envía a tiempo tu lista tras el banquillo, así que ManaLab te pide confirmar tus cambios entre partidas con un clic. Hasta que lo hagas, el overlay muestra «Lista sin confirmar» y las probabilidades de robar cada carta son aproximadas (llevan ≈).</li>
+<li>En Construido, el overlay usa tu lista exacta de cada partida, también en la 2 y la 3: ManaLab la lee en el registro antes de que veas la mano. Solo te pregunta por tus cambios entre partidas si no puede leerla. En Draft y Sellado te sigue preguntando, porque el registro puede no enseñar las tierras básicas que cambias. Hasta que respondas, el overlay muestra «Lista sin confirmar» y las probabilidades de robar cada carta son aproximadas (llevan ≈).</li>
 </ul>
 <p><a href="/es/magic-online/">ManaLab para Magic Online: qué guarda y cómo funciona →</a></p></div>
 </div>
