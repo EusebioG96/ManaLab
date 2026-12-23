@@ -48,6 +48,10 @@ class TestWebGeneradaDesdePlantillas(unittest.TestCase):
                 if (RAIZ / _lanz).is_file():
                     (copia / _lanz).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy(RAIZ / _lanz, copia / _lanz)
+            for ejemplo in construir_web.construir_repeticion.leer_ejemplos(RAIZ):   # las partidas de ejemplo se comprueban al generar (ML-553)
+                for clave in ("archivo", "imagen"):
+                    (copia / ejemplo[clave]).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(RAIZ / ejemplo[clave], copia / ejemplo[clave])
             plantilla = copia / construir_web.CARPETA_PLANTILLAS / (PIE_ES + ".tpl")
             texto = plantilla.read_text(encoding="utf-8")
             self.assertIn(ENLACE_PRIVACIDAD, texto)

@@ -22,7 +22,7 @@ import construir_web  # noqa: E402
 RAIZ = construir_web.RAIZ
 NO_PUBLICADO = {".git", "plantillas", "docs", "tools"}  # lo publicado es el HTML generado, no sus fuentes
 TIPOS = ("descarga", "descarga-movil", "compartir-movil", "descarga-repetida")   # ML-503: «Descargar de nuevo» del aviso
-PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history", "obs", "repeticion")
+PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history", "obs", "repeticion", "repeticion(?:-[a-z0-9]+)+")
 IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
 POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "ia", "final", "arriba", "abajo")
 PATRON = re.compile(
