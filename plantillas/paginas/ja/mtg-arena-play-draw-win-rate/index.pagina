@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>MTGアリーナの先攻・後攻別勝率｜確認と記録の方法</title>
+<meta content="MTGアリーナには先攻・後攻別の勝率が表示されません。先攻・後攻の決まり方、自分の勝率を記録する方法、差が大きいときに見直すポイントをまとめました。" name="description"/>
+<link href="https://manalab.es/ja/mtg-arena-play-draw-win-rate/" rel="canonical"/>
+<link href="https://manalab.es/mtg-arena-play-draw-win-rate/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-arena-play-draw-win-rate/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/mtg-arena-play-draw-win-rate/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="MTGアリーナの先攻・後攻別勝率｜確認と記録の方法" property="og:title"/>
+<meta content="MTGアリーナには先攻・後攻別の勝率が表示されません。先攻・後攻の決まり方、自分の勝率を記録する方法、差が大きいときに見直すポイントをまとめました。" property="og:description"/>
+<meta content="https://manalab.es/ja/mtg-arena-play-draw-win-rate/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="MTGアリーナの先攻・後攻別勝率｜確認と記録の方法" name="twitter:title"/>
+<meta content="MTGアリーナには先攻・後攻別の勝率が表示されません。先攻・後攻の決まり方、自分の勝率を記録する方法、差が大きいときに見直すポイントをまとめました。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/ja/mtg-arena-play-draw-win-rate/#article", "headline": "MTGアリーナで先攻・後攻別の勝率を確認する方法", "description": "MTGアリーナには先攻・後攻別の勝率が表示されません。先攻・後攻の決まり方、自分の勝率を記録する方法、差が大きいときに見直すポイントをまとめました。", "inLanguage": "ja", "mainEntityOfPage": "https://manalab.es/ja/mtg-arena-play-draw-win-rate/", "datePublished": "{{FECHA_GUIAS_CONSEJOS}}", "dateModified": "{{FECHA_GUIAS_CONSEJOS}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "アリーナで先攻を選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "BO3で、前のゲームに負けたときだけ選べます。"}}, {"@type": "Question", "name": "ゲームが終わったあと、先攻・後攻を確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ゲームが終わると、どちらが先攻だったかを確認できる画面はありません。"}}, {"@type": "Question", "name": "Magic Onlineでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Magic Onlineは各ゲームのログに先攻・後攻を書き出すので、そのファイルを読むトラッカーなら同じように勝率を出せます。"}}, {"@type": "Question", "name": "どのデッキでも差は同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。先攻への依存度はデッキによって大きく違います。だからこそ、デッキ別に見ないと意味がありません。"}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=i}}</style></head>
+<body>
+{{> cabecera_ja_interior 1=g4}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">MTGアリーナ · 先攻・後攻</div>
+<h1>MTGアリーナで先攻・後攻別の勝率を確認する方法</h1>
+<p class="sub">MTGアリーナには、先攻・後攻別の勝率は表示されません。各ゲームの開始時にどちらが先攻かは表示されますが、集計はされません。自分の先攻・後攻別の勝率を知るには、1ゲームごとに記録する必要があります。アリーナのログを読むトラッカーを使うか、表計算ソフトに記録するかです。先攻・後攻それぞれ50ゲームほどたまると、その差からデッキやキープ判断の傾向が見えてきます。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="decide">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">決まり方</div>
+<h2>アリーナで先攻・後攻が決まる仕組み</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>BO1：</b>ランダムに決まります。</li><li><b>BO3：</b>1ゲーム目はランダムです。2ゲーム目以降は、前のゲームで負けたプレイヤーが選びます。</li></ul>
+<p>そのため、BO3では先攻と後攻がちょうど半分ずつにはなりません。1ゲーム目を多く勝つほど、2ゲーム目で後攻になることが増えます。</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="registrar">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">記録する方法</div>
+<h2>先攻・後攻別の勝率を出す3つの方法</h2>
+</div>
+<div class="mtgo-caja sola">
+<p><b>1. トラッカーを使う。</b>プレイ中にログを読み、各ゲームでどちらが先攻だったかを保存します。どれも オプション › アカウント の「詳細ログ（プラグインサポート）」をオンにする必要があります。使っているトラッカーが先攻・後攻別の勝率を表示するか、デッキ別・マッチアップ別に見られるかを確認しましょう。</p>
+<p><b>2. 表計算ソフトに記録する。</b>マッチ単位ではなく、1ゲーム1行で書きます。デッキ、相手のデッキ、先攻か後攻か、結果。BO3なら1マッチで最大3行です。</p>
+<p><b>3. 直近2回のセッションを取り込む。</b>詳細ログがすでにオンだった場合、ManaLab など一部のトラッカーは Player.log と Player-prev.log を取り込めるので、ゼロから始めずに済みます。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="leer">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">数字の読み方</div>
+<h2>数字が示すこと</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>先攻のほうが少し勝てるのは普通です。</b>ほとんどのフォーマットで先攻は有利です。</li><li><b>マッチではなくゲームで数えましょう。</b>先攻・後攻はゲームごとに決まります。</li><li><b>まず試合数を確認しましょう。</b>先攻・後攻それぞれ50ゲームでも、勝率には約14ポイントの誤差があります。30ゲームでの10ポイント差は、ほぼ偶然です。<a href="/ja/mtg-win-rate-sample-size/">必要な試合数の目安 →</a></li><li><b>大きな差が続く場合</b>、原因はたいてい次の3つのどれかです。先攻でしか機能しない手札を後攻でもキープしている。1ターン先に動くことを前提にしたマナカーブになっている。後攻のときにサイドボードプランを変えていない。</li><li><b>差が小さい場合</b>、問題はダイスロールではありません。マッチアップ別の勝率を見ましょう。</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="preguntas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">FAQ</div><h2>よくある質問</h2></div>
+<div class="preguntas">
+<details open><summary>アリーナで先攻を選べますか？</summary>
+<p>BO3で、前のゲームに負けたときだけ選べます。</p></details>
+<details open><summary>ゲームが終わったあと、先攻・後攻を確認できますか？</summary>
+<p>いいえ。ゲームが終わると、どちらが先攻だったかを確認できる画面はありません。</p></details>
+<details open><summary>Magic Onlineでも使えますか？</summary>
+<p>はい。Magic Onlineは各ゲームのログに先攻・後攻を書き出すので、そのファイルを読むトラッカーなら同じように勝率を出せます。</p></details>
+<details open><summary>どのデッキでも差は同じですか？</summary>
+<p>いいえ。先攻への依存度はデッキによって大きく違います。だからこそ、デッキ別に見ないと意味がありません。</p></details>
+</div>
+<p class="actualizado">更新日 {{FECHA_GUIAS_CONSEJOS:texto}} · ManaLab</p>
+</div>
+</section>
+<section class="seccion" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">次のステップ</div>
+<h2>ManaLabで先攻・後攻別の勝率を見る</h2>
+<p>ManaLabはMTGアリーナとMagic Onlineの全ゲームで先攻・後攻を保存し、先攻時と後攻時の勝率を、デッキ別・マッチアップ別に、その勝敗数と一緒に表示します。</p>
+<p>アプリは無料。有料はAI分析のみです。</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
+<p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/mtg-arena-play-draw-win-rate/" type="button"><span>リンクを自分に送る</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Windows 10 / 11。ZIPを展開して、ManaLab.exeを開きます。インストールは不要です。</p>
+<p class="nota-smartscreen" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
+<p class="nota-smartscreen"><a href="/ja/safety/">安全ですか？ご自身で確認できます→</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_ja_learn}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>

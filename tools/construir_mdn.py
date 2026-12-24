@@ -26,6 +26,7 @@ PAGINAS_SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-
                        "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
                        "player-log/index.html", "es/player-log/index.html",
                        "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
+                       "mtg-arena-play-draw-win-rate/index.html", "ja/mtg-arena-play-draw-win-rate/index.html", "mtg-win-rate-sample-size/index.html", "ja/mtg-win-rate-sample-size/index.html",
                        "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
                        "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
 PREFIJO_SIN_ANUNCIO = "guia/"

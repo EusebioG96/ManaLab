@@ -87,7 +87,7 @@
 <h2>What&#x27;s worth checking in Magic Online</h2>
 </div>
 <div class="mtgo-caja sola">
-<ul><li><b>Win rate by matchup in leagues and in Challenges separately.</b> The fields are different.</li><li><b>Your sideboarding.</b> Note what you brought in for each matchup and whether games 2 and 3 went better than game 1.</li><li><b>Play vs draw</b>, split by format.</li></ul>
+<ul><li><b>Win rate by matchup in leagues and in Challenges separately.</b> The fields are different.</li><li><b>Your sideboarding.</b> Note what you brought in for each matchup and whether games 2 and 3 went better than game 1.</li><li><b><a href="/mtg-arena-play-draw-win-rate/">Play vs draw</a></b>, split by format.</li></ul>
 </div>
 </div>
 </section>
