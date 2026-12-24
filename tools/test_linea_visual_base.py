@@ -71,6 +71,8 @@ class TestMenuDeTelefono(unittest.TestCase):
         paginas = list(paginas_con_cabecera())
         self.assertGreaterEqual(len(paginas), 18)
         for ruta, t in paginas:
+            if str(ruta).startswith("c/"):
+                continue   # ML-555: las páginas de los coaches solo llevan la marca, sin secciones ni menú
             cab = t[t.index('<header class="cab">'):t.index("</header>")]
             with self.subTest(ruta):
                 self.assertLess(cab.index('class="boton prim'), cab.index('<details class="menu">'))
