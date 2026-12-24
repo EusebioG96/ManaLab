@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ML-379 (E1, E2, E4): origen en el nombre de los eventos de descarga, enlace por correo en la primera pantalla del móvil y /no-contar/.
+"""ML-379 (E1, E2, E4) y ML-551 (clases nuevas): origen en el nombre de los eventos de descarga, enlace por correo en la primera pantalla del móvil y /no-contar/.
 
-E1: ``origen.js`` añade ``-utm-<campaña>`` (utm_campaign, o utm_source si no hay) o ``-ref-<clase>`` (x, google, metafy, instagram, directo, otro,
-según document.referrer) a los eventos ``descarga-*``, ``correo-movil-*`` y ``compartir-movil-*``; el origen se fija con la primera página
+E1: ``origen.js`` añade ``-utm-<campaña>`` (utm_campaign, o utm_source si no hay) o ``-ref-<clase>`` (x, google, metafy, instagram, chatgpt, ia, bing,
+buscador, youtube, twitch, reddit, note, mtgwiki, fandom, directo, otro, según document.referrer) a los eventos ``descarga-*``, ``correo-movil-*`` y ``compartir-movil-*``; el origen se fija con la primera página
 vista de la visita (sessionStorage) y se normaliza a [a-z0-9_]. E2: a 375x812 y 390x844 el campo de correo y su botón se ven enteros en
 la primera pantalla de las cuatro portadas, justo tras el título y antes de la frase y del botón de descarga. E4: ``/no-contar/`` pone o quita
 ``skipgc`` en localStorage, no se enlaza ni está en el sitemap, no carga GoatCounter, y el código propio no cuenta con la marca puesta.
@@ -17,6 +17,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_web  # noqa: E402
@@ -31,6 +32,39 @@ RAIZ = construir_web.RAIZ
 PORTADAS = {"en": "index.html", "es": "es/index.html", "pt": "pt/index.html", "ja": "ja/index.html"}
 TAMANOS = ((375, 812), (390, 844))
 CORREO_URL = construir_web.URL_ENLACE_CORREO
+# ML-551: un caso por dominio de origen.js. El primero de cada clase es el que además se prueba con un clic de verdad.
+CLASES = {
+    "x": ["https://t.co/abc", "https://x.com/", "https://twitter.com/manalab", "android-app://com.twitter.android/"],
+    "google": ["https://www.google.com/", "https://www.google.es/search?q=a", "https://www.google.co.jp/", "https://news.google.com/",
+               "android-app://com.google.android.googlequicksearchbox/"],
+    "metafy": ["https://metafy.gg/@manalab"],
+    "instagram": ["https://l.instagram.com/?u=1", "https://www.instagram.com/", "android-app://com.instagram.android/"],
+    "chatgpt": ["https://chatgpt.com/", "https://chat.openai.com/", "android-app://com.openai.chatgpt/"],
+    "ia": ["https://gemini.google.com/", "https://www.perplexity.ai/", "https://perplexity.ai/", "https://copilot.microsoft.com/",
+           "https://m365.copilot.cloud.microsoft/", "https://copilot.cloud.microsoft/", "https://edgeservices.bing.com/", "https://claude.ai/",
+           "android-app://ai.perplexity.app.android/", "android-app://com.google.android.apps.bard/", "android-app://com.microsoft.copilot/",
+           "android-app://com.anthropic.claude/"],
+    "bing": ["https://www.bing.com/", "https://cn.bing.com/", "https://bing.com/", "android-app://com.microsoft.bing/"],
+    "buscador": ["https://duckduckgo.com/", "https://search.yahoo.com/", "https://es.search.yahoo.com/", "https://r.search.yahoo.com/",
+                 "https://search.yahoo.co.jp/", "https://search.brave.com/", "https://www.ecosia.org/", "https://www.startpage.com/",
+                 "https://www.qwant.com/", "https://kagi.com/", "https://www.baidu.com/", "https://ya.ru/", "https://yandex.ru/", "https://yandex.com/",
+                 "https://yandex.com.tr/", "https://yandex.kz/", "https://yandex.by/", "https://search.naver.com/", "https://m.search.naver.com/",
+                 "https://search.daum.net/", "https://search.goo.ne.jp/", "https://search.biglobe.ne.jp/", "https://search.nifty.com/",
+                 "https://search.auone.jp/", "https://websearch.rakuten.co.jp/", "https://search.seznam.cz/", "https://search.aol.com/",
+                 "android-app://com.duckduckgo.mobile.android/", "android-app://jp.co.yahoo.android.yjtop/"],
+    "youtube": ["https://www.youtube.com/", "https://m.youtube.com/", "https://youtu.be/", "android-app://com.google.android.youtube/"],
+    "twitch": ["https://www.twitch.tv/", "android-app://tv.twitch.android.app/"],
+    "reddit": ["https://www.reddit.com/", "https://out.reddit.com/", "https://old.reddit.com/", "https://redd.it/", "android-app://com.reddit.frontpage/"],
+    "note": ["https://note.com/"],
+    "mtgwiki": ["http://mtgwiki.com/", "http://www.mtgwiki.com/"],
+    "fandom": ["https://mtg.fandom.com/", "https://www.fandom.com/"],
+    # parecidos que no son: otro dominio con el mismo final o principio, las demás páginas de un portal, y apps que no son el buscador
+    "otro": ["https://example.org/blog", "https://evilgoogle.com/", "https://chatgpt.com.example.org/", "https://notchatgpt.com/", "https://evernote.com/",
+             "https://openai.com/", "https://www.microsoft.com/", "https://mail.yahoo.co.jp/", "https://news.yahoo.co.jp/", "https://blog.naver.com/",
+             "https://notbing.com/", "https://research.yahoo.com/", "android-app://com.google.android.gm/", "android-app://com.example/",
+             "android-app://constructor/"],
+    "directo": ["", None, "https://manalab.es/es/", "no es una dirección"],
+}
 # Lo que hace count.js de GoatCounter con los eventos: filtra con skipgc, lee el nombre al hacer clic y manda path y título.
 CONTADOR_FALSO = """(function(){window.__eventos=[];var g=window.goatcounter=window.goatcounter||{};
 g.filter=function(){try{if(localStorage.getItem('skipgc')==='t')return 'skipgc'}catch(e){}return false};
@@ -44,6 +78,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 def _paginas_con_goatcounter():
     return sorted(p for p in RAIZ.rglob("*.html") if not {".git", "plantillas", "docs", "tools"} & set(p.relative_to(RAIZ).parts)
                   and "gc.zgo.at/count.js" in p.read_text(encoding="utf-8"))
+
+
+def _host(referente: str | None) -> str:
+    return urlsplit(referente or "").hostname or ""
+
+
+def _alternativas(patron: str) -> list[str]:
+    """Los dominios sueltos de una regla de origen.js: abre los paréntesis de «a\\.(b|c)» hasta que no queda ninguno."""
+    pendientes, listos = [patron.removeprefix(r"(^|\.)").removesuffix("$")], []
+    while pendientes:
+        texto = pendientes.pop()
+        grupo = re.search(r"\(([^()]*)\)", texto)
+        if grupo is None:
+            listos.append(texto)
+            continue
+        pendientes += [texto[:grupo.start()] + opcion + texto[grupo.end():] for opcion in grupo[1].split("|")]
+    return listos
 
 
 class TestPaginasEstaticas(unittest.TestCase):
@@ -66,6 +117,18 @@ class TestPaginasEstaticas(unittest.TestCase):
         for ruta in RAIZ.glob("*.js"):
             if ruta.name != "origen.js":
                 self.assertNotIn("utm_campaign", ruta.read_text(encoding="utf-8"), ruta.name)
+
+    def test_cada_dominio_y_app_de_origen_js_tiene_su_caso(self):
+        """Quien añada un dominio a origen.js tiene que añadir su caso a CLASES (y con la misma clase)."""
+        js = (RAIZ / "origen.js").read_text(encoding="utf-8")
+        for app, clase in re.findall(r'"([a-z0-9.]+\.[a-z0-9.]+)": "([a-z]+)"', js):
+            self.assertIn(f"android-app://{app}/", CLASES[clase])
+        reglas = re.findall(r'\["([a-z]+)", /(.+)/\]', js)
+        self.assertEqual({clase for clase, _ in reglas} | {"otro", "directo"}, set(CLASES))
+        for clase, patron in reglas:
+            for dominio in _alternativas(patron):
+                with self.subTest(clase=clase, dominio=dominio):
+                    self.assertTrue(any(re.search(rf"(^|\.){dominio}$", _host(r)) for r in CLASES[clase]), "falta su caso")
 
     def test_no_contar_no_esta_enlazada_ni_en_el_sitemap_ni_cuenta(self):
         pagina = (RAIZ / "no-contar" / "index.html").read_text(encoding="utf-8")
@@ -131,12 +194,24 @@ class TestConNavegador(unittest.TestCase):
         self.assertEqual(self.evento_del_boton_hero("index.html?utm_source=Instagram"), "descarga-portada-en-hero-utm-instagram")
 
     def test_clase_del_referente(self):
-        casos = {"https://t.co/abc": "x", "https://twitter.com/manalab": "x", "https://www.google.com/": "google", "https://www.google.es/search?q=a": "google",
-                 "https://metafy.gg/@manalab": "metafy", "https://l.instagram.com/?u=1": "instagram", "https://example.org/blog": "otro", None: "directo",
-                 "https://evilgoogle.com/": "otro"}
-        for referente, clase in casos.items():
+        """Un clic de verdad por clase: el navegador manda el referente y el nombre del evento lleva la clase."""
+        for clase, referentes in CLASES.items():
+            referente = referentes[0] or None
             with self.subTest(referente=referente):
                 self.assertEqual(self.evento_del_boton_hero("es/index.html", referente), f"descarga-portada-es-hero-ref-{clase}")
+
+    def test_cada_dominio_y_cada_app_tiene_su_clase(self):
+        contexto, pagina = self.abrir("index.html")
+        calcular = "([r]) => window.manalabOrigen.calcular('', r, 'manalab.es')"
+        for clase, referentes in CLASES.items():
+            for referente in referentes:
+                with self.subTest(referente=referente):
+                    self.assertEqual(pagina.evaluate(calcular, [referente]), f"ref-{clase}")
+        contexto.close()
+
+    def test_la_campana_manda_sobre_el_referente_nuevo(self):
+        self.assertEqual(self.evento_del_boton_hero("index.html?utm_campaign=lanzamiento", "https://chatgpt.com/"),
+                         "descarga-portada-en-hero-utm-lanzamiento")
 
     def test_normaliza_y_limita_la_longitud(self):
         nombre = self.evento_del_boton_hero("index.html?utm_campaign=" + "Ñandú!!%20" + "a" * 80)
