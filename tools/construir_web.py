@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizar_sitemap import actualizar as actualizar_lastmod  # noqa: E402
 from construir_citas import aplicar_citas_creadores, leer_citas  # noqa: E402
 from construir_accesibilidad import aplicar_saltar_contenido, aplicar_script_menu  # noqa: E402
+import construir_coaches  # noqa: E402
 from construir_learn import aplicar_learn  # noqa: E402
 from construir_mdn import aplicar_mdn  # noqa: E402
 import construir_portada  # noqa: E402
@@ -62,6 +63,7 @@ _PARAMETRO = re.compile(r'(\w+)="([^"]*)"')
 
 # {{EVENTO:tipo}} o {{EVENTO:tipo:posicion}}: nombre del evento de GoatCounter de un botón (ML-280).
 # Esquema único: <tipo>-<pagina>-<idioma>[-<posicion>]; página e idioma salen de la ruta de la página que se genera.
+# Las páginas de los coaches (ML-555) no llevan idioma, porque cada una tiene uno solo: <tipo>-coach-<id>.
 TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa", "descarga-repetida", "manatraders")
 IDIOMAS_RUTA = ("es", "pt", "ja", "fr", "de", "it", "ko", "zh")  # carpetas de idioma; el resto de rutas son inglés
 # {{TIENDA:idioma}}…{{URL_TIENDA}}…{{/TIENDA}}: tramo con el enlace de afiliado de la tienda de mazos (contenido.json, tienda_mazos.enlaces)
@@ -387,7 +389,11 @@ def aplicar_utm_metafy(pagina: str) -> str:
 
 
 def pagina_e_idioma(relativa: Path) -> tuple[str, str]:
-    """(página, idioma) de una ruta generada, p. ej. es/coaches/index.html -> ("coaches", "es"); guia/guia_manalab_ja.html -> ("guia", "ja")."""
+    """(página, idioma) de una ruta generada, p. ej. es/coaches/index.html -> ("coaches", "es"); guia/guia_manalab_ja.html -> ("guia", "ja");
+    c/palhares/index.html -> ("coach-palhares", "pt")."""
+    coach = construir_coaches.coach_de_ruta(relativa)
+    if coach is not None:
+        return f"coach-{coach}", construir_coaches.COACHES[coach]["idioma"]
     partes = list(relativa.with_suffix("").parts)
     if partes[0] == "guia" and len(partes) == 2 and partes[1].startswith("guia_manalab_"):
         return "guia", partes[1].removeprefix("guia_manalab_")
@@ -461,14 +467,15 @@ def aplicar_aviso_descarga(pagina: str, relativa: Path, raiz: Path) -> str:
 
 
 def aplicar_eventos(fuente: str, relativa: Path) -> str:
-    """Resuelve los ``{{EVENTO:tipo[:posicion]}}`` de una página con su nombre de evento (tipo-pagina-idioma[-posicion])."""
+    """Resuelve los ``{{EVENTO:tipo[:posicion]}}`` de una página con su nombre de evento (tipo-pagina-idioma[-posicion]; en las de coach, tipo-coach-id)."""
     pagina, idioma = pagina_e_idioma(relativa)
+    base = [pagina] if construir_coaches.coach_de_ruta(relativa) else [pagina, idioma]
 
     def resolver(coincidencia: re.Match) -> str:
         tipo, posicion = coincidencia.group(1), coincidencia.group(2)
         if tipo not in TIPOS_EVENTO:
             raise ValueError(f"{relativa.as_posix()}: tipo de evento desconocido: {tipo!r}")
-        return "-".join([tipo, pagina, idioma] + ([posicion] if posicion else []))
+        return "-".join([tipo, *base] + ([posicion] if posicion else []))
     return _EVENTO.sub(resolver, fuente)
 
 
@@ -545,7 +552,8 @@ def listar_paginas(raiz: Path) -> list[Path]:
     """Rutas (relativas a la raíz) de los .html que se generan, ordenadas."""
     base = raiz / CARPETA_PLANTILLAS / CARPETA_PAGINAS
     en_disco = {p.relative_to(base).with_suffix(".html") for p in base.rglob("*" + SUFIJO_PAGINA)}
-    return sorted(en_disco | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
+    coaches = {construir_coaches.ruta_de(ident) for ident in construir_coaches.COACHES}   # ML-555: salen de una lista, no tienen .pagina
+    return sorted(en_disco | coaches | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
 
 
 def construir(raiz: Path, destino: Path) -> list[Path]:
@@ -559,10 +567,11 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     tienda = leer_tienda(raiz)
     citas = leer_citas(raiz)   # MON-16: falla aquí, antes de escribir nada, si una cita no vale
     portadas = construir_portada.generar(raiz)
+    coaches = construir_coaches.generar(raiz)
     escritas = []
     for relativa in listar_paginas(raiz):
         # las nueve portadas salen de plantillas/portada/ (tools/construir_portada.py), no de lo que haya en disco
-        en_memoria = portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
+        en_memoria = coaches.get(relativa) or portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         fuente = en_memoria if en_memoria is not None else _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
         pagina = aplicar_correo(aplicar_tienda(aplicar_enlaces(expandida, enlaces), tienda), relativa)

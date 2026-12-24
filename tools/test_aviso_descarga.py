@@ -6,7 +6,7 @@ Primer clic en un botón de descarga de ordenador (``a[data-descarga][data-goatc
 botón de descarga no descargan ni cuentan: devuelven el aviso y llevan el foco a él. «Descargar de nuevo» baja el ZIP y envía
 ``descarga-repetida-<página>-<idioma>`` con el origen. Nada se guarda en el navegador. En teléfono no cambia nada.
 
-Estático: las 33 páginas con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
+Estático: las 33 páginas (y las de los coaches) con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
 idioma, letra por letra. Con navegador (Playwright, se salta si falta): un GoatCounter falso, GitHub interceptado (no se toca) y esperas por condición.
 
 Uso:  python3 tools/test_aviso_descarga.py
@@ -70,7 +70,7 @@ class TestEstatico(unittest.TestCase):
                     self.assertRegex(html, r'</template>\n<script[^>]*src="/descarga\.js"')
                 else:
                     self.assertNotIn("aviso-descarga", html)
-        self.assertEqual(con_boton, 33)
+        self.assertEqual(con_boton, 33 + len(construir_web.construir_coaches.COACHES))   # ML-555: y las de los coaches
 
     def test_ninguna_pagina_fuente_lleva_el_aviso_escrito(self):
         for ruta in (RAIZ / "plantillas" / "paginas").rglob("*.pagina"):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ML-280 (RED-02): cada botón de descarga envía a GoatCounter un evento propio por página e idioma. Sin red.
 
-Esquema único: ``<tipo>-<página>-<idioma>[-<posición>]`` con tipo ``descarga``, ``descarga-movil`` (el «Descargar el ZIP igualmente»
+Esquema único: ``<tipo>-<página>-<idioma>[-<posición>]`` (o ``<tipo>-coach-<id>`` en /c/<id>/) con tipo ``descarga``, ``descarga-movil`` (el «Descargar el ZIP igualmente»
 del teléfono) o ``compartir-movil`` («Enviarme el enlace»). La posición solo va si la página tiene varios botones de descarga.
 Los nombres los pone tools/construir_web.py (``{{EVENTO:tipo[:posicion]}}``) a partir de la ruta de la página: nadie los escribe a mano.
 
@@ -27,7 +27,8 @@ IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
 POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "ia", "final", "arriba", "abajo")
 PATRON = re.compile(
     r"(?P<tipo>%s)-(?P<pagina>%s)-(?P<idioma>%s)(?:-(?P<posicion>%s))?" % (
-        "|".join(TIPOS), "|".join(PAGINAS), "|".join(IDIOMAS), "|".join(POSICIONES)))
+        "|".join(TIPOS), "|".join(PAGINAS), "|".join(IDIOMAS), "|".join(POSICIONES))
+    + r"|(?P<tipo_coach>%s)-(?P<coach>coach-[a-z0-9]+)" % "|".join(TIPOS))   # ML-555: las páginas de los coaches no llevan idioma ni posición
 GENERICOS = ("descarga", "guia-descarga", "novedades-descarga", "compartir-movil", "descarga-movil")
 ATRIBUTOS_EVENTO = ("data-goatcounter-click", "data-goatcounter-title", "data-titulo")
 
@@ -79,7 +80,7 @@ class TestEventosDeDescarga(unittest.TestCase):
                 with self.subTest(pagina=rel.as_posix(), linea=linea):
                     nombre = _evento(a)
                     self.assertTrue(nombre, f"{rel}:{linea}: <{etiqueta}> de descarga sin evento")
-                    self.assertRegex(nombre, PATRON.pattern + r"$", f"{rel}:{linea}: «{nombre}» no cumple el patrón")
+                    self.assertRegex(nombre, rf"^(?:{PATRON.pattern})$", f"{rel}:{linea}: «{nombre}» no cumple el patrón")
 
     def test_el_nombre_corresponde_a_su_pagina_e_idioma(self):
         for ruta in _paginas():
@@ -90,7 +91,9 @@ class TestEventosDeDescarga(unittest.TestCase):
                     continue
                 with self.subTest(pagina=rel.as_posix(), linea=linea):
                     m = PATRON.fullmatch(_evento(a))
-                    if m:
+                    if m and m["coach"]:
+                        self.assertEqual(m["coach"], pagina, f"{rel}:{linea}: {_evento(a)}")
+                    elif m:
                         self.assertEqual((m["pagina"], m["idioma"]), (pagina, idioma), f"{rel}:{linea}: {_evento(a)}")
 
     def test_click_y_titulo_coinciden(self):

@@ -16,6 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "tools"))
+import construir_coaches  # noqa: E402
 import construir_mdn  # noqa: E402
 import pendientes_eusebio  # noqa: E402
 
@@ -102,7 +103,7 @@ def estructura(ruta: str) -> Estructura:
 class TestTodasLasPaginasEstanDecididas(unittest.TestCase):
     def test_cada_pagina_publicada_esta_en_una_de_las_dos_listas(self):
         """Una página nueva obliga a decidir si lleva anuncio: si no está en ninguna lista, falla."""
-        decididas = set(CON_ANUNCIO) | set(SIN_ANUNCIO)
+        decididas = set(CON_ANUNCIO) | set(SIN_ANUNCIO) | {construir_coaches.ruta_de(c).as_posix() for c in construir_coaches.COACHES}   # ML-555: sin anuncio
         nuevas = [p for p in paginas_publicadas() if p not in decididas and not p.startswith("guia/")]
         self.assertEqual(nuevas, [], "decide si llevan anuncio (WEB-09) y añádelas a CON_ANUNCIO o a SIN_ANUNCIO")
 
