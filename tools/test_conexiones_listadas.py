@@ -52,7 +52,7 @@ CONEXIONES = (
      "es": "Al final de Mi mesa carga", "en": "At the end of My table it loads", "ja": "マイテーブルの最後で"},
     {"politica": ("Sección Aprender", "Learn section"),
      "es": "La sección Aprender pide a un servidor de ManaLab su lista de guías",
-     "en": "The Learn section asks a ManaLab server for its list of guides", "ja": "「学ぶ」を開くと、ManaLabのサーバーにガイドの一覧を"},
+     "en": "The Learn section asks a ManaLab server for its list of guides", "ja": "「学ぶ」を開くと、ManaLabのサーバーに"},
     {"politica": ("Cifras de los creadores destacados", "Featured creator figures"),
      "es": "La app y la página Aprender envían", "en": "The app and the Learn page send", "ja": "アプリと「学ぶ」ページは"},
     {"politica": ("Cifras anónimas de clics", "Anonymous click figures"),
@@ -66,6 +66,9 @@ CONEXIONES = (
      "es": "el modo equipo (una carpeta compartida", "en": "team mode (a shared folder", "ja": "チームモード（あなたが選んだ共有フォルダー"},
     {"politica": ("Análisis con IA", "AI analysis"),
      "es": "Cuando pulsas el botón de análisis con IA", "en": "When you press the AI analysis button", "ja": "AI分析のボタンを押すと"},
+    {"politica": ("Estado del código de IA", "AI code status"),
+     "es": "Con un código de IA puesto, la app lo envía", "en": "With an AI code in place, the app sends it",
+     "ja": "AIコードを設定していると、アプリはそのコードを"},
     {"politica": ("Análisis gratis semanal", "Free weekly analysis"),
      "es": "El análisis gratis semanal solo se conecta", "en": "The free weekly analysis only connects", "ja": "「無料分析」を押したときだけ"},
     {"politica": ("Código de miembro", "Member code"),
@@ -79,6 +82,47 @@ CONEXIONES = (
     {"politica": ("Informe semanal («Tu semana»)", "Weekly report (“Your week”)"),
      "es": "El informe semanal solo se conecta", "en": "The weekly report only connects", "ja": "週間ふりかえりが通信するのは"},
 )
+# Conexiones que van dentro de un punto que ya cuenta otra cosa: el punto de la política donde están (español, inglés) y las frases que las
+# cuentan en la política («politica_es», «politica_en») y en la página de seguridad («es», «en», «ja»).
+DENTRO_DE_OTRO_PUNTO = {
+    "lista de fichas de creator": {
+        "punto": ("Sección Aprender", "Learn section"),
+        "politica_es": ("la lista de guías y la de fichas de creator a un servidor de ManaLab",),
+        "politica_en": ("the list of guides and the list of creator profiles",),
+        "es": ("su lista de guías y la de fichas de creator",), "en": ("its list of guides and its list of creator profiles",),
+        "ja": ("ガイドの一覧とCreatorプロフィールの一覧を問い合わせます",)},
+    "fotos de las fichas de creator": {
+        "punto": ("Sección Aprender", "Learn section"),
+        "politica_es": ("las fotos de las fichas de creator desde ese servidor de ManaLab (<code>workers.dev</code>)",),
+        "politica_en": ("the creator profile photos from that ManaLab server (<code>workers.dev</code>)",),
+        "es": ("las fotos de las fichas de creator desde ese servidor de ManaLab (<code>workers.dev</code>)",),
+        "en": ("the creator profile photos from that ManaLab server (<code>workers.dev</code>)",),
+        "ja": ("Creatorプロフィールの写真は同じManaLabのサーバー（<code>workers.dev</code>）から",)},
+    "plan de sideboard con IA": {
+        "punto": ("Análisis con IA", "AI analysis"),
+        "politica_es": ("Si pulsas «Pedir plan a la IA»", "tu plan guardado con sus notas"),
+        "politica_en": ("If you press “Ask the AI for a plan”", "your saved plan with its notes"),
+        "es": ("Cuando pulsas «Pedir plan a la IA»", "tu plan guardado con sus notas"),
+        "en": ("When you press “Ask the AI for a plan”", "your saved plan with its notes"),
+        "ja": ("「AIにプランを依頼」を押すと", "保存したプランとメモ")},
+    "textos de cartas para la IA": {
+        "punto": ("Nombres de cartas", "Card names"),
+        "politica_es": ("la app pide a Scryfall el texto de las cartas",), "politica_en": ("the app asks Scryfall for the text of the cards",),
+        "es": ("le pide también, por su nombre, el texto de las cartas",), "en": ("it also asks, by name, for the text of the cards",),
+        "ja": ("まだ保存していないもののテキストもカード名で問い合わせます",)},
+    "lectura diaria de la ficha de creator": {
+        "punto": ("Ficha de creator", "Creator profile"),
+        "politica_es": ("la app consulta tu ficha en nuestro servidor con tu código de miembro, como mucho una vez al día",),
+        "politica_en": ("the app checks your profile on our server with your member code, at most once a day",),
+        "es": ("la app consulta tu ficha en ese servidor con tu código de miembro, como mucho una vez al día",),
+        "en": ("the app checks your profile on that server with your member code, at most once a day",),
+        "ja": ("メンバーコードを使って最大1日1回、同じサーバーであなたのプロフィールを確認します",)},
+}
+# El plan de sideboard pide las cartas a Scryfall aunque esa consulta esté desactivada en Ajustes (app 3.2.1): se dice donde se habla del
+# interruptor. Si la app lo corrige, se quita de aquí y de las páginas.
+EXCEPCION_SCRYFALL = {"es": "el plan de sideboard con IA pide a Scryfall los textos de cartas que necesita aunque",
+                      "en": "the AI sideboard plan asks Scryfall for the card texts it needs even if",
+                      "ja": "AIのサイドボードプランは、オフにしていても必要なカードのテキストをScryfallに問い合わせます"}
 APARTADO_3 = {"es": ('<section lang="es" id="es">', "<h2>3. Conexiones del programa</h2>"),
               "en": ('<section lang="en" id="en">', "<h2>3. Connections made by the program</h2>")}
 SIN_INTERRUPTOR = {"en": "The anonymous usage notice has no switch", "es": "El aviso anónimo de uso no tiene interruptor",
@@ -94,14 +138,24 @@ def seccion_conexiones(idioma: str) -> str:
     return texto[texto.index('id="conexiones"'):texto.index('id="marcador"')]
 
 
-def conexiones_de_la_politica(idioma: str) -> list[str]:
-    """Los títulos (en negrita, sin el punto ni los dos puntos finales) de cada punto del apartado 3 de la política en `idioma`."""
+def apartado_3(idioma: str) -> str:
+    """El apartado 3 de la política en `idioma`: la lista de conexiones y el párrafo de los interruptores."""
     marca, titulo = APARTADO_3[idioma]
     texto = leer_privacidad()
     inicio = texto.index(titulo, texto.index(marca))
-    puntos = re.findall(r"<li\b[^>]*>(.*?)</li>", texto[inicio:texto.index("</ul>", inicio)], re.S)
+    return texto[inicio:texto.index("<h2>4.", inicio)]
+
+
+def puntos_de_la_politica(idioma: str) -> list[tuple[str, str]]:
+    """(título en negrita, sin el punto ni los dos puntos finales; texto entero) de cada punto del apartado 3 de la política en `idioma`."""
+    puntos = re.findall(r"<li\b[^>]*>(.*?)</li>", apartado_3(idioma), re.S)
     titulos = [re.match(r"\s*<strong>(.*?)</strong>", punto, re.S) for punto in puntos]
-    return [t.group(1).rstrip(":.") if t else punto[:60] for t, punto in zip(titulos, puntos)]
+    return [(t.group(1).rstrip(":.") if t else punto[:60], punto) for t, punto in zip(titulos, puntos)]
+
+
+def conexiones_de_la_politica(idioma: str) -> list[str]:
+    """Los títulos de los puntos del apartado 3 de la política en `idioma`."""
+    return [titulo for titulo, _punto in puntos_de_la_politica(idioma)]
 
 
 def leer(idioma: str) -> str:
@@ -162,6 +216,29 @@ class TestConexionesListadas(unittest.TestCase):
             for conexion in CONEXIONES:
                 with self.subTest(idioma=idioma, conexion=conexion["politica"][0]):
                     self.assertEqual(seccion.count(conexion[idioma]), 1)
+
+    def test_las_conexiones_dentro_de_otro_punto_salen_en_la_politica(self):
+        for posicion, idioma in enumerate(APARTADO_3):
+            puntos = dict(puntos_de_la_politica(idioma))
+            for nombre, conexion in DENTRO_DE_OTRO_PUNTO.items():
+                for frase in conexion[f"politica_{idioma}"]:
+                    with self.subTest(idioma=idioma, conexion=nombre, frase=frase):
+                        self.assertIn(frase, puntos[conexion["punto"][posicion]])
+
+    def test_las_conexiones_dentro_de_otro_punto_salen_en_seguridad(self):
+        for idioma in PAGINAS:
+            seccion = seccion_conexiones(idioma)
+            for nombre, conexion in DENTRO_DE_OTRO_PUNTO.items():
+                for frase in conexion[idioma]:
+                    with self.subTest(idioma=idioma, conexion=nombre, frase=frase):
+                        self.assertEqual(seccion.count(frase), 1)
+
+    def test_la_excepcion_del_interruptor_de_scryfall_se_dice(self):
+        for idioma in PAGINAS:
+            with self.subTest(idioma=idioma):
+                self.assertIn(EXCEPCION_SCRYFALL[idioma], seccion_conexiones(idioma))
+                if idioma in APARTADO_3:
+                    self.assertIn(EXCEPCION_SCRYFALL[idioma], apartado_3(idioma))
 
     def test_el_aviso_de_uso_no_tiene_interruptor_y_lo_dice(self):
         for idioma, frase in SIN_INTERRUPTOR.items():
