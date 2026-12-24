@@ -17,6 +17,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "tools"))
 import construir_mdn  # noqa: E402
+import construir_repeticion  # noqa: E402
 import pendientes_eusebio  # noqa: E402
 
 SCRIPT_MDN = "https://mdn.metafy.gg/embed.js"
@@ -36,7 +37,8 @@ SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-contar/i
               "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
               "player-log/index.html", "es/player-log/index.html", "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
               "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
-              "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
+              "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html",
+              "replay/index.html", "es/repeticion/index.html", "pt/replay/index.html", "ja/replay/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343)
 ETIQUETA = {"en": "Advertisement", "es": "Publicidad", "pt": "Publicidade", "ja": "広告", "fr": "Publicité", "de": "Werbung", "it": "Pubblicità", "ko": "광고", "zh": "广告"}
 RUTA_LEARN = {"en": "/learn/", "es": "/es/aprender/", "pt": "/pt/aprender/", "ja": "/ja/learn/", "fr": "/learn/", "de": "/learn/", "it": "/learn/", "ko": "/learn/", "zh": "/learn/"}
 EXCLUIDOS = {".git", "docs", "plantillas", "tools", "node_modules"}
@@ -103,7 +105,7 @@ class TestTodasLasPaginasEstanDecididas(unittest.TestCase):
     def test_cada_pagina_publicada_esta_en_una_de_las_dos_listas(self):
         """Una página nueva obliga a decidir si lleva anuncio: si no está en ninguna lista, falla."""
         decididas = set(CON_ANUNCIO) | set(SIN_ANUNCIO)
-        nuevas = [p for p in paginas_publicadas() if p not in decididas and not p.startswith("guia/")]
+        nuevas = [p for p in paginas_publicadas() if p not in decididas and not p.startswith("guia/") and not construir_repeticion.slug_de(Path(p))]
         self.assertEqual(nuevas, [], "decide si llevan anuncio (WEB-09) y añádelas a CON_ANUNCIO o a SIN_ANUNCIO")
 
     def test_el_generador_y_el_test_coinciden_en_que_paginas_no_llevan_anuncio(self):

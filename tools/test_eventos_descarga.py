@@ -22,7 +22,7 @@ import construir_web  # noqa: E402
 RAIZ = construir_web.RAIZ
 NO_PUBLICADO = {".git", "plantillas", "docs", "tools"}  # lo publicado es el HTML generado, no sus fuentes
 TIPOS = ("descarga", "descarga-movil", "compartir-movil", "descarga-repetida")   # ML-503: «Descargar de nuevo» del aviso
-PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history", "obs")
+PAGINAS = ("portada", "magic-online", "overlay", "logs", "coaches", "guia", "novedades", "learn", "player-log", "mtg-arena-match-history", "mtg-arena-draft-tracker", "mtgo-match-history", "obs", "repeticion", "repeticion(?:-[a-z0-9]+)+")
 IDIOMAS = ("en", "es", "pt", "ja", "fr", "de", "it", "ko", "zh")
 POSICIONES = ("cabecera", "hero", "motivos", "funciones", "descargar", "ia", "final", "arriba", "abajo")
 PATRON = re.compile(
@@ -158,7 +158,8 @@ class TestGenerador(unittest.TestCase):
                  "ja/index.html": ("portada", "ja"), "magic-online/index.html": ("magic-online", "en"),
                  "es/magic-online/index.html": ("magic-online", "es"), "detailed-logs/index.html": ("logs", "en"),
                  "es/registro-detallado/index.html": ("logs", "es"), "pt/coaches/index.html": ("coaches", "pt"),
-                 "guia/guia_manalab_ja.html": ("guia", "ja"), "novedades/index.html": ("novedades", "en")}
+                 "guia/guia_manalab_ja.html": ("guia", "ja"), "novedades/index.html": ("novedades", "en"),
+                 "replay/index.html": ("repeticion", "en"), "es/repeticion/index.html": ("repeticion", "es"), "ja/replay/uno/index.html": ("repeticion-uno", "ja")}
         for ruta, esperado in casos.items():
             self.assertEqual(construir_web.pagina_e_idioma(P(ruta)), esperado, ruta)
 

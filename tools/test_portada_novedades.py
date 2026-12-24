@@ -4,8 +4,12 @@
 Uso:  python3 tools/test_portada_novedades.py
 """
 import re
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construir_repeticion  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 PORTADAS = {"en": RAIZ / "index.html", "es": RAIZ / "es" / "index.html"}
@@ -79,7 +83,7 @@ class TestPaginaDeNovedades(unittest.TestCase):
                 self.assertIn("https://manalab.es/img/og-3.0.jpg", html)
                 self.assertEqual(html.count("<h1>"), 1)
                 self.assertIn(f"<loc>{URL[idioma]}</loc>", sitemap)
-        self.assertEqual(sitemap.count("<loc>"), 52)   # 4 de /obs/ (MON-43) + + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
+        self.assertEqual(sitemap.count("<loc>"), 56 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # 4 de repetición y 4 por cada partida de ejemplo (ML-553) + 4 de /obs/ (MON-43) + + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/)
 
     def test_titulos_descripciones_y_h1(self):
         esperado = {"en": ("What&#x27;s new in ManaLab 3.0 · Release notes", "What&#x27;s new in ManaLab"),

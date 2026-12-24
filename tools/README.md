@@ -160,6 +160,21 @@ Lo prueba `tools/test_vista_previa.py`.
 - **Pruebas**: `test_pagina_learn.py` (páginas y construcción), `test_pagina_learn_validacion.py` (Python y JS validan igual; necesita `node`),
   `test_pagina_learn_navegador.py` (Chromium con Playwright; se salta si no está).
 
+### Página que abre una partida `.manalab` (ML-553)
+
+- **Páginas**: `/replay/`, `/es/repeticion/`, `/ja/replay/`, `/pt/replay/`. Sus `.pagina` **no se editan**: salen de `plantillas/repeticion/` y de los textos de
+  `tools/construir_repeticion.py`. Los textos del visor están en `replay/textos.js`.
+- **El programa** (`replay/`), en el orden en que se carga: `lineas.js` (una línea de la cronología → evento cerrado), `validar.js` (una partida del archivo → el objeto
+  del visor), `leer.js` (el archivo → sus partidas, con los topes), `pasos.js` (el cálculo), `cartas.js`, `frases.js`, `mesa.js` y `visor.js` (el dibujo), `contar.js` y
+  `pagina.js`. El visor solo recibe partidas validadas: `ManaLabRepeticion.visor.montar(hueco, {partida, idioma})`.
+- **Seguridad**: el archivo es de un desconocido. Nada de `innerHTML` (la CSP lo impide con Trusted Types), ni guiones de terceros, ni anuncio, ni `count.js`. El texto de una
+  línea no se enseña nunca; los jugadores salen como «Tú» y «Rival». La CSP la escribe `construir_web.py` al final, con la huella de cada `<style>`.
+- **Visitas y eventos**: los envía `contar.js` con una imagen: la ruta de la página, `repeticion-abierta-<idioma>`, `repeticion-ejemplo-<n>` y los de descarga con su origen.
+- **Partidas de ejemplo**: se añaden a `plantillas/repeticion/ejemplos.json` (el formato, en la cabecera de `construir_repeticion.py`), se genera la web y salen su página en los
+  cuatro idiomas, su tarjeta en la principal y su entrada en el sitemap. Con la lista vacía no se genera nada.
+- **Pruebas**: `test_repeticion_paginas.py` (estáticas) y `test_repeticion_navegador.py` (los motores que tenga Playwright; tarda unos cuatro minutos), con las partidas
+  inventadas de `partidas_de_prueba.py`.
+
 ### Huecos de anuncio de MDN (ML-325, WEB-09)
 
 - **Dónde van**: en la plantilla de cada página con anuncio, la marca `{{HUECO_MDN}}` (en una línea, entre dos `<section>`). `tools/construir_mdn.py` la cambia por el

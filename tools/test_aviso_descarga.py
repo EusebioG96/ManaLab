@@ -6,7 +6,7 @@ Primer clic en un botón de descarga de ordenador (``a[data-descarga][data-goatc
 botón de descarga no descargan ni cuentan: devuelven el aviso y llevan el foco a él. «Descargar de nuevo» baja el ZIP y envía
 ``descarga-repetida-<página>-<idioma>`` con el origen. Nada se guarda en el navegador. En teléfono no cambia nada.
 
-Estático: las 33 páginas con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
+Estático: las 37 páginas con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
 idioma, letra por letra. Con navegador (Playwright, se salta si falta): un GoatCounter falso, GitHub interceptado (no se toca) y esperas por condición.
 
 Uso:  python3 tools/test_aviso_descarga.py
@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_web  # noqa: E402
+import construir_repeticion  # noqa: E402
 from navegador_comun import esperar_hasta  # noqa: E402
 from test_origen_eventos import CONTADOR_FALSO  # noqa: E402
 from test_pagina_learn_navegador import Servidor  # noqa: E402
@@ -55,7 +56,7 @@ def _paginas_publicadas():
 
 
 class TestEstatico(unittest.TestCase):
-    def test_las_33_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
+    def test_las_37_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
         con_boton = 0
         for ruta in _paginas_publicadas():
             html = ruta.read_text(encoding="utf-8")
@@ -70,7 +71,7 @@ class TestEstatico(unittest.TestCase):
                     self.assertRegex(html, r'</template>\n<script[^>]*src="/descarga\.js"')
                 else:
                     self.assertNotIn("aviso-descarga", html)
-        self.assertEqual(con_boton, 33)
+        self.assertEqual(con_boton, 37 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # con 4 por cada partida de ejemplo (ML-553)
 
     def test_ninguna_pagina_fuente_lleva_el_aviso_escrito(self):
         for ruta in (RAIZ / "plantillas" / "paginas").rglob("*.pagina"):

@@ -6,8 +6,12 @@ Uso:  python3 tools/test_paginas_busqueda.py
 """
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construir_repeticion  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://manalab.es"
@@ -73,7 +77,7 @@ class TestPaginas(unittest.TestCase):
 
     def test_sitemap_con_las_cuatro_urls_y_sus_alternates(self):
         sm = leer("sitemap.xml")
-        self.assertEqual(sm.count("<url>"), 52)   # 4 de /obs/ (MON-43) + + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/) + 5 portadas nuevas (fr, de, it, ko, zh)
+        self.assertEqual(sm.count("<url>"), 56 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)))   # 4 de repetición y 4 por cada partida de ejemplo (ML-553) + 4 de /obs/ (MON-43) + + 4 páginas Learn (ML-324) + /player-log/ y /es/player-log/ (ML-343, ML-344) + 4 del blog Learn (ML-345) + 2 de la guía de drafts (/mtg-arena-draft-tracker/ y su /ja/) + 4 de SEO T3 (/mtg-arena-match-history/, /ja/mtg-arena-match-history/, /mtgo-match-history/, /ja/safety/) + 5 portadas nuevas (fr, de, it, ko, zh)
         for k, p, _ in self.paginas():
             bloque = re.search(r"<url>\s*<loc>%s%s</loc>.*?</url>" % (SITIO, re.escape(p["url"])), sm, re.S)
             self.assertIsNotNone(bloque)

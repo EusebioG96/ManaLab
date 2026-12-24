@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/>
+{{CSP}}
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Mira una partida turno a turno · ManaLab</title>
+<meta content="Abre un archivo .manalab de MTG Arena o Magic Online y mira la partida turno a turno. El archivo se lee en tu navegador y no se sube." name="description"/>
+<link href="https://manalab.es/es/repeticion/" rel="canonical"/>
+<link href="https://manalab.es/replay/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/repeticion/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/replay/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/replay/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/replay/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Mira una partida turno a turno · ManaLab" property="og:title"/>
+<meta content="Abre un archivo .manalab de MTG Arena o Magic Online y mira la partida turno a turno. El archivo se lee en tu navegador y no se sube." property="og:description"/>
+<meta content="https://manalab.es/es/repeticion/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Panel de ManaLab con la sesión de hoy, la racha de victorias y una partida en curso" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="Mira una partida turno a turno · ManaLab" name="twitter:title"/>
+<meta content="Abre un archivo .manalab de MTG Arena o Magic Online y mira la partida turno a turno. El archivo se lee en tu navegador y no se sube." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/es/repeticion/#webpage", "url": "https://manalab.es/es/repeticion/", "name": "Mira una partida turno a turno · ManaLab", "description": "Abre un archivo .manalab de MTG Arena o Magic Online y mira la partida turno a turno. El archivo se lee en tu navegador y no se sube.", "inLanguage": "es", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style>
+<link href="/replay/visor.css" rel="stylesheet"/></head>
+<body>
+{{> cabecera_es 1=l}}
+<main id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<h1>Mira una partida turno a turno</h1>
+</div>
+</div>
+</section>
+<section class="rep-pagina" id="repeticion" data-idioma="es" data-ruta="/es/repeticion/" data-e-otro="Este archivo no es una partida de ManaLab." data-e-nueva="Este archivo es de una versión de ManaLab más nueva que la que lee esta página." data-e-turnos="Esta partida se guardó sin sus turnos y no se puede repetir." data-e-grande="El archivo pasa de 16 MB, lo máximo que abre esta página." data-e-abierto="El archivo pasa de 32 MB al descomprimirlo, lo máximo que abre esta página." data-e-muchas="El archivo trae más de 200 partidas, lo máximo que abre esta página." data-e-navegador="Este navegador no puede abrir el archivo. Actualízalo o prueba con otro.">
+<div class="envoltura">
+<label class="rep-zona" data-rep="zona"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5"></path></svg><span>Suelta aquí un archivo .manalab o elígelo</span><input data-rep="entrada" type="file"/></label>
+<p class="rep-privado">El archivo se lee en tu navegador y no se sube. Las imágenes de las cartas vienen de Scryfall.</p>
+<p class="rep-aviso" data-rep="aviso" hidden role="alert"></p>
+<p class="rep-eleccion" data-rep="eleccion" hidden><label for="rep-partida">Elige una partida</label><select data-rep="selector" id="rep-partida"></select></p>
+<div class="rep-visor" data-rep="visor"></div>
+</div>
+</section>
+<section class="seccion franja rep-descarga" id="siguiente">
+<div class="envoltura">
+<h2>Guarda tus partidas con ManaLab. Es gratis.</h2>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Descargar gratis</span></a></p>
+<p class="nota-descarga">Versión <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">otras versiones</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLab se usa en el ordenador</h4>
+<p class="movil-txt">Envíate el enlace y descárgalo allí.</p>
+<p><button class="boton prim" data-compartir data-copiado="Enlace copiado" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/es/repeticion/" type="button"><span>Enviarme el enlace</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Descargar el ZIP igualmente</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Requisitos: Windows 10 u 11. Descomprime el ZIP y abre ManaLab.exe. No hace falta instalar nada.</p>
+<p class="nota-smartscreen" data-solo-pc>Antes de descomprimir, botón derecho en el ZIP › Propiedades › marca <b>Desbloquear</b> › Aceptar. Si aun así sale un aviso, pulsa <b>Más información › Ejecutar de todas formas</b>.</p>
+<p class="nota-smartscreen"><a href="/es/seguridad/">¿Es seguro? Compruébalo tú mismo →</a></p>
+</div>
+</div>
+</section>
+</main>
+{{> pie_es 2=b}}
+
+<script defer src="/origen.js"></script>
+<script defer src="/replay/textos.js"></script>
+<script defer src="/replay/lineas.js"></script>
+<script defer src="/replay/validar.js"></script>
+<script defer src="/replay/leer.js"></script>
+<script defer src="/replay/pasos.js"></script>
+<script defer src="/replay/cartas.js"></script>
+<script defer src="/replay/frases.js"></script>
+<script defer src="/replay/mesa.js"></script>
+<script defer src="/replay/visor.js"></script>
+<script defer src="/replay/contar.js"></script>
+<script defer src="/replay/pagina.js"></script>
+<script defer src="/descarga.js"></script></body>
+</html>

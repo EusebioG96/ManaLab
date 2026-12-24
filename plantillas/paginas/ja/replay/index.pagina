@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+{{CSP}}
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ゲームをターンごとに見返す · ManaLab</title>
+<meta content="MTGアリーナやMagic Onlineの.manalabファイルを開いて、ゲームをターンごとに見返せます。ファイルはブラウザ内で読み込まれ、アップロードされません。" name="description"/>
+<link href="https://manalab.es/ja/replay/" rel="canonical"/>
+<link href="https://manalab.es/replay/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/es/repeticion/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/pt/replay/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/ja/replay/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/replay/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="ゲームをターンごとに見返す · ManaLab" property="og:title"/>
+<meta content="MTGアリーナやMagic Onlineの.manalabファイルを開いて、ゲームをターンごとに見返せます。ファイルはブラウザ内で読み込まれ、アップロードされません。" property="og:description"/>
+<meta content="https://manalab.es/ja/replay/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="ゲームをターンごとに見返す · ManaLab" name="twitter:title"/>
+<meta content="MTGアリーナやMagic Onlineの.manalabファイルを開いて、ゲームをターンごとに見返せます。ファイルはブラウザ内で読み込まれ、アップロードされません。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://manalab.es/ja/replay/#webpage", "url": "https://manalab.es/ja/replay/", "name": "ゲームをターンごとに見返す · ManaLab", "description": "MTGアリーナやMagic Onlineの.manalabファイルを開いて、ゲームをターンごとに見返せます。ファイルはブラウザ内で読み込まれ、アップロードされません。", "inLanguage": "ja", "isPartOf": {"@id": "https://manalab.es/#website"}, "about": {"@id": "https://manalab.es/#app"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://manalab.es/img/og-3.0.jpg"}}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style>
+<link href="/replay/visor.css" rel="stylesheet"/></head>
+<body>
+{{> cabecera_ja_interior 1=e}}
+<main id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<h1>ゲームをターンごとに見返す</h1>
+</div>
+</div>
+</section>
+<section class="rep-pagina" id="repeticion" data-idioma="ja" data-ruta="/ja/replay/" data-e-otro="これはManaLabのゲームファイルではありません。" data-e-nueva="このファイルは、このページが対応していない新しいバージョンのManaLabで作成されています。" data-e-turnos="このゲームはターンの記録なしで保存されているため、再生できません。" data-e-grande="ファイルが16 MBを超えています。このページで開けるのは16 MBまでです。" data-e-abierto="展開後のサイズが32 MBを超えています。このページで開けるのは32 MBまでです。" data-e-muchas="ファイルに200を超えるゲームが入っています。このページで開けるのは200ゲームまでです。" data-e-navegador="このブラウザではファイルを開けません。ブラウザを更新するか、別のブラウザをお試しください。">
+<div class="envoltura">
+<label class="rep-zona" data-rep="zona"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5"></path></svg><span>ここに.manalabファイルをドロップするか、選択してください</span><input data-rep="entrada" type="file"/></label>
+<p class="rep-privado">ファイルはブラウザ内で読み込まれ、アップロードされません。カード画像はScryfallから読み込みます。</p>
+<p class="rep-aviso" data-rep="aviso" hidden role="alert"></p>
+<p class="rep-eleccion" data-rep="eleccion" hidden><label for="rep-partida">ゲームを選ぶ</label><select data-rep="selector" id="rep-partida"></select></p>
+<div class="rep-visor" data-rep="visor"></div>
+</div>
+</section>
+<section class="seccion franja rep-descarga" id="siguiente">
+<div class="envoltura">
+<h2>ManaLabで自分のゲームを保存しましょう。無料です。</h2>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
+<p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/replay/" type="button"><span>リンクを自分に送る</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Windows 10 / 11。ZIPを展開して、ManaLab.exeを開きます。インストールは不要です。</p>
+<p class="nota-smartscreen" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
+<p class="nota-smartscreen"><a href="/ja/safety/">安全ですか？ご自身で確認できます→</a></p>
+</div>
+</div>
+</section>
+</main>
+{{> pie_ja_learn}}
+
+<script defer src="/origen.js"></script>
+<script defer src="/replay/textos.js"></script>
+<script defer src="/replay/lineas.js"></script>
+<script defer src="/replay/validar.js"></script>
+<script defer src="/replay/leer.js"></script>
+<script defer src="/replay/pasos.js"></script>
+<script defer src="/replay/cartas.js"></script>
+<script defer src="/replay/frases.js"></script>
+<script defer src="/replay/mesa.js"></script>
+<script defer src="/replay/visor.js"></script>
+<script defer src="/replay/contar.js"></script>
+<script defer src="/replay/pagina.js"></script>
+<script defer src="/descarga.js"></script></body>
+</html>
