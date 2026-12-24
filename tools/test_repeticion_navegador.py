@@ -242,9 +242,11 @@ class TestLoQueSeVe(Base):
         cajas = pagina.eval_on_selector_all(".rt.yo .cp-ctr", "x => x.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right]; })")
         for izquierda, derecha in zip(cajas, cajas[1:]):
             self.assertLessEqual(izquierda[1], derecha[0])
-        for n in range(3):
-            contador, fuerza = (pagina.locator(f".rt.yo .cp {clase}").nth(n).bounding_box() for clase in (".cp-ctr", ".cp-pt"))
-            self.assertLessEqual(contador["y"] + contador["height"], fuerza["y"] + 1, "el contador no tapa la fuerza y la resistencia")
+        # las dos medidas de una vez: la página aún puede estar bajando hasta la mesa
+        tapan = pagina.eval_on_selector_all(".rt.yo .cp:has(.cp-ctr)", """x => x.map(e => e.querySelector('.cp-ctr').getBoundingClientRect().bottom
+            - e.querySelector('.cp-pt').getBoundingClientRect().top)""")
+        self.assertEqual(len(tapan), 3)
+        self.assertLessEqual(max(tapan), 1, "el contador no tapa la fuerza y la resistencia")
         self.assertIn("contador ×2", pagina.get_attribute(".rt.yo .cp >> nth=1", "title"), "el nombre entero sigue en la carta")
 
     def test_cada_carta_de_la_mesa_responde_al_clic(self):
