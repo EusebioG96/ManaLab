@@ -78,7 +78,10 @@ FECHA_BLOG_LEARN = "2026-11-20"
 FECHA_GUIAS_T3 = "2026-12-01"
 # Fecha de la guía de drafts (/mtg-arena-draft-tracker/ y /ja/mtg-arena-draft-tracker/, SEO fase B): la de su redacción. Mismas marcas que la anterior con ``GUIA_DRAFT``.
 FECHA_GUIA_DRAFT = "2026-12-04"
-_FECHA_BLOG = re.compile(r"\{\{FECHA_(BLOG_LEARN|GUIAS_T3|GUIA_DRAFT)(:texto)?\}\}")
+# Fecha de las guías de consejos (ML-556: /mtg-arena-play-draw-win-rate/, /mtg-win-rate-sample-size/ y sus /ja/): la del DESPLIEGUE. Si se publica otro
+# día, se cambia solo aquí y se regenera: de ella salen «Updated …» / «更新日 …» y el JSON-LD de las cuatro. Marcas: ``{{FECHA_GUIAS_CONSEJOS}}`` y ``:texto``.
+FECHA_GUIAS_CONSEJOS = "2026-12-28"
+_FECHA_BLOG = re.compile(r"\{\{FECHA_(BLOG_LEARN|GUIAS_T3|GUIAS_CONSEJOS|GUIA_DRAFT)(:texto)?\}\}")
 MESES_BLOG = {
     "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
     "es": ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
@@ -495,7 +498,7 @@ def fecha_blog_legible(iso: str, idioma: str) -> str:
 def aplicar_fecha_blog(fuente: str, relativa: Path) -> str:
     """Resuelve ``{{FECHA_BLOG_LEARN}}`` y ``{{FECHA_GUIAS_T3}}`` (ISO) y sus variantes ``:texto`` (en el idioma de la ruta) con ``FECHA_BLOG_LEARN`` y ``FECHA_GUIAS_T3``."""
     _, idioma = pagina_e_idioma(relativa)
-    fechas = {"BLOG_LEARN": FECHA_BLOG_LEARN, "GUIAS_T3": FECHA_GUIAS_T3, "GUIA_DRAFT": FECHA_GUIA_DRAFT}
+    fechas = {"BLOG_LEARN": FECHA_BLOG_LEARN, "GUIAS_T3": FECHA_GUIAS_T3, "GUIA_DRAFT": FECHA_GUIA_DRAFT, "GUIAS_CONSEJOS": FECHA_GUIAS_CONSEJOS}
     return _FECHA_BLOG.sub(lambda m: fecha_blog_legible(fechas[m.group(1)], idioma) if m.group(2) else fechas[m.group(1)], fuente)
 
 

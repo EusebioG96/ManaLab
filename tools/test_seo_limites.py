@@ -26,6 +26,7 @@ CJK = ("ja", "ko", "zh")
 MAX_ALT = 125
 # Título fijado por marketing (ML-343, ML-344): con « · ManaLab» pasaría de 60 caracteres (62 en inglés y 66 en español), así que no lleva la marca; decisión de Eusebio, 20/11; el resto de límites sí se le aplican
 TITULO_SIN_MARCA = ("player-log/index.html", "es/player-log/index.html",
+                    "mtg-arena-play-draw-win-rate/index.html", "ja/mtg-arena-play-draw-win-rate/index.html", "mtg-win-rate-sample-size/index.html", "ja/mtg-win-rate-sample-size/index.html",   # ML-556: títulos aprobados, sin la marca
                     # SEO T3: títulos fijados en el encargo, sin la marca (tienen que ir de la pregunta que busca la gente)
                     "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html")
 RE_DATOS_DE_EJEMPLO = re.compile(

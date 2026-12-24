@@ -102,6 +102,13 @@ por el campo `version` de `version.json`. Las menciones a versiones pasadas (his
 las 31 páginas; el workflow hace commit de `version.json` y de los `.html` que cambian. Nunca se editan plantillas para
 subir de versión. `tools/test_version_unica.py` falla si alguna página trae una versión de descarga distinta de la actual.
 
+### Fecha de las guías de consejos (ML-556)
+
+Las cuatro páginas `/mtg-arena-play-draw-win-rate/`, `/mtg-win-rate-sample-size/` y sus versiones en `/ja/` llevan la fecha del día en que se despliegan. Está en
+un solo sitio: `FECHA_GUIAS_CONSEJOS` (`AAAA-MM-DD`) en `tools/construir_web.py`. Si se publican otro día: cambia esa línea, ejecuta
+`python3 tools/construir_web.py` y haz commit de los `.html`. De ella salen «Updated …», «更新日 …» y las fechas del JSON-LD; los tests la leen de ahí. El
+`<lastmod>` del sitemap es aparte: lo pone el generador con la fecha del último commit de cada página, como en el resto de la web.
+
 ## Ver la web sin desplegarla (ML-329)
 
 Para ver los cambios en el navegador sin publicar nada:

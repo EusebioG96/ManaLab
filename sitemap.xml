@@ -359,6 +359,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-draft-tracker/"/>
   </url>
   <url>
+    <loc>https://manalab.es/mtg-arena-play-draw-win-rate/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-play-draw-win-rate/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-play-draw-win-rate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-play-draw-win-rate/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/ja/mtg-arena-play-draw-win-rate/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-play-draw-win-rate/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-play-draw-win-rate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-play-draw-win-rate/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/mtg-win-rate-sample-size/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-win-rate-sample-size/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-win-rate-sample-size/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-win-rate-sample-size/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/ja/mtg-win-rate-sample-size/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-win-rate-sample-size/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-win-rate-sample-size/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-win-rate-sample-size/"/>
+  </url>
+  <url>
     <loc>https://manalab.es/mtgo-match-history/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtgo-match-history/"/>

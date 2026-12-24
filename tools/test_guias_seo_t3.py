@@ -29,9 +29,9 @@ URL = {r: f"{SITIO}/{r}/" for r in NUEVAS}
 # Textos del encargo (sección 3 y 6 de claude/seo_guias_2026-12-01.md), tal cual
 DATOS = {
     G1: dict(
-        titulo="MTG Arena Match History and Win Rate: How to See Them",
-        desc=("MTG Arena doesn't show your past matches or your win rate. Here's what the game does show, why the log won't help later, "
-              "and how to start keeping a history."),
+        titulo="MTG Arena Match History: How to See Your Past Games",
+        desc=("MTG Arena has no match history screen. See what the game keeps, why the log only holds two sessions, "
+              "and how to save every match and your win rate."),
         h1="How to see your match history and win rate in MTG Arena",
         sub=("MTG Arena doesn't have a match history. There is no screen with your past matches, and no win rate by deck or by matchup. "
              "To have one, something has to record your matches as you play them: a tracker that reads Arena's log, or a spreadsheet you fill in by hand. "
@@ -84,12 +84,12 @@ DATOS = {
 FRASES = {
     G1: ("Arena doesn't show who you played, what they were playing, whether you were on the play or the draw, or how often a deck wins.",
          "It only keeps two sessions. Every time you start Arena, the old log is renamed Player-prev.log and the one before is deleted.",
-         "A 52% deck can be 70% against one deck and 30% against another.", "At least 20 matches before drawing conclusions about a matchup. Ten games is mostly noise.",
+         "A 52% deck can be 70% against one deck and 30% against another.", "At least 20 matches before reading anything into a matchup, and 50 before acting on it. How many matches you need →",
          "The best known are Untapped.gg, 17Lands (focused on Limited), Arena Tutor, MTGA Assistant and ManaLab.",
          "ManaLab saves every match you play in MTG Arena and Magic Online on your PC and shows your win rate by deck, by opponent and by play or draw, "
          "your opening hands and mulligans, and a turn-by-turn replay of each game.", "The app is free. Only the AI analysis is paid."),
     G1_JA: ("見られるのはここまでです。誰と対戦したか、相手が何を使っていたか、先攻か後攻か、どのデッキがどれくらい勝っているかは表示されません。",
-            "つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。", "結論を出すのは20対戦以上から。10ゲームでは、ほとんど偶然の差です。",
+            "つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。", "マッチアップの傾向を見るのは20対戦以上から。判断材料にするなら50対戦以上です。必要な試合数の目安 →",
             "ManaLabはMTGアリーナとMagic Onlineの全対戦をPCに保存し、デッキ別・相手別・先攻後攻別の勝率、初手とマリガン、ターンごとのリプレイを表示します。",
             "アプリは無料。有料なのは、追加のAI分析と応援メンバーシップ（どちらも任意）だけです。"),
     G2: ("Magic Online installs into a folder with a generated name inside C:\\Users\\<your user>\\AppData\\Local\\Apps\\2.0\\. The quickest way:",
@@ -106,9 +106,11 @@ TITULOS_H2 = {
 }
 ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides» / «Guías» / «ガイド»
     "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtg-arena-draft-tracker/", "MTG Arena draft tracker"), ("/mtgo-match-history/", "Magic Online match history"),
+           ("/mtg-arena-play-draw-win-rate/", "Play and draw win rate"), ("/mtg-win-rate-sample-size/", "How many matches you need"),
            ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker"), ("/obs/", "Scoreboard for OBS")],
     "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado"), ("/es/obs/", "Marcador para OBS")],
-    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"), ("/ja/obs/", "OBS用スコアボード")],
+    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"),
+           ("/ja/mtg-arena-play-draw-win-rate/", "先攻・後攻別の勝率"), ("/ja/mtg-win-rate-sample-size/", "必要な試合数の目安"), ("/ja/obs/", "OBS用スコアボード")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
 
