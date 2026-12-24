@@ -22,7 +22,7 @@
 
   <section lang="es" id="es">
     <h1>Política de privacidad</h1>
-    <p><strong>Última actualización:</strong> 22 de diciembre de 2026</p>
+    <p><strong>Última actualización:</strong> 24 de diciembre de 2026</p>
 
     <h2>1. Quién es el responsable</h2>
     <p>ManaLab es un proyecto personal y gratuito. Para cualquier cuestión sobre privacidad, escribe a <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>.</p>
@@ -75,7 +75,7 @@
 
     <h2>5. Terceros</h2>
     <ul>
-      <li><strong>Metafy (suscripción):</strong> procesa el pago de la suscripción y recibe tus datos de pago. Nosotros no vemos datos de tu tarjeta. Se aplica su política de privacidad.</li>
+      <li><strong>Metafy (suscripción):</strong> procesa el pago de la suscripción y recibe tus datos de pago. Nosotros no vemos datos de tu tarjeta. Se aplica su política de privacidad. Algunos creadores reciben una comisión si te suscribes a un plan de ManaLab con su enlace.</li>
       <li><strong>Resend:</strong> envía el correo con tu código, los reportes de bug y los mensajes del formulario de contacto y el enlace de descarga que pides por correo.</li>
       <li><strong>Cloudflare:</strong> aloja el servidor y puede registrar datos técnicos de las peticiones (como la IP), según su política.</li>
       <li><strong>DeepSeek:</strong> genera el análisis a partir de los datos de la partida.</li>
@@ -120,7 +120,7 @@
 
   <section lang="en" id="en">
     <h2 class="titulo">Privacy policy</h2>
-    <p><strong>Last updated:</strong> 22 December 2026</p>
+    <p><strong>Last updated:</strong> 24 December 2026</p>
 
     <h2>1. Who is responsible</h2>
     <p>ManaLab is a personal, free project. For any privacy question, write to <a href="mailto:manalab.app@gmail.com">manalab.app@gmail.com</a>.</p>
@@ -173,7 +173,7 @@
 
     <h2>5. Third parties</h2>
     <ul>
-      <li><strong>Metafy (subscription):</strong> processes the subscription payment and receives your payment details. We never see your card details. Its privacy policy applies.</li>
+      <li><strong>Metafy (subscription):</strong> processes the subscription payment and receives your payment details. We never see your card details. Its privacy policy applies. Some creators earn a commission if you subscribe to a ManaLab plan through their link.</li>
       <li><strong>Resend:</strong> sends the email with your code, bug reports and the messages from the contact form and the download link you ask for by email.</li>
       <li><strong>Cloudflare:</strong> hosts the server and may log technical request data (such as IP addresses) under its own policy.</li>
       <li><strong>DeepSeek:</strong> produces the analysis from the game data.</li>
