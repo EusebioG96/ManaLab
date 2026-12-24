@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Comprueba que la página de seguridad (en: /safety/, es: /es/seguridad/) nombra cada host al que se conecta la app (ML-281, RED-04).
+"""Comprueba que la página de seguridad (en: /safety/, es: /es/seguridad/, ja: /ja/safety/) nombra cada host al que se conecta la app
+(ML-281, RED-04) y cuenta cada conexión del apartado 3 de la política de privacidad.
 
 Uso:  python3 tools/test_conexiones_listadas.py
 """
@@ -9,10 +10,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 RAIZ = Path(__file__).resolve().parent.parent
-PAGINAS = {"en": RAIZ / "safety" / "index.html", "es": RAIZ / "es" / "seguridad" / "index.html"}
+PAGINAS = {"en": RAIZ / "safety" / "index.html", "es": RAIZ / "es" / "seguridad" / "index.html",
+           "ja": RAIZ / "ja" / "safety" / "index.html"}
 
 # Hosts de la app. Salen del inventario de salidas a la red de la app 3.0 (urlopen, fetch, iframe, <img src> de fuera) y hay que
-# MANTENERLA: si la app habla con un host nuevo, se añade aquí y a la página de seguridad en inglés y en español (y a privacidad).
+# MANTENERLA: si la app habla con un host nuevo, se añade aquí y a la página de seguridad en inglés, español y japonés (y a privacidad).
 HOSTS_DE_LA_APP = (
     "api.github.com",           # versión nueva (manalab_actualizar.URL_ULTIMA)
     "github.com",               # descarga del ZIP al pulsar «Actualizar ahora»
@@ -29,6 +31,77 @@ HOSTS_DE_LA_APP = (
 # Hosts de los scripts que cargan las páginas de la web (no la app). Un script de otro host obliga a revisar privacidad y seguridad (ML-325, WEB-09).
 HOSTS_DE_SCRIPTS_DE_LA_WEB = {"mdn.metafy.gg", "gc.zgo.at"}   # anuncios de MDN (Metafy) y estadísticas de visitas (GoatCounter)
 PRIVACIDAD = RAIZ / "privacy" / "index.html"
+
+# Cada conexión del apartado 3 de la política: su título en español y en inglés (la política no está en japonés) y la frase que la cuenta
+# en la página de seguridad de cada idioma. Una conexión nueva en la política obliga a añadirla aquí y en las tres páginas.
+CONEXIONES = (
+    {"politica": ("Listas de mazos del meta", "Meta deck lists"),
+     "es": "Cada 3 días descarga las listas actualizadas del meta de mazos", "en": "Every 3 days it downloads the updated meta deck lists",
+     "ja": "3日ごとに、最新のメタデッキリスト"},
+    {"politica": ("Metagame", "Metagame"),
+     "es": "Al abrir la pantalla Metagame, y como mucho una vez por hora y formato, descarga",
+     "en": "When you open the Metagame screen, and at most once an hour per format, it downloads", "ja": "「メタゲーム」画面を開くと"},
+    {"politica": ("Nombres de cartas", "Card names"),
+     "es": "Consulta Scryfall (", "en": "It queries Scryfall (", "ja": "カード名で Scryfall（"},
+    {"politica": ("Aviso de versión nueva", "New version notice"),
+     "es": "Una vez al día pregunta a GitHub", "en": "Once a day it asks GitHub", "ja": "1日1回、GitHub（"},
+    {"politica": ("Contenido de ManaLab", "ManaLab content"),
+     "es": "Al abrir y cada 6 horas descarga un pequeño archivo", "en": "When it opens and every 6 hours it downloads a small content file",
+     "ja": "起動時と6時間ごとに"},
+    {"politica": ("Banner de Metafy", "Metafy banner"),
+     "es": "Al final de Mi mesa carga", "en": "At the end of My table it loads", "ja": "マイテーブルの最後で"},
+    {"politica": ("Sección Aprender", "Learn section"),
+     "es": "La sección Aprender pide a un servidor de ManaLab su lista de guías",
+     "en": "The Learn section asks a ManaLab server for its list of guides", "ja": "「学ぶ」を開くと、ManaLabのサーバーにガイドの一覧を"},
+    {"politica": ("Cifras de los creadores destacados", "Featured creator figures"),
+     "es": "La app y la página Aprender envían", "en": "The app and the Learn page send", "ja": "アプリと「学ぶ」ページは"},
+    {"politica": ("Cifras anónimas de clics", "Anonymous click figures"),
+     "es": "Cuenta cuántos clics reciben el banner de Metafy", "en": "It counts how many clicks the Metafy banner",
+     "ja": "「学ぶ」のガイドがクリックされた回数を数え"},
+    {"politica": ("Botones de ManaTraders", "ManaTraders buttons"),
+     "es": "El botón «Conseguir en ManaTraders»", "en": "The “Get it on ManaTraders” button", "ja": "「ManaTradersで入手」ボタン"},
+    {"politica": ("Aviso anónimo de uso", "Anonymous usage notice"),
+     "es": "un aviso anónimo de uso: la fecha", "en": "an anonymous usage notice: the date", "ja": "匿名の利用通知をManaLabのサーバー"},
+    {"politica": ("Modo equipo", "Team mode"),
+     "es": "el modo equipo (una carpeta compartida", "en": "team mode (a shared folder", "ja": "チームモード（あなたが選んだ共有フォルダー"},
+    {"politica": ("Análisis con IA", "AI analysis"),
+     "es": "Cuando pulsas el botón de análisis con IA", "en": "When you press the AI analysis button", "ja": "AI分析のボタンを押すと"},
+    {"politica": ("Análisis gratis semanal", "Free weekly analysis"),
+     "es": "El análisis gratis semanal solo se conecta", "en": "The free weekly analysis only connects", "ja": "「無料分析」を押したときだけ"},
+    {"politica": ("Código de miembro", "Member code"),
+     "es": "El código de miembro solo se conecta", "en": "The member code only connects", "ja": "メンバーコードが通信するのは"},
+    {"politica": ("Ficha de creator", "Creator profile"),
+     "es": "La ficha de creator solo se envía", "en": "The creator profile is sent only", "ja": "Creatorプロフィールが送られるのは"},
+    {"politica": ("Packs de análisis", "Analysis packs"),
+     "es": "Con un pack de análisis", "en": "With an analysis pack", "ja": "分析パックでも"},
+    {"politica": ("Reportar un bug", "Report a bug"),
+     "es": "Cuando envías un reporte de bug", "en": "When you send a bug report", "ja": "設定から「バグを報告」で"},
+    {"politica": ("Informe semanal («Tu semana»)", "Weekly report (“Your week”)"),
+     "es": "El informe semanal solo se conecta", "en": "The weekly report only connects", "ja": "週間ふりかえりが通信するのは"},
+)
+APARTADO_3 = {"es": ('<section lang="es" id="es">', "<h2>3. Conexiones del programa</h2>"),
+              "en": ('<section lang="en" id="en">', "<h2>3. Connections made by the program</h2>")}
+SIN_INTERRUPTOR = {"en": "The anonymous usage notice has no switch", "es": "El aviso anónimo de uso no tiene interruptor",
+                   "ja": "匿名の利用通知にはスイッチがなく"}
+# (en la política, en la página de seguridad): el número aleatorio del aviso de uso se cuenta con las mismas palabras.
+NUMERO_ALEATORIO = {"en": "new for every notice and not tied to you or your computer, which only keeps a resent notice from being counted twice",
+                    "es": "distinto en cada aviso y sin relación contigo ni con tu equipo, que sirve solo para no contar dos veces un aviso reenviado"}
+
+
+def seccion_conexiones(idioma: str) -> str:
+    """El apartado «Todas las conexiones que hace» de la página de seguridad en `idioma`, sin el del marcador de OBS."""
+    texto = leer(idioma)
+    return texto[texto.index('id="conexiones"'):texto.index('id="marcador"')]
+
+
+def conexiones_de_la_politica(idioma: str) -> list[str]:
+    """Los títulos (en negrita, sin el punto ni los dos puntos finales) de cada punto del apartado 3 de la política en `idioma`."""
+    marca, titulo = APARTADO_3[idioma]
+    texto = leer_privacidad()
+    inicio = texto.index(titulo, texto.index(marca))
+    puntos = re.findall(r"<li\b[^>]*>(.*?)</li>", texto[inicio:texto.index("</ul>", inicio)], re.S)
+    titulos = [re.match(r"\s*<strong>(.*?)</strong>", punto, re.S) for punto in puntos]
+    return [t.group(1).rstrip(":.") if t else punto[:60] for t, punto in zip(titulos, puntos)]
 
 
 def leer(idioma: str) -> str:
@@ -76,6 +149,40 @@ class TestConexionesListadas(unittest.TestCase):
         self.assertIn("<strong>Featured creator figures:</strong>", privacidad)
         self.assertIn("el servidor no guarda tu IP", privacidad)
         self.assertIn("the server does not store your IP", privacidad)
+
+    def test_cada_conexion_de_la_politica_esta_en_la_lista(self):
+        for posicion, idioma in enumerate(APARTADO_3):
+            with self.subTest(idioma=idioma):
+                self.assertEqual(sorted(conexiones_de_la_politica(idioma)), sorted(c["politica"][posicion] for c in CONEXIONES),
+                                 "si la política cuenta una conexión nueva, añádela a CONEXIONES y a la página de seguridad en, es y ja")
+
+    def test_cada_conexion_de_la_politica_sale_en_seguridad(self):
+        for idioma in PAGINAS:
+            seccion = seccion_conexiones(idioma)
+            for conexion in CONEXIONES:
+                with self.subTest(idioma=idioma, conexion=conexion["politica"][0]):
+                    self.assertEqual(seccion.count(conexion[idioma]), 1)
+
+    def test_el_aviso_de_uso_no_tiene_interruptor_y_lo_dice(self):
+        for idioma, frase in SIN_INTERRUPTOR.items():
+            with self.subTest(idioma=idioma):
+                self.assertIn(frase, seccion_conexiones(idioma))
+
+    def test_el_numero_aleatorio_del_aviso_se_cuenta_como_en_la_politica(self):
+        for idioma, frase in NUMERO_ALEATORIO.items():
+            with self.subTest(idioma=idioma):
+                self.assertIn(frase, leer_privacidad())
+                self.assertIn(frase, seccion_conexiones(idioma))
+        self.assertIn("番号は通知ごとに異なり", seccion_conexiones("ja"))
+
+    def test_no_se_conecta_a_los_servidores_de_ninguno_de_los_dos_juegos(self):
+        """Magic Online lo lleva Daybreak, no Wizards: la página habla de los servidores de los dos juegos."""
+        frases = {"en": ("connect to their servers", "Wizards' servers"), "es": ("no se conecta a sus servidores", "servidores de Wizards"),
+                  "ja": ("ゲームのサーバーにも接続しません", "Wizardsのサーバー")}
+        for idioma, (buena, vieja) in frases.items():
+            with self.subTest(idioma=idioma):
+                self.assertIn(buena, leer(idioma))
+                self.assertNotIn(vieja, leer(idioma))
 
     def test_no_hay_inicio_de_sesion_con_metafy(self):
         for idioma in PAGINAS:
