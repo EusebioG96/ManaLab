@@ -55,7 +55,7 @@ def copia_con_ejemplos(destino: Path, cuantos: int) -> Path:
     (raiz / "video").symlink_to(RAIZ / "video")
     (raiz / "replay" / "ejemplos").mkdir(exist_ok=True)
     for n in range(1, cuantos + 1):
-        (raiz / f"replay/ejemplos/{n}.manalab").write_bytes(pruebas.empaquetar(pruebas.documento(pruebas.arena())))
+        (raiz / f"replay/ejemplos/{n}.manalab").write_bytes(pruebas.empaquetar(pruebas.documento(pruebas.mtgo() if n == 2 else pruebas.arena())))   # el segundo, de Magic Online
         shutil.copy(RAIZ / repeticion.IMAGEN, raiz / f"img/repeticion_{n}.jpg")
     poner_ejemplos(raiz, [ejemplo(n) for n in range(1, cuantos + 1)])
     return raiz

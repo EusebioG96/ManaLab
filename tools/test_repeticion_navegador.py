@@ -231,6 +231,22 @@ class TestLoQueSeVe(Base):
         pagina.keyboard.press("Escape")
         self.assertTrue(pagina.is_hidden(".rep-zoom"))
 
+    def test_en_el_telefono_los_contadores_de_dos_cartas_juntas_no_se_pisan(self):
+        partida = pruebas.arena()
+        con_ctr = [{"n": n, "g": 90100 + i, "i": 100 + i, "criatura": 1, "pt": "2/2", "ctr": {clase: 2}} for i, (n, clase) in enumerate((("Bayou Groff", "1"), ("Grizzly Bears", "7"), ("Runeclaw Bear", "1")))]
+        partida["detalle"]["eventos"][0]["d"]["cy"] = {"+": con_ctr}
+        pagina = self.abrir("es", 390, 844, movil=True)
+        self.ver(pagina, pruebas.documento(partida))
+        pagina.click(".rl-seg >> nth=2")
+        self.assertEqual(pagina.eval_on_selector_all(".rt.yo .cp-ctr", "x => x.map(e => e.innerText)"), ["+2", "×2", "+2"])
+        cajas = pagina.eval_on_selector_all(".rt.yo .cp-ctr", "x => x.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right]; })")
+        for izquierda, derecha in zip(cajas, cajas[1:]):
+            self.assertLessEqual(izquierda[1], derecha[0])
+        for n in range(3):
+            contador, fuerza = (pagina.locator(f".rt.yo .cp {clase}").nth(n).bounding_box() for clase in (".cp-ctr", ".cp-pt"))
+            self.assertLessEqual(contador["y"] + contador["height"], fuerza["y"] + 1, "el contador no tapa la fuerza y la resistencia")
+        self.assertIn("contador ×2", pagina.get_attribute(".rt.yo .cp >> nth=1", "title"), "el nombre entero sigue en la carta")
+
     def test_cada_carta_de_la_mesa_responde_al_clic(self):
         """La mesa inclinada pasa a 3D bajo el ratón: ninguna carta puede perder el clic en ese momento."""
         pagina = self.abrir("es")
@@ -446,7 +462,7 @@ class TestPartidaDeEjemplo(Base):
     def setUpClass(cls):
         super().setUpClass()
         cls.temporal = tempfile.TemporaryDirectory()
-        cls.raiz = copia_con_ejemplos(Path(cls.temporal.name), 1)
+        cls.raiz = copia_con_ejemplos(Path(cls.temporal.name), 2)
 
     @classmethod
     def tearDownClass(cls):
@@ -461,9 +477,19 @@ class TestPartidaDeEjemplo(Base):
         self.ver(pagina, pruebas.documento(pruebas.mtgo()))
         self.assertEqual(self.eventos()[2:], ["repeticion-abierta-es"])
 
+    def test_un_ejemplo_de_magic_online_tambien_se_ve_entero(self):
+        for idioma, ancho, alto, movil in (("en", 1366, 768, False), ("es", 390, 844, True)):
+            with self.subTest(idioma=idioma):
+                pagina = self.abrir(idioma, ancho, alto, movil, cola="ejemplo-2/")
+                pagina.wait_for_selector(".rep-sup")
+                self.assertEqual(self.eventos(), [RUTAS[idioma] + "ejemplo-2/", "repeticion-ejemplo-2"])
+                self.assertEqual(len(self.recorrer(pagina)), 17)
+                self.assertNotIn(pruebas.RIVAL, pagina.evaluate("document.documentElement.outerHTML"))
+                self.assertEqual(self.fallos, [])
+
     def test_la_pagina_principal_la_enlaza(self):
         pagina = self.abrir("ja")
-        self.assertEqual(pagina.get_attribute(".rep-ejemplos a", "href"), "/ja/replay/ejemplo-1/")
+        self.assertEqual(pagina.get_attribute(".rep-ejemplos li:first-child a", "href"), "/ja/replay/ejemplo-1/")
         self.sin_desplazamiento_lateral(pagina)
 
 

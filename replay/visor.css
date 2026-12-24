@@ -337,7 +337,9 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
 .cp-n { right: -3px; top: -4px; }
 .cp:has(.cp-pt, .cp-ley) .cp-n { right: auto; left: 50%; transform: translateX(-50%); }
 .cp-n small { font-size: inherit; font-weight: 400; color: var(--apagado); }
-.cp-ctr { left: -3px; bottom: -3px; color: var(--ok); }
+.cp-ctr { left: -3px; bottom: -3px; color: var(--ok); --letras: var(--larga); }
+.cp-ctr .corta { display: none; }
+.cp:has(.cp-pt, .cp-ley) .cp-ctr { bottom: 16px; }   /* encima de la fuerza y la resistencia, que si no quedaban tapadas */
 .cp-dano { left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ko); color: var(--sobre-acento); border-color: transparent; font-size: 13px; padding: 3px 6px; }
 .cp.girada .cp-pt { right: 2px; }
 /* carta de relleno (sin imagen todavía, sin conexión o sin descarga activada). El nombre (.cp-rn) es blanco y se lee sobre el extremo
@@ -460,6 +462,12 @@ button.rz:hover, button.rz[aria-expanded="true"] { background: var(--sup3); colo
   .rj-nom { flex: 1 0 100%; order: -1; }
   .rj.yo .rj-nom { text-align: right; }
   .rj-vida b { font-size: 36px; }
+}
+/* y los contadores, en corto: con su nombre pisan a la carta de al lado */
+@container rep (max-width: 520px) {
+  .cp-ctr { --letras: var(--corta); }
+  .cp-ctr .larga { display: none; }
+  .cp-ctr .corta { display: inline; }
 }
 .rl-num.oculto { visibility: hidden; }
 

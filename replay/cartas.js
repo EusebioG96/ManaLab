@@ -139,6 +139,11 @@
     contadores(carta) {
       return (carta.ctr || []).map(([clase, n]) => `${clase || this.rotulos.contador} ×${n}`).join(" · ");
     }
+    /* Los contadores sobre la carta: «contador ×2» o, donde no cabe (el estilo elige), «×2» y «+2» si son de +1/+1 */
+    insigniaDeContadores(carta, largo) {
+      const signos = { "+1/+1": "+", "-1/-1": "−" }, corto = carta.ctr.map(([clase, n]) => (signos[clase] || "×") + n).join(" ");
+      return crear("b", { clase: "cp-ctr", estilo: { "--larga": largo.length, "--corta": corto.length } }, crear("span", { clase: "larga", texto: largo }), crear("span", { clase: "corta", texto: corto }));
+    }
     icono(clase, dibujo, rotulo) { return crear("i", { clase: "cp-ico " + clase, title: rotulo }, icono(dibujo)); }
 
     /* El botón de una carta. `o`: {n: cuántas iguales, giradas, enMano, fantasma, nueva, foco, danio, bloqueaA: [nombres]} */
@@ -152,7 +157,7 @@
         carta.pt ? this.insignia("cp-pt" + (carta.danio ? " mal" : ""), carta.pt) : null,
         Number.isInteger(carta.lealtad) ? this.insignia("cp-ley", carta.lealtad) : null,
         n > 1 ? this.insignia("cp-n", `×${n}`, o.giradas && o.giradas < n ? crear("small", { texto: `(${o.giradas} ${r.giradas})` }) : null) : null,
-        ctr ? this.insignia("cp-ctr", ctr) : null,
+        ctr ? this.insigniaDeContadores(carta, ctr) : null,
         carta.ataca ? this.icono("ataca", "ataca", r.ataca) : null, bloquea ? this.icono("bloquea", "bloquea", r.bloquea) : null,
         o.nueva ? this.icono("nuevo", "mas", r.nueva) : null, o.fantasma ? this.icono("sale", "menos", r.saleDelCampo) : null,
         o.danio ? crear("b", { clase: "cp-dano", texto: `−${o.danio}` }) : null);
