@@ -28,10 +28,11 @@ PAGINAS_SIN_ANUNCIO = ("404.html", "logs/index.html", "anuncio/index.html", "no-
                        "sorteo/index.html", "sorteo/en/index.html", "es/sorteo/index.html",
                        "player-log/index.html", "es/player-log/index.html",
                        "mtg-arena-match-history/index.html", "ja/mtg-arena-match-history/index.html", "mtg-arena-draft-tracker/index.html", "ja/mtg-arena-draft-tracker/index.html", "mtgo-match-history/index.html", "ja/safety/index.html",
+                       "mtg-arena-play-draw-win-rate/index.html", "ja/mtg-arena-play-draw-win-rate/index.html", "mtg-win-rate-sample-size/index.html", "ja/mtg-win-rate-sample-size/index.html",
                        "blog/learn-mtg-arena-guides/index.html", "es/blog/learn-mtg-arena-guides/index.html",
                        "pt/blog/learn-mtg-arena-guides/index.html", "ja/blog/learn-mtg-arena-guides/index.html",
                        "replay/index.html", "es/repeticion/index.html", "pt/replay/index.html", "ja/replay/index.html")  # blog, decisión del coordinador (ML-345); sorteo: redirecciones (ML-342); player-log: sin anuncio, decisión de Eusebio, 20/11 (ML-343); repetición: abre archivos ajenos, sin guiones de terceros (ML-553)
-PREFIJO_SIN_ANUNCIO = "guia/"
+PREFIJOS_SIN_ANUNCIO = ("guia/", "c/")          # guías y páginas para los alumnos de un coach (ML-555)
 
 # Textos por idioma: etiqueta encima del hueco y anuncio de casa (casa_*: los aprobó Eusebio el 18/11/2026; el japonés sin revisar por un nativo).
 TEXTOS = {
@@ -56,7 +57,7 @@ _MARCA = re.compile(r"\{\{HUECO_MDN(:suelto)?\}\}\n?")
 def sin_anuncio(relativa: Path) -> bool:
     """¿Es ``relativa`` (un .html relativo a la raíz) una página que no lleva anuncio?"""
     ruta = relativa.as_posix()
-    return ruta in PAGINAS_SIN_ANUNCIO or ruta.startswith(PREFIJO_SIN_ANUNCIO) or bool(construir_repeticion.slug_de(relativa))
+    return ruta in PAGINAS_SIN_ANUNCIO or ruta.startswith(PREFIJOS_SIN_ANUNCIO) or bool(construir_repeticion.slug_de(relativa))
 
 
 def html_hueco(idioma: str, suelto: bool = False, posicion: int = 1) -> str:

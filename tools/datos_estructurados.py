@@ -40,6 +40,8 @@ NOMBRE_PAGINA = {
     "mtg-arena-match-history/index.html": "MTG Arena match history", "ja/mtg-arena-match-history/index.html": "MTGアリーナの戦績の見方",
     "mtg-arena-draft-tracker/index.html": "MTG Arena draft tracker", "ja/mtg-arena-draft-tracker/index.html": "MTGアリーナのドラフト記録",
     "mtgo-match-history/index.html": "Magic Online match history", "ja/safety/index.html": "安全性",
+    "mtg-arena-play-draw-win-rate/index.html": "Play and draw win rate", "ja/mtg-arena-play-draw-win-rate/index.html": "先攻・後攻別の勝率",
+    "mtg-win-rate-sample-size/index.html": "How many matches you need", "ja/mtg-win-rate-sample-size/index.html": "必要な試合数の目安",
     "obs/index.html": "Scoreboard for OBS", "es/obs/index.html": "Marcador para OBS", "pt/obs/index.html": "Placar para OBS", "ja/obs/index.html": "OBS用スコアボード",
     "replay/index.html": "Watch a game turn by turn", "es/repeticion/index.html": "Mira una partida turno a turno",
     "pt/replay/index.html": "Veja uma partida turno a turno", "ja/replay/index.html": "ゲームをターンごとに見返す",
@@ -123,7 +125,7 @@ def _json_ld(grafo: list[dict]) -> str:
 def migas(relativa: Path, arbol: _Arbol, pagina: str) -> dict | None:
     """BreadcrumbList (Inicio del idioma › página) de una página interior; ``None`` en las portadas y donde no toca."""
     ruta = relativa.as_posix()
-    if ruta in PORTADAS or ruta.startswith("404") or ruta.startswith(("anuncio/", "google", "logs/", "no-contar/")):
+    if ruta in PORTADAS or ruta.startswith("404") or ruta.startswith(("anuncio/", "google", "logs/", "no-contar/", "c/")):
         return None
     if ruta.startswith("guia/"):
         idioma = ruta.removeprefix("guia/guia_manalab_").removesuffix(".html")

@@ -61,6 +61,16 @@ Cada botón de descarga envía un evento propio: `<tipo>-<página>-<idioma>[-<po
 se escribe el nombre: se pone `{{EVENTO:descarga}}` o `{{EVENTO:descarga:hero}}` (con posición si la página tiene varios botones) y
 `construir_web.py` lo completa con la página y el idioma de la ruta. `tools/test_eventos_descarga.py` vigila el patrón y que no se repita ningún nombre.
 
+### Páginas para los alumnos de un coach (ML-555)
+
+`/c/<id>/` es la página que un coach manda a sus alumnos antes de la primera clase. Las tres salen de `plantillas/coach/coach.tpl` y de la lista
+`COACHES` de `tools/construir_coaches.py` (no tienen `.pagina`). Para añadir un coach: una línea en `COACHES` con su id (solo minúsculas y cifras),
+nombre e idioma, `python3 tools/construir_web.py` y commit del `.html` nuevo. Si su idioma no está en `TEXTOS`, hay que escribir también los textos.
+
+Llevan `noindex`, no van en el sitemap, no tienen anuncio y ninguna página las enlaza. Sin logo ni foto del coach hasta que él dé su OK. Eventos, sin
+idioma: `descarga-coach-<id>`, `descarga-movil-coach-<id>`, `compartir-movil-coach-<id>` y `descarga-repetida-coach-<id>`; `origen.js` les añade el
+origen como a los demás (p. ej. `descarga-coach-palhares-ref-metafy`). Lo vigila `tools/test_paginas_coach.py`.
+
 ### Aviso tras pulsar «Descargar» (ML-503)
 
 En ordenador, el primer clic en un botón de descarga (`a[data-descarga][data-goatcounter-click]`, sin la caja de teléfono) baja el ZIP y cuenta
@@ -76,6 +86,18 @@ salen en su propio prefijo en `metricas_semanales.py` y no se suman a las descar
 - La lógica está en `descarga.js` (bloque «aviso tras pulsar»). Para el segundo clic se para el evento en captura sobre `document` (`count.js` escucha en
   el propio botón); `origen.js` también captura ahí: usar solo `stopPropagation`. Si el aviso falla, no se para ningún clic.
 - Pruebas: `tools/test_aviso_descarga.py` (estáticas y con Playwright; GitHub se intercepta).
+
+### Origen de la visita y métricas semanales (ML-379, ML-551)
+
+`origen.js` añade al final de los eventos `descarga-*`, `correo-movil-*` y `compartir-movil-*` de dónde vino la visita: `-utm-<campaña>` o, si la
+dirección no trae campaña, `-ref-<clase>` (`x`, `google`, `metafy`, `instagram`, `chatgpt`, `ia`, `bing`, `buscador`, `youtube`, `twitch`, `reddit`,
+`note`, `mtgwiki`, `fandom`, `directo` u `otro`). Un dominio nuevo se añade a `DOMINIOS` (o a `APPS`, si es una app de Android) y su caso a `CLASES`
+en `tools/test_origen_eventos.py`; sin el caso, el test falla.
+
+`metricas_semanales.py` agrupa los eventos por prefijo (`GRUPOS_EVENTOS`): `descarga_clics`, `descarga_repetida`, `descarga_movil` (incluido en
+`descarga_clics`) y `caja_movil`, con su desglose por origen. GoatCounter no lista los eventos sin token, así que hoy el resumen no trae los que
+llevan origen. Descargas nuevas estimadas = ZIP de la semana menos `.sha256` de la semana. Este repositorio y `historico.json` son públicos:
+aquí no va ninguna clave ni cifra de usuarios de la app.
 
 ### Enlace por correo en el teléfono (ML-295)
 
@@ -101,6 +123,13 @@ por el campo `version` de `version.json`. Las menciones a versiones pasadas (his
 `tools/generar_version_json.py` (workflow `version_json.yml`, al publicar una release) escribe `version.json` y regenera
 las 31 páginas; el workflow hace commit de `version.json` y de los `.html` que cambian. Nunca se editan plantillas para
 subir de versión. `tools/test_version_unica.py` falla si alguna página trae una versión de descarga distinta de la actual.
+
+### Fecha de las guías de consejos (ML-556)
+
+Las cuatro páginas `/mtg-arena-play-draw-win-rate/`, `/mtg-win-rate-sample-size/` y sus versiones en `/ja/` llevan la fecha del día en que se despliegan. Está en
+un solo sitio: `FECHA_GUIAS_CONSEJOS` (`AAAA-MM-DD`) en `tools/construir_web.py`. Si se publican otro día: cambia esa línea, ejecuta
+`python3 tools/construir_web.py` y haz commit de los `.html`. De ella salen «Updated …», «更新日 …» y las fechas del JSON-LD; los tests la leen de ahí. El
+`<lastmod>` del sitemap es aparte: lo pone el generador con la fecha del último commit de cada página, como en el resto de la web.
 
 ## Ver la web sin desplegarla (ML-329)
 

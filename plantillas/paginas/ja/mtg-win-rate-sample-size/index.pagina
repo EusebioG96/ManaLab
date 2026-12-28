@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>MTGの勝率は何マッチで信頼できる？｜試合数と誤差の目安</title>
+<meta content="6勝9敗では、そのマッチアップが不利とはまだ言えません。MTGの勝率を判断材料にするには何マッチ必要か、試合数ごとの誤差を表にまとめました。" name="description"/>
+<link href="https://manalab.es/ja/mtg-win-rate-sample-size/" rel="canonical"/>
+<link href="https://manalab.es/mtg-win-rate-sample-size/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-win-rate-sample-size/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/mtg-win-rate-sample-size/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="ja_JP" property="og:locale"/>
+<meta content="MTGの勝率は何マッチで信頼できる？｜試合数と誤差の目安" property="og:title"/>
+<meta content="6勝9敗では、そのマッチアップが不利とはまだ言えません。MTGの勝率を判断材料にするには何マッチ必要か、試合数ごとの誤差を表にまとめました。" property="og:description"/>
+<meta content="https://manalab.es/ja/mtg-win-rate-sample-size/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLabのダッシュボード。今日のセッション、連勝記録、進行中の対戦" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="MTGの勝率は何マッチで信頼できる？｜試合数と誤差の目安" name="twitter:title"/>
+<meta content="6勝9敗では、そのマッチアップが不利とはまだ言えません。MTGの勝率を判断材料にするには何マッチ必要か、試合数ごとの誤差を表にまとめました。" name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/ja/mtg-win-rate-sample-size/#article", "headline": "勝率は何マッチから信頼できる？", "description": "6勝9敗では、そのマッチアップが不利とはまだ言えません。MTGの勝率を判断材料にするには何マッチ必要か、試合数ごとの誤差を表にまとめました。", "inLanguage": "ja", "mainEntityOfPage": "https://manalab.es/ja/mtg-win-rate-sample-size/", "datePublished": "{{FECHA_GUIAS_CONSEJOS}}", "dateModified": "{{FECHA_GUIAS_CONSEJOS}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "MTGアリーナだけの話ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Magic Onlineでも紙でも同じです。"}}, {"@type": "Question", "name": "ゲームとマッチ、どちらで数えますか？", "acceptedAnswer": {"@type": "Answer", "text": "BO3のデッキ別・マッチアップ別はマッチで、先攻・後攻はゲームで数えます。"}}, {"@type": "Question", "name": "この数字の根拠は？", "acceptedAnswer": {"@type": "Answer", "text": "割合の標準的な誤差の式、1.96 × √(0.25 ÷ n) です。近似なので、20マッチ未満では特に粗くなります。"}}, {"@type": "Question", "name": "同じデッキ相手に50マッチ集めるには？", "acceptedAnswer": {"@type": "Answer", "text": "ほとんどの人は集まりません。似たデッキをまとめて見るか、「不明」のままにしておきましょう。"}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=i}}
+{{> css_tabla_guia}}</style></head>
+<body>
+{{> cabecera_ja_interior 1=g5}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">勝率 · 試合数</div>
+<h1>勝率は何マッチから信頼できる？</h1>
+<p class="sub">思っているより多く必要です。20マッチ時点の勝率には、上下に約22ポイントの誤差があります。50マッチで約14ポイント、100マッチで約10ポイントです。あるデッキに6勝9敗でも、まだ不利なマッチアップとは言えません。15マッチでは、五分の可能性も十分にあります。</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="tabla">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">表</div>
+<h2 id="tabla-titulo">勝率の誤差の目安</h2>
+</div>
+<div class="mtgo-caja sola">
+<table class="tabla-guia" aria-labelledby="tabla-titulo">
+<thead><tr><th scope="col">マッチ数</th><th scope="col">勝率の誤差（目安）</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>約31ポイント</td></tr>
+<tr><th scope="row">20</th><td>約22ポイント</td></tr>
+<tr><th scope="row">30</th><td>約18ポイント</td></tr>
+<tr><th scope="row">50</th><td>約14ポイント</td></tr>
+<tr><th scope="row">100</th><td>約10ポイント</td></tr>
+<tr><th scope="row">200</th><td>約7ポイント</td></tr>
+<tr><th scope="row">400</th><td>約5ポイント</td></tr>
+</tbody>
+</table>
+<p>これは勝率が50%前後のときの、おおよその95%の誤差です。例：20マッチで12勝8敗なら勝率60%ですが、実際の勝率はおそらく38%〜82%のどこかにあります。</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="usar">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">使い方</div>
+<h2>数字ごとの判断</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>同じデッキ相手に15マッチ未満：</b>そのマッチアップは「まだ不明」として扱い、試合数を増やしましょう。</li><li><b>15〜30マッチ：</b>ヒント程度です。リストを変える理由にはなりませんが、試合内容を見直す価値はあります。</li><li><b>50マッチ以上：</b>判断材料にできます。</li><li><b>デッキ全体：</b>勝率だけで評価するなら、100マッチは回しましょう。</li><li><b>小さな変更</b>（サイドボードを2枚入れ替えるなど）で動く勝率は1〜2ポイントです。現実的な試合数では結果から判断できないので、試合内容で判断しましょう。</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion" id="trampas">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">落とし穴</div>
+<h2>数字にだまされる理由</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>連敗は普通に起こります。</b>勝率50%のプレイヤーでも、5マッチ続けて負ける確率は約3%あります。1シーズンの間には何度か起こります。</li><li><b>記憶に残るのは悪い試合です。</b>悔しい負けは覚えていますが、普通の勝ちは忘れます。</li><li><b>絞り込むほど試合数は減ります。</b>100マッチを10種類のマッチアップと先攻・後攻に分けると、1マスあたり約5マッチしか残りません。</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="preguntas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">FAQ</div><h2>よくある質問</h2></div>
+<div class="preguntas">
+<details open><summary>MTGアリーナだけの話ですか？</summary>
+<p>いいえ。Magic Onlineでも紙でも同じです。</p></details>
+<details open><summary>ゲームとマッチ、どちらで数えますか？</summary>
+<p>BO3のデッキ別・マッチアップ別はマッチで、<a href="/ja/mtg-arena-play-draw-win-rate/">先攻・後攻</a>はゲームで数えます。</p></details>
+<details open><summary>この数字の根拠は？</summary>
+<p>割合の標準的な誤差の式、1.96 × √(0.25 ÷ n) です。近似なので、20マッチ未満では特に粗くなります。</p></details>
+<details open><summary>同じデッキ相手に50マッチ集めるには？</summary>
+<p>ほとんどの人は集まりません。似たデッキをまとめて見るか、「不明」のままにしておきましょう。</p></details>
+</div>
+<p class="actualizado">更新日 {{FECHA_GUIAS_CONSEJOS:texto}} · ManaLab</p>
+</div>
+</section>
+<section class="seccion" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">次のステップ</div>
+<h2>ManaLabに数えてもらう</h2>
+<p>ManaLabはMTGアリーナとMagic Onlineの全マッチを保存し、デッキ別・マッチアップ別の勝率を、その勝敗数と一緒に表示します。どの数字を信頼できるかが一目でわかります。</p>
+<p>アプリは無料。有料はAI分析のみです。</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>無料ダウンロード</span></a></p>
+<p class="nota-descarga">バージョン <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">他のバージョン</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLabはパソコンで使います</h4>
+<p class="movil-txt">自分にリンクを送って、パソコンでダウンロードしてください。</p>
+<p><button class="boton prim" data-compartir data-copiado="リンクをコピーしました" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/ja/mtg-win-rate-sample-size/" type="button"><span>リンクを自分に送る</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">それでもZIPをダウンロード</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Windows 10 / 11。ZIPを展開して、ManaLab.exeを開きます。インストールは不要です。</p>
+<p class="nota-smartscreen" data-solo-pc>展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。</p>
+<p class="nota-smartscreen"><a href="/ja/safety/">安全ですか？ご自身で確認できます→</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_ja_learn}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>
