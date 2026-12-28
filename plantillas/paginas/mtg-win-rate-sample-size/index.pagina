@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>MTG Win Rate: How Many Matches Before It Means Anything</title>
+<meta content="A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on." name="description"/>
+<link href="https://manalab.es/mtg-win-rate-sample-size/" rel="canonical"/>
+<link href="https://manalab.es/mtg-win-rate-sample-size/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-win-rate-sample-size/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/mtg-win-rate-sample-size/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="MTG Win Rate: How Many Matches Before It Means Anything" property="og:title"/>
+<meta content="A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on." property="og:description"/>
+<meta content="https://manalab.es/mtg-win-rate-sample-size/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ManaLab dashboard with today's session, win streak and a match in progress" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="MTG Win Rate: How Many Matches Before It Means Anything" name="twitter:title"/>
+<meta content="A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/mtg-win-rate-sample-size/#article", "headline": "How many matches before a win rate means something?", "description": "A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on.", "inLanguage": "en", "mainEntityOfPage": "https://manalab.es/mtg-win-rate-sample-size/", "datePublished": "{{FECHA_GUIAS_CONSEJOS}}", "dateModified": "{{FECHA_GUIAS_CONSEJOS}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is this only for MTG Arena?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's the same for Magic Online and for paper."}}, {"@type": "Question", "name": "Should I count games or matches?", "acceptedAnswer": {"@type": "Answer", "text": "Matches for decks and matchups in best-of-three. Games for play and draw. Play and draw win rate →"}}, {"@type": "Question", "name": "Where do these numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It's an approximation, and a rough one under 20 matches."}}, {"@type": "Question", "name": "How do I reach 50 matches against one deck?", "acceptedAnswer": {"@type": "Answer", "text": "Most players never do. Group similar decks together, or accept that the matchup stays unknown."}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=h}}
+{{> css_tabla_guia}}</style></head>
+<body>
+{{> cabecera_en 1=g5}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<div class="eti">WIN RATE · SAMPLE SIZE</div>
+<h1>How many matches before a win rate means something?</h1>
+<p class="sub">More than you think. After 20 matches, a win rate can be off by about 22 points in either direction. After 50, by about 14. After 100, by about 10. A 6-9 record against a deck isn&#x27;t a bad matchup yet: with 15 matches, it could still be an even one.</p>
+</div>
+</div>
+</section>
+<section class="seccion" id="tabla">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">The table</div>
+<h2 id="tabla-titulo">How far off a win rate can be</h2>
+</div>
+<div class="mtgo-caja sola">
+<table class="tabla-guia" aria-labelledby="tabla-titulo">
+<thead><tr><th scope="col">Matches played</th><th scope="col">The win rate can be off by about</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>31 points</td></tr>
+<tr><th scope="row">20</th><td>22 points</td></tr>
+<tr><th scope="row">30</th><td>18 points</td></tr>
+<tr><th scope="row">50</th><td>14 points</td></tr>
+<tr><th scope="row">100</th><td>10 points</td></tr>
+<tr><th scope="row">200</th><td>7 points</td></tr>
+<tr><th scope="row">400</th><td>5 points</td></tr>
+</tbody>
+</table>
+<p>These are rough 95% margins for a win rate near 50%. An example: 12-8 after 20 matches is 60%, and the real figure is probably somewhere between 38% and 82%.</p>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="usar">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">How to use it</div>
+<h2>What to do with each number</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>Under 15 matches against a deck:</b> treat the matchup as unknown. Keep playing it.</li><li><b>15 to 30:</b> a hint. Worth a closer look at how the games went, not a reason to change your list.</li><li><b>50 or more:</b> act on it.</li><li><b>A whole deck:</b> give it 100 matches before judging it by win rate alone.</li><li><b>Small changes</b>, like swapping two sideboard cards, move a win rate by a point or two. Results can&#x27;t show that at any realistic number of matches. Judge those by how the games play out.</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion" id="trampas">
+<div class="envoltura">
+<div class="cab-sec">
+<div class="eti">The traps</div>
+<h2>Why the numbers fool people</h2>
+</div>
+<div class="mtgo-caja sola">
+<ul><li><b>Streaks are normal.</b> For a player who wins half their matches, any run of five has about a 3% chance of being five losses. Over a season, that happens more than once.</li><li><b>Memory keeps the bad ones.</b> The losses that hurt stay with you; the routine wins don&#x27;t.</li><li><b>Every filter cuts the sample.</b> A hundred matches split into ten matchups, on the play and on the draw, leaves about five in each box.</li></ul>
+</div>
+</div>
+</section>
+<section class="seccion franja" id="preguntas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">FAQ</div><h2>Questions</h2></div>
+<div class="preguntas">
+<details open><summary>Is this only for MTG Arena?</summary>
+<p>No. It&#x27;s the same for Magic Online and for paper.</p></details>
+<details open><summary>Should I count games or matches?</summary>
+<p>Matches for decks and matchups in best-of-three. Games for play and draw. <a href="/mtg-arena-play-draw-win-rate/">Play and draw win rate&nbsp;→</a></p></details>
+<details open><summary>Where do these numbers come from?</summary>
+<p>From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It&#x27;s an approximation, and a rough one under 20 matches.</p></details>
+<details open><summary>How do I reach 50 matches against one deck?</summary>
+<p>Most players never do. Group similar decks together, or accept that the matchup stays unknown.</p></details>
+</div>
+<p class="actualizado">Updated {{FECHA_GUIAS_CONSEJOS:texto}} · ManaLab</p>
+</div>
+</section>
+<section class="seccion" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">Next step</div>
+<h2>Let ManaLab keep the count</h2>
+<p>ManaLab saves every match you play in MTG Arena and Magic Online and shows each win rate next to the record behind it, by deck and by matchup, so you can see at a glance which numbers to trust.</p>
+<p>The app is free. Only the AI analysis is paid.</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Download free</span></a></p>
+<p class="nota-descarga">Version <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">other versions</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLab runs on your computer</h4>
+<p class="movil-txt">Send yourself the link and download it there.</p>
+<p><button class="boton prim" data-compartir data-copiado="Link copied" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/mtg-win-rate-sample-size/" type="button"><span>Send me the link</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Download the ZIP anyway</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Requirements: Windows 10 or 11. Unzip the file and open ManaLab.exe. Nothing to install.</p>
+<p class="nota-smartscreen" data-solo-pc>Before unzipping, right-click the ZIP › Properties › tick <b>Unblock</b> › OK. If a warning still appears, click <b>More info › Run anyway</b>.</p>
+<p class="nota-smartscreen"><a href="/safety/">Is it safe? Check it yourself →</a></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_en 2=c}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>
