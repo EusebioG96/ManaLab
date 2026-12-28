@@ -172,6 +172,9 @@ Lo prueba `tools/test_vista_previa.py`.
 - **Visitas y eventos**: los envía `contar.js` con una imagen: la ruta de la página, `repeticion-abierta-<idioma>`, `repeticion-ejemplo-<n>` y los de descarga con su origen.
 - **Partidas de ejemplo**: se añaden a `plantillas/repeticion/ejemplos.json` (el formato, en la cabecera de `construir_repeticion.py`), se genera la web y salen su página en los
   cuatro idiomas, su tarjeta en la principal y su entrada en el sitemap. Con la lista vacía no se genera nada.
+- **Publicar un ejemplo**: `python3 tools/publicar_ejemplo.py partida.manalab` (un solo match). Lo limpia por lista de permitidos (nombres, notas,
+  coach, mazos y chat fuera), se niega si queda algún nombre, hace su imagen con Playwright, lo apunta en `ejemplos.json` y regenera la web.
+  `--slug`, `--nombre` e `--imagen` para cambiar lo que sale solo. Después, commit. Se quita borrando su entrada y regenerando.
 - **Pruebas**: `test_repeticion_paginas.py` (estáticas) y `test_repeticion_navegador.py` (los motores que tenga Playwright; tarda unos cuatro minutos), con las partidas
   inventadas de `partidas_de_prueba.py`.
 
