@@ -77,6 +77,18 @@ salen en su propio prefijo en `metricas_semanales.py` y no se suman a las descar
   el propio botón); `origen.js` también captura ahí: usar solo `stopPropagation`. Si el aviso falla, no se para ningún clic.
 - Pruebas: `tools/test_aviso_descarga.py` (estáticas y con Playwright; GitHub se intercepta).
 
+### Origen de la visita y métricas semanales (ML-379, ML-551)
+
+`origen.js` añade al final de los eventos `descarga-*`, `correo-movil-*` y `compartir-movil-*` de dónde vino la visita: `-utm-<campaña>` o, si la
+dirección no trae campaña, `-ref-<clase>` (`x`, `google`, `metafy`, `instagram`, `chatgpt`, `ia`, `bing`, `buscador`, `youtube`, `twitch`, `reddit`,
+`note`, `mtgwiki`, `fandom`, `directo` u `otro`). Un dominio nuevo se añade a `DOMINIOS` (o a `APPS`, si es una app de Android) y su caso a `CLASES`
+en `tools/test_origen_eventos.py`; sin el caso, el test falla.
+
+`metricas_semanales.py` agrupa los eventos por prefijo (`GRUPOS_EVENTOS`): `descarga_clics`, `descarga_repetida`, `descarga_movil` (incluido en
+`descarga_clics`) y `caja_movil`, con su desglose por origen. GoatCounter no lista los eventos sin token, así que hoy el resumen no trae los que
+llevan origen. Descargas nuevas estimadas = ZIP de la semana menos `.sha256` de la semana. Este repositorio y `historico.json` son públicos:
+aquí no va ninguna clave ni cifra de usuarios de la app.
+
 ### Enlace por correo en el teléfono (ML-295)
 
 Las cuatro portadas llevan en su `<template id="bloque-movil">` la marca `{{CORREO_MOVIL txt="…"}}`. Con `URL_ENLACE_CORREO = ""` en
