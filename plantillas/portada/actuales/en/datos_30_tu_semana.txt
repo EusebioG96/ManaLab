@@ -1,1 +1,1 @@
-With AI Coach, “Your week” sends a summary of your numbers once a week, with no names or cards, so the AI can write the text.
+With AI Coach, opening “Your week” (with 10 or more matches that week) sends a summary of your numbers, with no names or cards, so the AI can write the text.

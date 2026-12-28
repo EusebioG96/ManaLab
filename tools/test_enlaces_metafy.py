@@ -244,7 +244,7 @@ class TestTextosDeLaIa(unittest.TestCase):
 
     def test_privacidad_cuenta_la_suscripcion_con_metafy(self):
         html = _texto(RAIZ / "privacy" / "index.html")
-        for idioma, fecha in {"es": "22 de diciembre de 2026", "en": "22 December 2026"}.items():
+        for idioma, fecha in {"es": "24 de diciembre de 2026", "en": "24 December 2026"}.items():
             with self.subTest(idioma=idioma):
                 bloque = html[html.index(f'<section lang="{idioma}"'):]
                 bloque = bloque[:bloque.index("</section>")]

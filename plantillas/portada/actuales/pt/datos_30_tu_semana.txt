@@ -1,1 +1,1 @@
-Com o AI Coach, “Sua semana” envia uma vez por semana um resumo dos seus números, sem nomes nem cartas, para a IA escrever o texto.
+Com o AI Coach, ao abrir “Sua semana” (com 10 matches ou mais na semana), é enviado um resumo dos seus números, sem nomes nem cartas, para a IA escrever o texto.
