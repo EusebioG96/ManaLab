@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from construir_coaches import COACHES  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://manalab.es"
@@ -144,7 +145,8 @@ class TestDetectaRotos(unittest.TestCase):
 
 
 # Páginas que nadie enlaza a propósito: redirecciones, comprobación de Google, páginas técnicas y el anuncio que carga la app
-SIN_ENLACE_ENTRANTE = ("/404.html", "/anuncio/", "/logs/", "/no-contar/", "/google8d4ac26b3d7a5735.html", "/sorteo/", "/sorteo/en/", "/es/sorteo/")
+SIN_ENLACE_ENTRANTE = ("/404.html", "/anuncio/", "/logs/", "/no-contar/", "/google8d4ac26b3d7a5735.html", "/sorteo/", "/sorteo/en/", "/es/sorteo/",
+                       *(f"/c/{ident}/" for ident in COACHES))   # ML-555: se mandan por enlace, ninguna página las enlaza
 
 
 def url_de_pagina(pagina: Path, raiz: Path = RAIZ) -> str:
