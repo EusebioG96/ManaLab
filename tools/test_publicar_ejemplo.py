@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
@@ -130,6 +131,14 @@ class TestPublicar(unittest.TestCase):
         self.assertEqual(json.loads(self.lista.read_text(encoding="utf-8")), [])
         self.assertFalse((self.raiz / "replay" / "ejemplos").exists())
         self.assertEqual((self.raiz / "sitemap.xml").read_bytes(), antes)
+
+    def test_si_falla_la_imagen_la_web_queda_como_estaba(self):
+        fallo = mock.patch.object(publicar_ejemplo, "hacer_imagen", side_effect=publicar_ejemplo.NoSePublica("sin imagen"))
+        with fallo, self.assertRaises(publicar_ejemplo.NoSePublica):
+            publicar_ejemplo.publicar(self.raiz, archivo(self.carpeta, partida_con_todo()))
+        self.assertEqual(json.loads(self.lista.read_text(encoding="utf-8")), [])
+        for sobra in ("replay/ejemplos/1.manalab", "img/repeticion_1.jpg", "replay/magic-online-modern"):
+            self.assertFalse((self.raiz / sobra).exists(), sobra)
 
 
 if __name__ == "__main__":
