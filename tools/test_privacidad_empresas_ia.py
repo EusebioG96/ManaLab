@@ -3,6 +3,8 @@
 español y en inglés, que van a empresas de IA con servidores fuera de España, sin prometer qué hacen con ellos, y cómo preguntar. Dice
 también qué se manda: la pregunta del jugador en el análisis de pago, y ni pregunta ni nombre del mazo en el gratis.
 
+Las páginas de seguridad, las de Magic Online y las guías dicen lo mismo en pocas palabras, sin prometer que no sale ningún nombre.
+
 Uso:  python3 tools/test_privacidad_empresas_ia.py
 """
 import hashlib
@@ -39,6 +41,35 @@ ENVIA = {
 }
 FECHA = {"es": "<strong>Última actualización:</strong> 29 de diciembre de 2026</p>",
          "en": "<strong>Last updated:</strong> 29 December 2026</p>"}
+# página de seguridad: (lo que se envía y qué nombres se quitan, adónde van los datos)
+SEGURIDAD = {
+    "safety": ("as long as it recognizes them; the rest of the question is sent as you write it",
+               "AI companies with servers outside Spain and the European Union"),
+    "es/seguridad": ("siempre que los reconozca; el resto de la pregunta va tal como la escribes",
+                     "empresas de IA con servidores fuera de España y de la Unión Europea"),
+    "ja/safety": ("認識できる限り取り除きます。質問のそれ以外の部分は、書いたとおりに送ります", "スペインと欧州連合（EU）の外にサーバーを置くAI企業"),
+}
+# página de Magic Online: (la frase que dice la verdad, la promesa que no puede volver)
+MAGIC_ONLINE = {
+    "magic-online": ("from the question too, as long as it recognizes them", "never your name"),
+    "es/magic-online": ("también de la pregunta, siempre que los reconozca", "nunca tu nombre"),
+}
+# guía: (punto de privacidad: el nombre del mazo y la pregunta van, salvo en el gratis; apartado del coach IA; promesa que no puede volver)
+GUIAS = {
+    "es": ("salvo en el análisis gratis semanal", "siempre que los reconozca", "sin nombres)"),
+    "en": ("except in the free weekly analysis", "as long as it recognizes them", "no names)"),
+    "de": ("außer bei der wöchentlichen Gratis-Analyse", "sofern es sie erkennt", "ohne Namen)"),
+    "fr": ("sauf dans l'analyse gratuite hebdomadaire", "à condition de les reconnaître", "sans noms)"),
+    "it": ("tranne nell'analisi gratuita settimanale", "purché li riconosca", "senza nomi)"),
+    "pt": ("menos na análise grátis semanal", "desde que os reconheça", "sem nomes)"),
+    "ja": ("週1回の無料分析では含まれません", "認識できる限り取り除きます", "名前なし）"),
+    "ko": ("주간 무료 분석에는 포함되지 않습니다", "인식하는 한 제거합니다", "이름 제외)"),
+    "zh": ("但每周免费分析不会", "删除它识别出的你和对手的名字", "不含名字）"),
+}
+
+
+def _leer(ruta: str) -> str:
+    return (RAIZ / ruta).read_text(encoding="utf-8").replace("&#x27;", "'")
 
 
 def _nombra_una_empresa(texto: str) -> bool:
@@ -103,6 +134,30 @@ class TestEmpresasDeIa(unittest.TestCase):
         for idioma, fecha in FECHA.items():
             with self.subTest(idioma=idioma):
                 self.assertIn(fecha, _seccion(idioma))
+
+
+class TestResumenesDeLaWeb(unittest.TestCase):
+    def test_seguridad_dice_que_nombres_se_quitan_y_donde_van_los_datos(self):
+        for pagina, frases in SEGURIDAD.items():
+            texto = _leer(f"{pagina}/index.html")
+            for frase in frases:
+                with self.subTest(pagina=pagina, frase=frase):
+                    self.assertIn(frase, texto)
+
+    def test_magic_online_no_promete_que_nunca_sale_tu_nombre(self):
+        for pagina, (frase, promesa) in MAGIC_ONLINE.items():
+            texto = _leer(f"{pagina}/index.html")
+            with self.subTest(pagina=pagina):
+                self.assertEqual(texto.count(frase), 2)     # el texto visible y el JSON-LD
+                self.assertNotIn(promesa, texto)
+
+    def test_las_guias_dicen_que_nombres_van_en_el_analisis(self):
+        for idioma, (punto, coach, promesa) in GUIAS.items():
+            texto = _leer(f"guia/guia_manalab_{idioma}.html")
+            with self.subTest(idioma=idioma):
+                self.assertIn(punto, texto)
+                self.assertIn(coach, texto)
+                self.assertNotIn(promesa, texto)
 
 
 if __name__ == "__main__":
