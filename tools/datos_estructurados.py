@@ -34,6 +34,8 @@ NOMBRE_PAGINA = {
     "player-log/index.html": "Player.log guide", "es/player-log/index.html": "Guía del Player.log",
     "learn/index.html": "Learn", "es/aprender/index.html": "Aprender", "pt/aprender/index.html": "Aprender",
     "ja/learn/index.html": "学ぶ",
+    "es/mtg-arena-match-history/index.html": "Historial de partidas de MTG Arena",
+    "pt/mtg-arena-match-history/index.html": "Histórico de partidas do MTG Arena",
     "mtg-arena-match-history/index.html": "MTG Arena match history", "ja/mtg-arena-match-history/index.html": "MTGアリーナの戦績の見方",
     "mtg-arena-draft-tracker/index.html": "MTG Arena draft tracker", "ja/mtg-arena-draft-tracker/index.html": "MTGアリーナのドラフト記録",
     "mtgo-match-history/index.html": "Magic Online match history", "ja/safety/index.html": "安全性",

@@ -248,7 +248,7 @@ class TestGuiasNuevas(unittest.TestCase):
 
 class TestHreflangYSitemap(unittest.TestCase):
     GRUPOS = {
-        "guia_en_ja": {"en": f"{SITIO}/{G1}/", "ja": f"{SITIO}/{G1_JA}/", "x-default": f"{SITIO}/{G1}/"},
+        "historial_arena": {"pt-BR": f"{SITIO}/pt/{G1}/", "es": f"{SITIO}/es/{G1}/", "en": f"{SITIO}/{G1}/", "ja": f"{SITIO}/{G1_JA}/", "x-default": f"{SITIO}/{G1}/"},
         "mtgo": {"en": f"{SITIO}/{G2}/", "x-default": f"{SITIO}/{G2}/"},
         "seguridad": {"en": f"{SITIO}/safety/", "es": f"{SITIO}/es/seguridad/", "ja": f"{SITIO}/ja/safety/", "x-default": f"{SITIO}/safety/"},
     }

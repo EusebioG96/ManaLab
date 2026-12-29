@@ -65,7 +65,7 @@ DATOS = {
                    "How do I reach 50 matches against one deck?"],
         siguiente=("ManaLab saves every match you play in MTG Arena and Magic Online and shows each win rate next to the record behind it, by deck and by matchup, "
                    "so you can see at a glance which numbers to trust. The app is free. Only the AI analysis is paid."),
-        enlaces=[f"/{G4}/"], huella="bd2d2821cc1f8a04"),
+        enlaces=[f"/{G4}/", "/mtg-arena-match-history/", "/mtgo-match-history/"], huella="a5d4a6269253b9c1"),
     G5_JA: dict(
         titulo="MTGの勝率は何マッチで信頼できる？｜試合数と誤差の目安",
         desc="6勝9敗では、そのマッチアップが不利とはまだ言えません。MTGの勝率を判断材料にするには何マッチ必要か、試合数ごとの誤差を表にまとめました。",
