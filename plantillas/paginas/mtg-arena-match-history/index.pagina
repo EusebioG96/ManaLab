@@ -7,6 +7,8 @@
 <link href="https://manalab.es/mtg-arena-match-history/" rel="canonical"/>
 <link href="https://manalab.es/mtg-arena-match-history/" hreflang="en" rel="alternate"/>
 <link href="https://manalab.es/ja/mtg-arena-match-history/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/pt/mtg-arena-match-history/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/es/mtg-arena-match-history/" hreflang="es" rel="alternate"/>
 <link href="https://manalab.es/mtg-arena-match-history/" hreflang="x-default" rel="alternate"/>
 <meta content="#0d100f" name="theme-color"/>
 <meta content="index, follow" name="robots"/>
@@ -67,6 +69,7 @@
 <li><span><b>It only keeps two sessions.</b> Every time you start Arena, the old log is renamed Player-prev.log and the one before is deleted.</span></li>
 <li><span><b>The match data is only written if "Detailed Logs (Plugin Support)" is on</b>, in Options › Account. It&#x27;s off by default.</span></li>
 </ol>
+<p class="enlace-seccion"><b>Want to save yesterday’s games?</b> Before restarting Arena, copy Player.log and Player-prev.log to another folder if they exist. In ManaLab, open <a href="/guia/guia_manalab_en.html#importar">History › ⋯ › Import games</a> and choose the Arena log option. If <a href="/detailed-logs/">Detailed Logs</a> was off when you played, turning it on now only helps with future games.</p>
 <p class="enlace-seccion">So the log is where a history comes from, but it isn&#x27;t one. <a href="/player-log/">Where Player.log is and why it can be empty →</a></p>
 </div>
 </section>
@@ -93,6 +96,7 @@
 </div>
 <div class="mtgo-caja sola">
 <ul><li><b>Win rate by matchup</b>, not overall. A 52% deck can be 70% against one deck and 30% against another.</li><li><b><a href="/mtg-arena-play-draw-win-rate/">Play vs draw.</a></b> If you win much less on the draw, your hand keeps may be the problem.</li><li><b>Mulligans.</b> How often you mulligan and how you do after one.</li><li><b>At least 20 matches</b> before reading anything into a matchup, and 50 before acting on it. <a href="/mtg-win-rate-sample-size/">How many matches you need →</a></li></ul>
+<p><a href="/mtg-win-rate-sample-size/#calculator">Calculate your win rate and see how much the sample size matters</a>.</p>
 </div>
 </div>
 </section>

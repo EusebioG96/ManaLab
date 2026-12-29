@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Historial de partidas de MTG Arena y win rate · ManaLab</title>
+<meta content="¿Puedes recuperar la partida de ayer en MTG Arena? Revisa los dos archivos de registro en Windows y aprende a guardar tus partidas y tu porcentaje de victorias." name="description"/>
+<link href="https://manalab.es/es/mtg-arena-match-history/" rel="canonical"/>
+<link href="https://manalab.es/mtg-arena-match-history/" hreflang="en" rel="alternate"/>
+<link href="https://manalab.es/ja/mtg-arena-match-history/" hreflang="ja" rel="alternate"/>
+<link href="https://manalab.es/pt/mtg-arena-match-history/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://manalab.es/es/mtg-arena-match-history/" hreflang="es" rel="alternate"/>
+<link href="https://manalab.es/mtg-arena-match-history/" hreflang="x-default" rel="alternate"/>
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="article" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="Historial de partidas de MTG Arena y win rate · ManaLab" property="og:title"/>
+<meta content="¿Puedes recuperar la partida de ayer en MTG Arena? Revisa los dos archivos de registro en Windows y aprende a guardar tus partidas y tu porcentaje de victorias." property="og:description"/>
+<meta content="https://manalab.es/es/mtg-arena-match-history/" property="og:url"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Panel de ManaLab con la sesión de hoy, la racha de victorias y una partida en curso" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="Historial de partidas de MTG Arena y win rate · ManaLab" name="twitter:title"/>
+<meta content="¿Puedes recuperar la partida de ayer en MTG Arena? Revisa los dos archivos de registro en Windows y aprende a guardar tus partidas y tu porcentaje de victorias." name="twitter:description"/>
+<meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/es/mtg-arena-match-history/#article", "headline": "Cómo ver tu historial de partidas en MTG Arena", "description": "¿Puedes recuperar la partida de ayer en MTG Arena? Revisa los dos archivos de registro en Windows y aprende a guardar tus partidas y tu porcentaje de victorias.", "inLanguage": "es", "mainEntityOfPage": "https://manalab.es/es/mtg-arena-match-history/", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Puedo recuperar las partidas de la semana pasada?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cuántas veces hayas abierto Arena desde entonces. Si ya no están en los registros y no guardaste una copia ni usaste un tracker, activar el registro hoy no recupera esas partidas."}}, {"@type": "Question", "name": "¿Una sesión equivale a una partida?", "acceptedAnswer": {"@type": "Answer", "text": "Una sesión abarca el tiempo entre abrir y cerrar Arena. Si jugaste seis partidas sin salir, las seis pueden estar en el mismo archivo."}}, {"@type": "Question", "name": "¿Puedo hacerlo en el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "ManaLab funciona en Windows 10 y 11. Las partidas que juegues en el móvil no se escriben en el archivo de tu PC."}}]}]}</script>
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=h}}
+.guia-log .muestra { margin: 24px auto 0; max-width: 880px; }
+.guia-log .muestra img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 12px; }
+.guia-log .muestra figcaption { margin-top: 12px; color: var(--texto2); font-size: 15px; line-height: 1.5; }
+.guia-log .muestra a { display: block; }
+.guia-log .mtgo-caja code { overflow-wrap: anywhere; white-space: normal; }
+</style></head>
+<body>
+{{> cabecera_es 1=historial}}
+<main class="guia-log" id="inicio">
+<section class="portada solo">
+<div class="envoltura"><div>
+<div class="eti">MTG Arena · Windows</div>
+<h1>Cómo ver tu historial de partidas en MTG Arena</h1>
+<p class="sub">MTG Arena muestra tu rango y el resultado del evento en curso. Para buscar una partida anterior en Windows, revisa los archivos de las dos últimas sesiones antes de volver a abrir el juego. Solo sirven si ya tenías activados los registros detallados.</p>
+</div></div>
+</section>
+<section class="seccion" id="arena">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">01 / Tu última partida</div><h2>¿Sigue en tu PC la partida de ayer?</h2></div>
+<div class="mtgo-caja sola">
+<p><b>Si acabas de jugar, evita reiniciar Arena hasta hacer una copia.</b> Al arrancar, el juego sustituye el registro anterior.</p>
+<ul>
+<li>Pega <code class="ruta-copiable">%USERPROFILE%\AppData\LocalLow\Wizards Of The Coast\MTGA</code> en la barra de direcciones del Explorador de archivos.</li>
+<li>Copia <code>Player.log</code> (última sesión) y <code>Player-prev.log</code> (sesión anterior), si existen, a otra carpeta. Comprueba las fechas y conserva los originales.</li>
+<li>En ManaLab abre <b>Historial › ⋯ › Importar partidas › Log de Arena o Magic Online</b>. Selecciona la copia que corresponda a la hora en que jugaste.</li>
+</ul>
+<p>¿El archivo existe pero no aparecen las partidas? <a href="/es/player-log/">Comprueba por qué puede estar vacío</a>. Evita publicar el registro completo.</p>
+</div></div>
+</section>
+<section class="seccion franja" id="log">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">02 / Próximas partidas</div><h2>Cómo guardar las siguientes partidas</h2></div>
+<div class="mtgo-caja sola">
+<p>En Arena abre <b>Opciones › Cuenta</b> y activa «Registros detallados (compatibilidad con complementos)». Reinicia Arena una vez. <a href="/es/registro-detallado/">Ver dónde está la opción</a>.</p>
+<p>Abre ManaLab en Windows, inicia el registro y juega una partida completa. Al terminar, busca tu mazo en Historial. <a href="/guia/guia_manalab_es.html#importar">Consulta la guía de importación</a> si jugaste con el programa cerrado.</p>
+<p><a href="https://mtgarena-support.wizards.com/hc/en-us/articles/360000726823-Creating-Log-Files-on-PC-Mac-Steam" hreflang="en">Documentación de registros de Wizards (en inglés)</a>.</p>
+</div></div>
+</section>
+<section class="seccion" id="formas">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">03 / Tus opciones</div><h2>Tres formas de guardar tu historial</h2></div>
+<div class="mtgo-caja sola">
+<p><b>1. Un tracker.</b> Un programa que lee el registro mientras juegas y guarda cada partida. Todos necesitan los registros detallados activados. Los más conocidos son Untapped.gg, 17Lands (centrado en Limitado), Arena Tutor, MTGA Assistant y ManaLab. Cambia qué guarda cada uno, si pide cuenta y adónde van tus datos: míralo antes de elegir.</p>
+<p><b>2. Una hoja de cálculo.</b> Una fila por match: fecha, formato, tu mazo, el del rival, si vas primero o segundo, mulligans y resultado. Funciona y es privada, pero hay que rellenarla cada vez.</p>
+<p><b>3. El rango y la pantalla del evento.</b> Si solo quieres saber si subes, te basta con el rango. No te dirá por qué.</p>
+</div></div>
+</section>
+<section class="seccion franja" id="opciones">
+<div class="envoltura">
+<div class="cab-sec"><div class="eti">04 / Victorias</div><h2>Cómo calcular tu porcentaje de victorias</h2></div>
+<div class="mtgo-caja sola">
+<p>Filtra por mazo y formato. Si ganas 12 de 20 matches sin empates, tu porcentaje es 12 ÷ 20 × 100 = <b>60 %</b>. En un match al mejor de tres, un 2-1 cuenta como un match ganado y dos partidas ganadas de tres. Elige la unidad antes de comparar dos mazos.</p>
+<figure class="muestra"><a href="/img/es_partida.webp"><img alt="Historial de ManaLab con la mano inicial y el resultado de un match" loading="lazy" decoding="async" width="1366" height="860" src="/img/es_partida.webp"/></a>
+<figcaption>Datos de ejemplo. En un match al mejor de tres, selecciona cada partida para comparar la mano inicial con la que conservaste.</figcaption></figure>
+</div></div>
+</section>
+<section class="seccion" id="preguntas"><div class="envoltura"><div class="cab-sec"><h2>Preguntas frecuentes</h2></div>
+<div class="preguntas">
+<details open><summary>¿Puedo recuperar las partidas de la semana pasada?</summary><p>Depende de cuántas veces hayas abierto Arena desde entonces. Si ya no están en los registros y no guardaste una copia ni usaste un tracker, activar el registro hoy no recupera esas partidas.</p></details>
+<details open><summary>¿Una sesión equivale a una partida?</summary><p>Una sesión abarca el tiempo entre abrir y cerrar Arena. Si jugaste seis partidas sin salir, las seis pueden estar en el mismo archivo.</p></details>
+<details open><summary>¿Puedo hacerlo en el móvil?</summary><p>ManaLab funciona en Windows 10 y 11. Las partidas que juegues en el móvil no se escriben en el archivo de tu PC.</p></details>
+</div></div></section>
+<section class="seccion franja" id="siguiente">
+<div class="envoltura">
+<div class="apoyo uno">
+<div>
+<div class="eti">Siguiente paso</div>
+<h2>Guarda tu próxima partida con ManaLab</h2>
+<p>Historial local en tu PC, repeticiones y estadísticas por mazo. El registro es gratis y no necesitas cuenta. El análisis adicional con IA es opcional y de pago.</p>
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Descargar gratis</span></a></p>
+<p class="nota-descarga">Versión <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">otras versiones</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">ManaLab funciona en tu PC</h4>
+<p class="movil-txt">Comparte el enlace para abrirlo en el ordenador.</p>
+<p><button class="boton prim" data-compartir data-copiado="Enlace copiado" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es/es/mtg-arena-match-history/" type="button"><span>Compartir enlace</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Descargar el ZIP de todas formas</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">ZIP para Windows 10 y 11. <a href="/es/seguridad/">Verifica el archivo</a> antes de extraerlo y abrir ManaLab.exe.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+{{> pie_es 2=b}}
+
+<script defer="" src="/descarga.js"></script>
+<script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+</html>
