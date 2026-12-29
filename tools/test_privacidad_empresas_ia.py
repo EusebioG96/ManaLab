@@ -23,7 +23,7 @@ HUELLAS = frozenset({
     "c857d09db23e6822",
 })
 PAISES = re.compile(r"Estados Unidos|EE\.\s?UU|United States|\bChina\b")
-PROMESAS = re.compile(r"entrenar|\btrain", re.I)   # no todas las empresas dicen si entrenan con los datos: la política no promete nada
+PROMESAS = re.compile(r"entrenar|\btrain", re.IGNORECASE)   # no todas las empresas dicen si entrenan con los datos: la política no promete nada
 CORREO = 'href="mailto:manalab.app@gmail.com"'
 # idioma: (ancla de las empresas, la frase de los servidores y los puntos del apartado 3 que mandan datos a la IA)
 PUNTOS = {
