@@ -28,9 +28,22 @@
 <meta content="MTG Win Rate: How Many Matches Before It Means Anything" name="twitter:title"/>
 <meta content="A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on." name="twitter:description"/>
 <meta content="https://manalab.es/img/og-3.0.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/mtg-win-rate-sample-size/#article", "headline": "How many matches before a win rate means something?", "description": "A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on.", "inLanguage": "en", "mainEntityOfPage": "https://manalab.es/mtg-win-rate-sample-size/", "datePublished": "{{FECHA_GUIAS_CONSEJOS}}", "dateModified": "{{FECHA_GUIAS_CONSEJOS}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is this only for MTG Arena?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's the same for Magic Online and for paper."}}, {"@type": "Question", "name": "Should I count games or matches?", "acceptedAnswer": {"@type": "Answer", "text": "Matches for decks and matchups in best-of-three. Games for play and draw. Play and draw win rate →"}}, {"@type": "Question", "name": "Where do these numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It's an approximation, and a rough one under 20 matches."}}, {"@type": "Question", "name": "How do I reach 50 matches against one deck?", "acceptedAnswer": {"@type": "Answer", "text": "Most players never do. Group similar decks together, or accept that the matchup stays unknown."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://manalab.es/mtg-win-rate-sample-size/#article", "headline": "How many matches before a win rate means something?", "description": "A 6-9 record against a deck proves almost nothing. A simple table of how many matches you need before a win rate in Magic is worth acting on.", "inLanguage": "en", "mainEntityOfPage": "https://manalab.es/mtg-win-rate-sample-size/", "datePublished": "{{FECHA_GUIAS_CONSEJOS}}", "dateModified": "{{FECHA_GUIAS_CONSEJOS}}", "author": {"@id": "https://manalab.es/#org"}, "publisher": {"@id": "https://manalab.es/#org"}, "image": "https://manalab.es/img/og-3.0.jpg"}, {"@type": "Organization", "@id": "https://manalab.es/#org", "name": "ManaLab", "url": "https://manalab.es/", "logo": {"@type": "ImageObject", "url": "https://manalab.es/img/icono-192.png", "width": 192, "height": 192}, "alternateName": "Mana Lab", "sameAs": ["https://x.com/ManaLabApp", "https://github.com/EusebioG96/ManaLab", "https://www.instagram.com/manalabapp/", "https://metafy.gg/@manalab"]}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is this only for MTG Arena?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's the same for Magic Online and for paper."}}, {"@type": "Question", "name": "Should I count games or matches?", "acceptedAnswer": {"@type": "Answer", "text": "Matches for decks and matchups in best-of-three. Games for play and draw. Play and draw win rate →"}}, {"@type": "Question", "name": "Where do these numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It's an approximation, and a rough one under 20 matches. The calculator uses the Wilson interval, which works better with few matches."}}, {"@type": "Question", "name": "How do I reach 50 matches against one deck?", "acceptedAnswer": {"@type": "Answer", "text": "Most players never do. Group similar decks together, or accept that the matchup stays unknown."}}]}]}</script>
 <link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=h}}
-{{> css_tabla_guia}}</style></head>
+{{> css_tabla_guia}}
+.win-calc { margin-top: 30px; border: 1px solid var(--linea); border-radius: 14px; padding: clamp(16px,3vw,30px); background: var(--panel2); scroll-margin-top: 100px; }
+.win-calc h3 { margin: 0 0 8px; }
+.win-calc .wc-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
+.win-calc label { font-weight: 500; color: var(--texto); }
+.win-calc input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; border-radius: 6px; background: #101514; color: #ece6d6; border: 1px solid #808a83; padding: 10px 12px; font: 20px/1.4 var(--f-mono); }
+.win-calc input:focus-visible { outline: 2px solid #edc05b; outline-offset: 3px; }
+.win-calc output { display: block; color: #f0c66b; font-size: clamp(18px,2.4vw,25px); line-height: 1.4; font-weight: 600; }
+.win-calc .wc-range { height: 8px; background: #424a47; border-radius: 6px; margin: 20px 0 10px; position: relative; }
+.win-calc .wc-range span { position: absolute; background: #e6b95e; height: 100%; border-radius: 6px; }
+.win-calc .wc-range i { height: 18px; width: 4px; background: #fff; top: -5px; transform: translateX(-50%); position: absolute; box-shadow: 0 0 0 1px #111; }
+.win-calc .wc-scale { display: flex; justify-content: space-between; font: 13px/1.5 var(--f-mono); color: var(--texto2); }
+.win-calc .wc-note { color: var(--texto2); font-size: 15px; line-height: 1.6; margin-bottom: 0; }
+</style></head>
 <body>
 {{> cabecera_en 1=g5}}
 <main class="guia-log" id="inicio">
@@ -62,7 +75,19 @@
 <tr><th scope="row">400</th><td>5 points</td></tr>
 </tbody>
 </table>
-<p>These are rough 95% margins for a win rate near 50%. An example: 12-8 after 20 matches is 60%, and the real figure is probably somewhere between 38% and 82%.</p>
+<p>These are rough 95% margins for a win rate near 50%. An example: 12-8 after 20 matches is 60%. The table puts the real figure between 38% and 82%. The calculator below uses a more precise method and gives 39% to 78%.</p>
+<div class="win-calc" id="calculator" hidden>
+<h3>MTG win rate calculator</h3>
+<p id="wc-hint">Enter wins and losses for one deck and format. Leave out draws. Count a best-of-three match once. The numbers stay in this tab.</p>
+<div class="wc-row">
+<label for="wc-wins">Wins<input type="number" id="wc-wins" inputmode="numeric" step="1" min="0" max="999999" value="12" required aria-describedby="wc-hint"></label>
+<label for="wc-losses">Losses<input type="number" id="wc-losses" inputmode="numeric" step="1" min="0" max="999999" value="8" required aria-describedby="wc-hint"></label>
+</div>
+<output for="wc-wins wc-losses" aria-live="polite" aria-atomic="true"></output>
+<div class="wc-plot" aria-hidden="true"><div class="wc-range"><span></span><i></i></div><div class="wc-scale"><span>0%</span><span>50%</span><span>100%</span></div></div>
+<p class="wc-note">The white mark shows your observed win rate. The gold band is a 95% Wilson confidence interval. It assumes independent matches with a stable chance of winning. Mixing decks or changing opponents can make it misleading.</p>
+</div>
+<p class="enlace-seccion">Need your record? <a href="/mtg-arena-match-history/">Find your MTG Arena match history</a> or <a href="/mtgo-match-history/">check your MTGO results</a>.</p>
 </div>
 </div>
 </section>
@@ -97,7 +122,7 @@
 <details open><summary>Should I count games or matches?</summary>
 <p>Matches for decks and matchups in best-of-three. Games for play and draw. <a href="/mtg-arena-play-draw-win-rate/">Play and draw win rate&nbsp;→</a></p></details>
 <details open><summary>Where do these numbers come from?</summary>
-<p>From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It&#x27;s an approximation, and a rough one under 20 matches.</p></details>
+<p>From the standard margin of error for a proportion: 1.96 × √(0.25 ÷ n). It&#x27;s an approximation, and a rough one under 20 matches. The calculator uses the Wilson interval, which works better with few matches.</p></details>
 <details open><summary>How do I reach 50 matches against one deck?</summary>
 <p>Most players never do. Group similar decks together, or accept that the matchup stays unknown.</p></details>
 </div>
@@ -134,5 +159,6 @@
 {{> pie_en 2=c}}
 
 <script defer="" src="/descarga.js"></script>
+<script defer src="/mtg-win-rate-sample-size/calculator.js"></script>
 <script defer src="/origen.js"></script><script data-goatcounter="https://manalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>

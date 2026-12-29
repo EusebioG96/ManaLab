@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://manalab.es/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/"/>
@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://manalab.es/es/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/"/>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://manalab.es/pt/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/"/>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://manalab.es/es/registro-detallado/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/detailed-logs/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/registro-detallado/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/detailed-logs/"/>
@@ -332,16 +332,38 @@
   </url>
   <url>
     <loc>https://manalab.es/mtg-arena-match-history/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-match-history/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/mtg-arena-match-history/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-match-history/"/>
   </url>
   <url>
     <loc>https://manalab.es/ja/mtg-arena-match-history/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-match-history/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-match-history/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/pt/mtg-arena-match-history/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-match-history/"/>
+  </url>
+  <url>
+    <loc>https://manalab.es/es/mtg-arena-match-history/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://manalab.es/pt/mtg-arena-match-history/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://manalab.es/es/mtg-arena-match-history/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-arena-match-history/"/>
   </url>
   <url>
@@ -374,7 +396,7 @@
   </url>
   <url>
     <loc>https://manalab.es/mtg-win-rate-sample-size/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://manalab.es/mtg-win-rate-sample-size/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://manalab.es/ja/mtg-win-rate-sample-size/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://manalab.es/mtg-win-rate-sample-size/"/>

@@ -61,7 +61,7 @@ def _paginas_publicadas():
 
 
 class TestEstatico(unittest.TestCase):
-    def test_las_37_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
+    def test_las_39_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
         con_boton = 0
         for ruta in _paginas_publicadas():
             html = ruta.read_text(encoding="utf-8")
@@ -76,7 +76,7 @@ class TestEstatico(unittest.TestCase):
                     self.assertRegex(html, r'</template>\n<script[^>]*src="/descarga\.js"')
                 else:
                     self.assertNotIn("aviso-descarga", html)
-        self.assertEqual(con_boton, 41 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)) + len(construir_web.construir_coaches.COACHES))   # con 4 por cada partida de ejemplo (ML-553) y las de los coaches (ML-555)
+        self.assertEqual(con_boton, 43 + 4 * len(construir_repeticion.leer_ejemplos(RAIZ)) + len(construir_web.construir_coaches.COACHES))   # 2 guías de historial ES y PT + con 4 por cada partida de ejemplo (ML-553) y las de los coaches (ML-555)
 
     def test_ninguna_pagina_fuente_lleva_el_aviso_escrito(self):
         for ruta in (RAIZ / "plantillas" / "paginas").rglob("*.pagina"):
