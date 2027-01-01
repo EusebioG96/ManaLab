@@ -34,13 +34,16 @@ PUNTOS = {
 }
 # idioma: {punto: frases sobre lo que se envía}
 ENVIA = {
-    "es": {"Análisis con IA": ("y tu pregunta, si escribes una", "siempre que los reconozca", "ahí ManaLab no quita ningún nombre"),
-           "Análisis gratis semanal.": ("sin el nombre que le pusiste al mazo y sin ninguna pregunta",)},
-    "en": {"AI analysis": ("and your question, if you write one", "as long as it recognizes them", "ManaLab doesn't remove any names from them"),
-           "Free weekly analysis.": ("without the name you gave the deck and without any question",)},
+    "es": {"Análisis con IA": ("un resumen de las otras partidas del match", "y tu pregunta, si escribes una", "siempre que los reconozca", "ahí ManaLab no quita ningún nombre"),
+           "Análisis gratis semanal.": ("un resumen de las otras partidas del match",
+                                        "sin el nombre que le pusiste al mazo y sin ninguna pregunta",)},
+    "en": {"AI analysis": ("a summary of the other games of the match", "and your question, if you write one",
+                           "as long as it recognizes them", "ManaLab doesn't remove any names from them"),
+           "Free weekly analysis.": ("a summary of the other games of the match",
+                                     "without the name you gave the deck and without any question",)},
 }
-FECHA = {"es": "<strong>Última actualización:</strong> 29 de diciembre de 2026</p>",
-         "en": "<strong>Last updated:</strong> 29 December 2026</p>"}
+FECHA = {"es": "<strong>Última actualización:</strong> 1 de enero de 2027</p>",
+         "en": "<strong>Last updated:</strong> 1 January 2027</p>"}
 # página de seguridad: (lo que se envía y qué nombres se quitan, adónde van los datos)
 SEGURIDAD = {
     "safety": ("as long as it recognizes them; the rest of the question is sent as you write it",
