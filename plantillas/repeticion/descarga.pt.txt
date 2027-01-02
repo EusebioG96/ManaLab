@@ -1,0 +1,14 @@
+<div class="desc-bloque" id="descargar">
+<p style="margin-top:14px"><a class="boton prim" href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-goatcounter-click="{{EVENTO:descarga}}" data-goatcounter-title="{{EVENTO:descarga}}" id="enlace-descarga" rel="noopener"><svg viewbox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg><span>Baixar grátis</span></a></p>
+<p class="nota-descarga">Versão <span data-version>{{VERSION}}</span> · ZIP · <a href="https://github.com/EusebioG96/ManaLab/releases" rel="noopener">outras versões</a></p>
+<template id="bloque-movil"><div class="movil-caja">
+<h4 class="movil-tit">O ManaLab funciona no computador</h4>
+<p class="movil-txt">Envie o link para você e baixe por lá.</p>
+<p><button class="boton prim" data-compartir data-copiado="Link copiado" data-titulo="{{EVENTO:compartir-movil}}" data-url="https://manalab.es[[ruta]]" type="button"><span>Enviar o link para mim</span></button></p>
+<p class="movil-zip"><a href="https://github.com/EusebioG96/ManaLab/releases/download/v{{VERSION}}/ManaLab-{{VERSION}}-portable.zip" download data-descarga data-titulo="{{EVENTO:descarga-movil}}" rel="noopener">Baixar o ZIP mesmo assim</a></p>
+<p aria-live="polite" class="movil-estado" role="status"></p>
+</div></template>
+<p class="nota-smartscreen">Requisitos: Windows 10 ou 11. Descompacte o arquivo e abra o ManaLab.exe. Nada para instalar.</p>
+<p class="nota-smartscreen" data-solo-pc>Antes de descompactar, clique com o botão direito no ZIP › Propriedades › marque <b>Desbloquear</b> › OK. Se ainda aparecer um aviso, clique em <b>Mais informações › Executar assim mesmo</b>.</p>
+<p class="nota-smartscreen"><a href="/safety/">É seguro? Confira você mesmo (em inglês) →</a></p>
+</div>

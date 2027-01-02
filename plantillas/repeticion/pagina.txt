@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="[[lang]]">
+<head><meta charset="utf-8"/>
+{{CSP}}
+<meta content="no-referrer" name="referrer"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>[[titulo]] · ManaLab</title>
+<meta content="[[descripcion]]" name="description"/>
+<link href="https://manalab.es[[ruta]]" rel="canonical"/>
+[[alternativas]]
+<meta content="#0d100f" name="theme-color"/>
+<meta content="index, follow" name="robots"/>
+<link href="/img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/icono-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="ManaLab" property="og:site_name"/>
+<meta content="[[locale]]" property="og:locale"/>
+<meta content="[[titulo]] · ManaLab" property="og:title"/>
+<meta content="[[descripcion]]" property="og:description"/>
+<meta content="https://manalab.es[[ruta]]" property="og:url"/>
+<meta content="https://manalab.es/[[imagen]]" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="[[imagen_alt]]" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@ManaLabApp" name="twitter:site"/>
+<meta content="[[titulo]] · ManaLab" name="twitter:title"/>
+<meta content="[[descripcion]]" name="twitter:description"/>
+<meta content="https://manalab.es/[[imagen]]" name="twitter:image"/>
+[[json_ld]]
+<link rel="preload" href="/fuentes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fuentes/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>{{> css_sitio 16=c}}</style>
+<link href="/replay/visor.css" rel="stylesheet"/></head>
+<body>
+[[cabecera]]
+<main id="inicio">
+<section class="portada solo">
+<div class="envoltura">
+<div>
+<h1>[[titulo]]</h1>
+</div>
+</div>
+</section>
+<section class="rep-pagina" id="repeticion" [[datos]]>
+<div class="envoltura">
+<label class="rep-zona" data-rep="zona"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5"></path></svg><span>[[zona]]</span><input data-rep="entrada" type="file"/></label>
+<p class="rep-privado">[[privado]]</p>
+<p class="rep-aviso" data-rep="aviso" hidden role="alert"></p>
+<p class="rep-eleccion" data-rep="eleccion" hidden><label for="rep-partida">[[elige]]</label><select data-rep="selector" id="rep-partida"></select></p>
+<div class="rep-visor" data-rep="visor"></div>
+</div>
+</section>
+[[ejemplos]]<section class="seccion franja rep-descarga" id="siguiente">
+<div class="envoltura">
+<h2>[[descarga]]</h2>
+[[bloque_descarga]]
+</div>
+</section>
+</main>
+[[pie]]
+
+<script defer src="/origen.js"></script>
+[[guiones]]
+<script defer src="/descarga.js"></script></body>
+</html>

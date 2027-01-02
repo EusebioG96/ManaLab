@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_accesibilidad  # noqa: E402
+import construir_repeticion  # noqa: E402
 import construir_web  # noqa: E402
 
 RAIZ = construir_web.RAIZ
@@ -88,7 +89,7 @@ class TarjetasDeRedes(unittest.TestCase):
     def test_todas_llevan_og_image_alt_en_su_idioma(self):
         por_idioma: dict[str, set[str]] = {}
         for ruta, html in paginas().items():
-            if not meta(html, "og:image"):
+            if not meta(html, "og:image") or construir_repeticion.slug_de(Path(ruta)):   # cada partida de ejemplo lleva su imagen y su texto
                 continue
             alt = meta(html, "og:image:alt")
             self.assertTrue(alt, f"{ruta}: sin og:image:alt")
@@ -156,6 +157,8 @@ class SitemapAlDia(unittest.TestCase):
             (raiz / "index.html").write_text("<html></html>", encoding="utf-8")
             (raiz / "sitemap.xml").write_text(
                 "<urlset><url><loc>https://manalab.es/</loc><lastmod>2026-01-01</lastmod></url></urlset>\n", encoding="utf-8")
+            (raiz / construir_repeticion.CARPETA).mkdir(parents=True)
+            (raiz / construir_repeticion.CARPETA / "ejemplos.json").write_text("[]", encoding="utf-8")
             for orden in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "x"]):
                 subprocess.run(["git", *orden], cwd=raiz, env=entorno, check=True, capture_output=True)
             self.assertTrue(construir_web.actualizar_sitemap(raiz))
