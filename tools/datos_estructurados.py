@@ -34,9 +34,13 @@ NOMBRE_PAGINA = {
     "player-log/index.html": "Player.log guide", "es/player-log/index.html": "Guía del Player.log",
     "learn/index.html": "Learn", "es/aprender/index.html": "Aprender", "pt/aprender/index.html": "Aprender",
     "ja/learn/index.html": "学ぶ",
+    "es/mtg-arena-match-history/index.html": "Historial de partidas de MTG Arena",
+    "pt/mtg-arena-match-history/index.html": "Histórico de partidas do MTG Arena",
     "mtg-arena-match-history/index.html": "MTG Arena match history", "ja/mtg-arena-match-history/index.html": "MTGアリーナの戦績の見方",
     "mtg-arena-draft-tracker/index.html": "MTG Arena draft tracker", "ja/mtg-arena-draft-tracker/index.html": "MTGアリーナのドラフト記録",
     "mtgo-match-history/index.html": "Magic Online match history", "ja/safety/index.html": "安全性",
+    "mtg-arena-play-draw-win-rate/index.html": "Play and draw win rate", "ja/mtg-arena-play-draw-win-rate/index.html": "先攻・後攻別の勝率",
+    "mtg-win-rate-sample-size/index.html": "How many matches you need", "ja/mtg-win-rate-sample-size/index.html": "必要な試合数の目安",
     "obs/index.html": "Scoreboard for OBS", "es/obs/index.html": "Marcador para OBS", "pt/obs/index.html": "Placar para OBS", "ja/obs/index.html": "OBS用スコアボード",
 }
 # Post del blog «Learn» (ML-345): la miga final es su H1 (el título del post) y, entre el inicio y ella, va «Novedades» donde el idioma la tiene
@@ -118,7 +122,7 @@ def _json_ld(grafo: list[dict]) -> str:
 def migas(relativa: Path, arbol: _Arbol, pagina: str) -> dict | None:
     """BreadcrumbList (Inicio del idioma › página) de una página interior; ``None`` en las portadas y donde no toca."""
     ruta = relativa.as_posix()
-    if ruta in PORTADAS or ruta.startswith("404") or ruta.startswith(("anuncio/", "google", "logs/", "no-contar/")):
+    if ruta in PORTADAS or ruta.startswith("404") or ruta.startswith(("anuncio/", "google", "logs/", "no-contar/", "c/")):
         return None
     if ruta.startswith("guia/"):
         idioma = ruta.removeprefix("guia/guia_manalab_").removesuffix(".html")

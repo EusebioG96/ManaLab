@@ -7,8 +7,35 @@
   var MAX = 30;                      // largo máximo del origen dentro del nombre del evento
   var EVENTOS = /^(descarga|correo-movil|compartir-movil)-/;
   var SUFIJO = /-(utm-[a-z0-9_]+|ref-[a-z]+)$/;
-  var DOMINIOS = [["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/], ["google", /(^|\.)google\.[a-z.]+$/],
-    ["metafy", /(^|\.)metafy\.gg$/], ["instagram", /(^|\.)instagram\.com$/]];
+  // Gana la primera que encaja: «ia» va antes que «google» (gemini.google.com) y que «bing» (Copilot en la barra de Edge es
+  // edgeservices.bing.com). Copilot dentro de la página de Bing llega como www.bing.com, igual que una búsqueda: cuenta como «bing».
+  var DOMINIOS = [
+    ["x", /(^|\.)(t\.co|x\.com|twitter\.com)$/],
+    ["chatgpt", /(^|\.)(chatgpt\.com|chat\.openai\.com)$/],
+    ["ia", /(^|\.)(perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|copilot\.cloud\.microsoft|edgeservices\.bing\.com|claude\.ai)$/],
+    ["google", /(^|\.)google\.[a-z.]+$/],
+    ["bing", /(^|\.)bing\.com$/],
+    // de los portales (Yahoo, Naver, goo…) solo su buscador: su correo, sus noticias o sus blogs son «otro»
+    ["buscador", /(^|\.)search\.(yahoo\.(com|co\.jp)|brave\.com|naver\.com|daum\.net|goo\.ne\.jp|biglobe\.ne\.jp|nifty\.com|auone\.jp|seznam\.cz|aol\.com)$/],
+    ["buscador", /(^|\.)(duckduckgo\.com|ecosia\.org|startpage\.com|qwant\.com|kagi\.com|baidu\.com|ya\.ru|yandex\.(ru|com|com\.tr|kz|by)|websearch\.rakuten\.co\.jp)$/],
+    ["youtube", /(^|\.)(youtube\.com|youtu\.be)$/],
+    ["twitch", /(^|\.)twitch\.tv$/],
+    ["reddit", /(^|\.)(reddit\.com|redd\.it)$/],
+    ["note", /(^|\.)note\.com$/],
+    ["mtgwiki", /(^|\.)mtgwiki\.com$/],
+    ["fandom", /(^|\.)fandom\.com$/],
+    ["metafy", /(^|\.)metafy\.gg$/],
+    ["instagram", /(^|\.)instagram\.com$/]
+  ];
+  // Android manda «android-app://<paquete>/» al abrir un enlace desde una app. El paquete va al revés que un dominio (com.google.android.gm
+  // es Gmail, no el buscador), así que se compara entero; uno que no está aquí es «otro».
+  var RE_APP = /^android-app:\/\/([^\/?#]+)/i;
+  var APPS = {
+    "com.twitter.android": "x", "com.openai.chatgpt": "chatgpt", "ai.perplexity.app.android": "ia", "com.google.android.apps.bard": "ia",
+    "com.microsoft.copilot": "ia", "com.anthropic.claude": "ia", "com.google.android.googlequicksearchbox": "google", "com.microsoft.bing": "bing",
+    "com.duckduckgo.mobile.android": "buscador", "jp.co.yahoo.android.yjtop": "buscador", "com.google.android.youtube": "youtube",
+    "tv.twitch.android.app": "twitch", "com.reddit.frontpage": "reddit", "com.instagram.android": "instagram"
+  };
   var memoria = null;                // por si sessionStorage no se puede usar
 
   function normalizar(texto) {
@@ -23,7 +50,11 @@
   }
 
   function claseDelReferente(referente, anfitrion) {
-    var host = "";
+    var host = "", app = RE_APP.exec(referente || "");
+    if (app) {
+      app = app[1].toLowerCase();
+      return Object.prototype.hasOwnProperty.call(APPS, app) ? APPS[app] : "otro";
+    }
     try { host = referente ? new URL(referente).hostname.toLowerCase() : ""; } catch (e) { host = ""; }
     if (!host || host === anfitrion) return "directo";
     for (var i = 0; i < DOMINIOS.length; i++) if (DOMINIOS[i][1].test(host)) return DOMINIOS[i][0];

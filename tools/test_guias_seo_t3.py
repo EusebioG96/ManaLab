@@ -29,9 +29,9 @@ URL = {r: f"{SITIO}/{r}/" for r in NUEVAS}
 # Textos del encargo (sección 3 y 6 de claude/seo_guias_2026-12-01.md), tal cual
 DATOS = {
     G1: dict(
-        titulo="MTG Arena Match History and Win Rate: How to See Them",
-        desc=("MTG Arena doesn't show your past matches or your win rate. Here's what the game does show, why the log won't help later, "
-              "and how to start keeping a history."),
+        titulo="MTG Arena Match History: How to See Your Past Games",
+        desc=("MTG Arena has no match history screen. See what the game keeps, why the log only holds two sessions, "
+              "and how to save every match and your win rate."),
         h1="How to see your match history and win rate in MTG Arena",
         sub=("MTG Arena doesn't have a match history. There is no screen with your past matches, and no win rate by deck or by matchup. "
              "To have one, something has to record your matches as you play them: a tracker that reads Arena's log, or a spreadsheet you fill in by hand. "
@@ -84,12 +84,12 @@ DATOS = {
 FRASES = {
     G1: ("Arena doesn't show who you played, what they were playing, whether you were on the play or the draw, or how often a deck wins.",
          "It only keeps two sessions. Every time you start Arena, the old log is renamed Player-prev.log and the one before is deleted.",
-         "A 52% deck can be 70% against one deck and 30% against another.", "At least 20 matches before drawing conclusions about a matchup. Ten games is mostly noise.",
+         "A 52% deck can be 70% against one deck and 30% against another.", "At least 20 matches before reading anything into a matchup, and 50 before acting on it. How many matches you need →",
          "The best known are Untapped.gg, 17Lands (focused on Limited), Arena Tutor, MTGA Assistant and ManaLab.",
          "ManaLab saves every match you play in MTG Arena and Magic Online on your PC and shows your win rate by deck, by opponent and by play or draw, "
          "your opening hands and mulligans, and a turn-by-turn replay of each game.", "The app is free. Only the AI analysis is paid."),
     G1_JA: ("見られるのはここまでです。誰と対戦したか、相手が何を使っていたか、先攻か後攻か、どのデッキがどれくらい勝っているかは表示されません。",
-            "つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。", "結論を出すのは20対戦以上から。10ゲームでは、ほとんど偶然の差です。",
+            "つまり、ログは戦績の材料にはなりますが、戦績そのものではありません。", "マッチアップの傾向を見るのは20対戦以上から。判断材料にするなら50対戦以上です。必要な試合数の目安 →",
             "ManaLabはMTGアリーナとMagic Onlineの全対戦をPCに保存し、デッキ別・相手別・先攻後攻別の勝率、初手とマリガン、ターンごとのリプレイを表示します。",
             "アプリは無料。有料なのは、追加のAI分析と応援メンバーシップ（どちらも任意）だけです。"),
     G2: ("Magic Online installs into a folder with a generated name inside C:\\Users\\<your user>\\AppData\\Local\\Apps\\2.0\\. The quickest way:",
@@ -106,9 +106,11 @@ TITULOS_H2 = {
 }
 ENLACES_DE_PIE = {  # idioma de la página -> (enlace, texto) del grupo «Guides» / «Guías» / «ガイド»
     "en": [("/mtg-arena-match-history/", "MTG Arena match history"), ("/mtg-arena-draft-tracker/", "MTG Arena draft tracker"), ("/mtgo-match-history/", "Magic Online match history"),
+           ("/mtg-arena-play-draw-win-rate/", "Play and draw win rate"), ("/mtg-win-rate-sample-size/", "How many matches you need"),
            ("/player-log/", "Player.log guide"), ("/detailed-logs/", "How to enable detailed logs"), ("/overlay/", "Overlay and deck tracker"), ("/obs/", "Scoreboard for OBS")],
     "es": [("/es/player-log/", "Guía del Player.log"), ("/es/registro-detallado/", "Cómo activar el registro detallado"), ("/es/obs/", "Marcador para OBS")],
-    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"), ("/ja/obs/", "OBS用スコアボード")],
+    "ja": [("/ja/mtg-arena-match-history/", "MTGアリーナの戦績の見方"), ("/ja/mtg-arena-draft-tracker/", "MTGアリーナのドラフト記録"),
+           ("/ja/mtg-arena-play-draw-win-rate/", "先攻・後攻別の勝率"), ("/ja/mtg-win-rate-sample-size/", "必要な試合数の目安"), ("/ja/obs/", "OBS用スコアボード")],
 }
 ETIQUETA_DE_GRUPO = {"en": "Guides:", "es": "Guías:", "ja": "ガイド："}
 
@@ -122,7 +124,7 @@ PIE_POR_IDIOMA = {"en": ("index.html", "safety/index.html", "player-log/index.ht
                   "ja": ("ja/index.html", "ja/learn/index.html", "ja/safety/index.html", "ja/blog/learn-mtg-arena-guides/index.html")}
 EVENTO = {G1: "descarga-mtg-arena-match-history-en", G1_JA: "descarga-mtg-arena-match-history-ja", G2: "descarga-mtgo-match-history-en"}
 # Nombres de la app en japonés: salen de idiomas/ja.json (rama integracion/ML-449-3.1 de ManaLab-source), no del texto del encargo
-NOMBRES_DE_LA_APP_JA = ("「瞬間を撮る」", "「今すぐアップデート」", "設定 › データと情報", "「学ぶ」", "「バグを報告」", "マイテーブルの最後で")
+NOMBRES_DE_LA_APP_JA = ("「瞬間を撮る」", "「今すぐアップデート」", "「学ぶ」", "「バグを報告」", "マイテーブルの最後で")
 NO_SALEN_EN_JA_SAFETY = ("場面を保存", "今すぐ更新", "データとManaLabについて", "ダッシュボード")
 PALABRAS_VETADAS = ("no ads", "ad-free", "sin anuncios", "広告なし", "supported by Metafy", "Ko-fi", "Patreon", "no tracking")
 
@@ -246,7 +248,7 @@ class TestGuiasNuevas(unittest.TestCase):
 
 class TestHreflangYSitemap(unittest.TestCase):
     GRUPOS = {
-        "guia_en_ja": {"en": f"{SITIO}/{G1}/", "ja": f"{SITIO}/{G1_JA}/", "x-default": f"{SITIO}/{G1}/"},
+        "historial_arena": {"pt-BR": f"{SITIO}/pt/{G1}/", "es": f"{SITIO}/es/{G1}/", "en": f"{SITIO}/{G1}/", "ja": f"{SITIO}/{G1_JA}/", "x-default": f"{SITIO}/{G1}/"},
         "mtgo": {"en": f"{SITIO}/{G2}/", "x-default": f"{SITIO}/{G2}/"},
         "seguridad": {"en": f"{SITIO}/safety/", "es": f"{SITIO}/es/seguridad/", "ja": f"{SITIO}/ja/safety/", "x-default": f"{SITIO}/safety/"},
     }
@@ -358,7 +360,7 @@ class TestJaSafety(unittest.TestCase):
         en, ja = _Bloques(leer("safety")), _Bloques(leer(SAFE_JA))
         self.assertEqual(ja.ids, en.ids, "las mismas seis tarjetas")
         self.assertEqual(len(ja.items_conexiones), len(en.items_conexiones), "ni una conexión de más ni de menos")
-        self.assertEqual(len(en.items_conexiones), 7)
+        self.assertEqual(len(en.items_conexiones), 11)
         self.assertEqual(sorted(set(ja.codigos)), sorted(set(en.codigos)), "los mismos servidores y archivos en las conexiones")
         for n, (a, b) in enumerate(zip(en.items_conexiones, ja.items_conexiones), 1):
             hosts_en = set(re.findall(r"[\w.-]+\.(?:com|gg|dev|es|io)(?:/[\w./-]*)?", a))

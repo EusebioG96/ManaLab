@@ -337,5 +337,95 @@ class PruebasML139(unittest.TestCase):
         self.assertIn("responden 200 directo", md)
 
 
+# Las descargas de GitHub de las fotos reales del 14 y del 21/12/2026 (rama metricas-datos, pública): versión, ZIP, .sha256 del ZIP,
+# ZIP estable, .sha256 del estable y PDF. Entre las dos solo cambió la 3.1.2.
+OTRAS_DIC = [('3.1.1', 93, 41, 0, 1, 6), ('3.1.0', 41, 22, 0, 1, 2), ('3.0.2', 82, 28, 0, 1, 15), ('3.0.1', 25, 9, 1, 1, 5),
+              ('3.0.0', 97, 9, 2, 2, 9), ('2.3.2', 34, 10, 1, 1, 4), ('2.3.1', 7, 7, 2, 2, 0), ('2.3.0', 35, 11, 2, 1, 13),
+              ('2.2.2', 21, 8, 2, 4, 0), ('2.2.1', 9, 7, 0, 0, 0), ('2.2.0', 4, 3, 0, 0, 0), ('2.1.3', 5, 1, 0, 0, 0), ('2.1.2', 2, 2, 0, 0, 0),
+              ('2.1.1', 2, 1, 0, 0, 0), ('2.1.0', 3, 0, 0, 0, 0), ('2.0.1', 4, 0, 0, 0, 0)]
+FOTO_14_12 = [('3.1.2', 40, 23, 0, 1, 3)] + OTRAS_DIC
+FOTO_21_12 = [('3.1.2', 96, 55, 0, 1, 5)] + OTRAS_DIC
+
+
+def foto_real(tabla, dia):
+    versiones = [rel("v" + v, **{f"ManaLab-{v}-portable.zip": z, f"ManaLab-{v}-portable.zip.sha256": s, "ManaLab-portable.zip": ze,
+                                "ManaLab-portable.zip.sha256": se, "ManaLab-manual-en.pdf": pdf}) for v, z, s, ze, se, pdf in tabla]
+    return M.foto(versiones, dia)
+
+
+EVENTOS = {"descarga-portada-es-hero-ref-chatgpt": 4, "descarga-portada-es-hero-ref-x": 2, "descarga-magic-online-en-utm-lanzamiento": 3,
+           "descarga-pagina-nueva-ko-final-ref-x": 5, "descarga-movil-portada-ja-ref-note": 6, "descarga-repetida-portada-es-ref-x": 7,
+           "compartir-movil-portada-es-ref-directo": 8, "correo-movil-portada-ja-utm-lanzamiento": 9, "descarga": 39, "apoyo": 11,
+           "descarga-overlay-es-ref-ia": 0, "guia-descarga-es": 12}
+
+
+class PruebasML551(unittest.TestCase):
+    def test_foto_del_21_de_diciembre(self):
+        previa, actual = foto_real(FOTO_14_12, date(2026, 12, 14)), foto_real(FOTO_21_12, date(2026, 12, 21))
+        t = M.totales(actual)
+        self.assertEqual((t["descargas"], t["pdf"], t["sha256"], t["otro"]), (570, 59, 229, 0))
+        self.assertEqual(M.descargas_nuevas(M.totales(M.diferencia(actual, previa))), 24)
+        md = M.resumen_markdown(actual, previa, 7)
+        for linea in ("- Total ZIP: **570** (", "- PDF (manual): 59", "- Archivos .sha256: 229 (", "- ZIP nuevos: **56** (", "- .sha256 nuevos: 32",
+                      "- PDF nuevos: 2", "- Descargas nuevas estimadas: **24** ("):
+            self.assertIn(linea, md)
+        self.assertNotIn("Otros archivos", md)
+
+    def test_estimadas_nunca_bajan_de_cero_y_lo_desconocido_va_aparte(self):
+        self.assertEqual(M.descargas_nuevas({"descargas": 3, "sha256": 5}), 0)
+        f = M.foto([rel("v1.0.0", **{"ManaLab-1.0.0-portable.zip": 2, "raro.exe": 4})], date(2026, 12, 21))
+        self.assertEqual((M.totales(f)["descargas"], M.totales(f)["otro"]), (2, 4))
+        self.assertIn("- Otros archivos: 4", M.resumen_markdown(f, None, None))
+
+    def test_grupos_por_prefijo_y_origen(self):
+        g = M.resumir_grupos(EVENTOS)
+        self.assertEqual(g["descarga_clics"], {"total": 20, "origenes": {"ref-chatgpt": 4, "ref-x": 7, "utm-lanzamiento": 3, "ref-note": 6}})
+        self.assertEqual(g["descarga_repetida"], {"total": 7, "origenes": {"ref-x": 7}})
+        self.assertEqual(g["descarga_movil"], {"total": 6, "origenes": {"ref-note": 6}})
+        self.assertEqual(g["caja_movil"], {"total": 17, "origenes": {"ref-directo": 8, "utm-lanzamiento": 9}})
+        self.assertEqual(M.resumir_grupos({"descarga-portada-es": 2})["descarga_clics"]["origenes"], {"sin origen": 2})
+        self.assertEqual(M.resumir_grupos(None)["caja_movil"], {"total": 0, "origenes": {}})
+
+    def test_separar_origen(self):
+        for nombre, esperado in {"descarga-portada-es-hero-ref-x": ("descarga-portada-es-hero", "ref-x"),
+                                 "descarga-coaches-pt-utm-black_friday_2026": ("descarga-coaches-pt", "utm-black_friday_2026"),
+                                 "descarga-portada-es": ("descarga-portada-es", "sin origen")}.items():
+            self.assertEqual(M.separar_origen(nombre), esperado)
+
+    def test_el_origen_no_rompe_el_desglose_por_pagina_e_idioma(self):
+        g = M.agrupar_eventos(EVENTOS)
+        self.assertEqual(g["descarga-portada"], {"total": 6, "idiomas": {"es": 6}})
+        self.assertEqual(g["descarga-pagina-nueva"], {"total": 5, "idiomas": {"ko": 5}})
+
+    def test_resumen_de_los_grupos_con_lo_nuevo_de_la_semana(self):
+        a = M.foto(R1, date(2026, 12, 14), {"TOTAL": 1}, {"descarga-portada-es-hero-ref-x": 1, "descarga": 39})
+        b = M.foto(R1, date(2026, 12, 21), {"TOTAL": 2}, EVENTOS)
+        md = M.resumen_markdown(b, a, 7, None, (b["eventos"], None))
+        self.assertIn("- descarga_clics: **20** (+19 esta semana) [ref-x 7, ref-note 6, ref-chatgpt 4, utm-lanzamiento 3]", md)
+        self.assertIn("- descarga_movil: **6** (+6 esta semana) (incluido en descarga_clics) [ref-note 6]", md)
+        self.assertIn("- caja_movil: **17** (+17 esta semana) [utm-lanzamiento 9, ref-directo 8]", md)
+        self.assertIn("- descarga_repetida: **7** (+7 esta semana) [ref-x 7]", md)
+        self.assertIn("- descarga-portada: **6** (+5 esta semana) [es 6]", md)
+        self.assertIn("sin token", md)
+
+    def test_las_fotos_antiguas_no_se_reescriben(self):
+        """Añadir la foto de hoy deja byte a byte lo que ya había, también con las fotos de antes de que hubiera visitas o eventos."""
+        antiguas = [M.foto(R1, date(2026, 10, 30)), M.foto(R1, date(2026, 11, 9), {"TOTAL": 5}),
+                    M.foto(R2, date(2026, 11, 16), {"TOTAL": 9}, {"descarga": 28})]
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "historico.json"
+            M.escribir_historial(ruta, antiguas)
+            antes = ruta.read_text(encoding="utf-8")
+            M.escribir_historial(ruta, M.guardar_foto(M.cargar_historial(ruta), foto_real(FOTO_21_12, date(2026, 12, 21))))
+            despues = ruta.read_text(encoding="utf-8")
+        self.assertTrue(despues.startswith(antes.removesuffix("\n ]\n}\n")))
+        self.assertEqual(json.loads(despues)["esquema"], 1)
+
+    def test_la_foto_publica_solo_lleva_lo_publico(self):
+        """historico.json es público: descargas de GitHub, visitas y eventos de la web. Ni cifras de usuarios de la app ni claves."""
+        f = M.foto(R1, date(2026, 12, 21), {"TOTAL": 1}, {"descarga": 1})
+        self.assertEqual(set(f), {"fecha", "versiones", "visitas", "eventos"})
+
+
 if __name__ == "__main__":
     unittest.main()

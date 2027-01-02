@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Portada V3 en nueve idiomas: comprobaciones sobre la salida generada (estáticas) y en el navegador (Playwright; se salta si no está)."""
+import importlib.util
 import json
 import re
 import sys
@@ -233,7 +234,7 @@ class TestPortadasEstaticas(unittest.TestCase):
             self.assertIn("· 9 languages", pagina)
 
 
-@unittest.skipUnless(__import__("importlib").util.find_spec("playwright"), "sin Playwright")
+@unittest.skipUnless(importlib.util.find_spec("playwright"), "sin Playwright")
 class TestPortadasNavegador(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

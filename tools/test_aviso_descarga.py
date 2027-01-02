@@ -6,7 +6,7 @@ Primer clic en un botón de descarga de ordenador (``a[data-descarga][data-goatc
 botón de descarga no descargan ni cuentan: devuelven el aviso y llevan el foco a él. «Descargar de nuevo» baja el ZIP y envía
 ``descarga-repetida-<página>-<idioma>`` con el origen. Nada se guarda en el navegador. En teléfono no cambia nada.
 
-Estático: las 33 páginas con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
+Estático: las 37 páginas (y las de los coaches) con ``id="enlace-descarga"`` llevan la plantilla una vez (y las demás ninguna); los tres pasos son los de la portada de cada
 idioma, letra por letra. Con navegador (Playwright, se salta si falta): un GoatCounter falso, GitHub interceptado (no se toca) y esperas por condición.
 
 Uso:  python3 tools/test_aviso_descarga.py
@@ -14,6 +14,7 @@ Uso:  python3 tools/test_aviso_descarga.py
 import re
 import sys
 import unittest
+from html import unescape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,6 +40,10 @@ PAGINAS = (("", "portada", "en"), ("es/", "portada", "es"), ("pt/", "portada", "
 BOTON = "a[data-descarga][data-goatcounter-click]"
 VERSION_FALSA = "9.9.9"
 ZIP_FALSO = f"https://github.com/EusebioG96/ManaLab/releases/download/v{VERSION_FALSA}/ManaLab-{VERSION_FALSA}-portable.zip"
+# Títulos retirados: afirmaban que la descarga había empezado, y la página no puede saberlo. No pueden volver en ningún idioma.
+TITULOS_RETIRADOS = {"en": "Your download has started", "es": "La descarga ha empezado", "pt": "O download começou", "ja": "ダウンロードを開始しました",
+                     "fr": "Le téléchargement a commencé", "de": "Der Download hat begonnen", "it": "Il download è iniziato",
+                     "ko": "다운로드가 시작되었습니다", "zh": "下载已开始"}
 # Antes de que cualquier oyente propio vea cada clic, en captura sobre window: guarda el evento para mirar luego si se canceló y se paró.
 ESPIA_CLICS = """(function(){window.__clics=[];window.__scroll=0;
 var f=function(e){window.__clics.push(e)},g=function(e){e.__llego=true};   // g (burbuja en window): si alguien paró el evento antes, no llega
@@ -55,7 +60,7 @@ def _paginas_publicadas():
 
 
 class TestEstatico(unittest.TestCase):
-    def test_las_33_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
+    def test_las_39_paginas_con_boton_de_ordenador_llevan_la_plantilla_una_vez_y_las_demas_ninguna(self):
         con_boton = 0
         for ruta in _paginas_publicadas():
             html = ruta.read_text(encoding="utf-8")
@@ -70,7 +75,7 @@ class TestEstatico(unittest.TestCase):
                     self.assertRegex(html, r'</template>\n<script[^>]*src="/descarga\.js"')
                 else:
                     self.assertNotIn("aviso-descarga", html)
-        self.assertEqual(con_boton, 33)
+        self.assertEqual(con_boton, 39 + len(construir_web.construir_coaches.COACHES))   # ML-555: y las de los coaches; 2 guías de historial ES y PT
 
     def test_ninguna_pagina_fuente_lleva_el_aviso_escrito(self):
         for ruta in (RAIZ / "plantillas" / "paginas").rglob("*.pagina"):
@@ -78,19 +83,29 @@ class TestEstatico(unittest.TestCase):
 
     def test_los_textos_de_cada_idioma_son_los_del_encargo(self):
         esperado = {
-            "en": ("Your download has started", "Didn't start? Download again", "Close"),
-            "es": ("La descarga ha empezado", "¿No ha empezado? Descargar de nuevo", "Cerrar"),
-            "pt": ("O download começou", "Não começou? Baixar de novo", "Fechar"),
-            "ja": ("ダウンロードを開始しました", "開始されない場合は、こちらから再ダウンロード", "閉じる"),
-            "fr": ("Le téléchargement a commencé", "Il n'a pas commencé ? Télécharger à nouveau", "Fermer"),
-            "de": ("Der Download hat begonnen", "Nicht gestartet? Erneut herunterladen", "Schließen"),
-            "it": ("Il download è iniziato", "Non è partito? Scarica di nuovo", "Chiudi"),
-            "ko": ("다운로드가 시작되었습니다", "시작되지 않았나요? 다시 다운로드", "닫기"),
-            "zh": ("下载已开始", "没有开始？重新下载", "关闭"),
+            "en": ("Check your downloads", "Didn't start? Download again", "Close"),
+            "es": ("Mira en tus descargas", "¿No ha empezado? Descargar de nuevo", "Cerrar"),
+            "pt": ("Confira seus downloads", "Não começou? Baixar de novo", "Fechar"),
+            "ja": ("ダウンロードフォルダをご確認ください", "開始されない場合は、こちらから再ダウンロード", "閉じる"),
+            "fr": ("Vérifiez vos téléchargements", "Il n'a pas commencé ? Télécharger à nouveau", "Fermer"),
+            "de": ("Schau in deinen Downloads nach", "Nicht gestartet? Erneut herunterladen", "Schließen"),
+            "it": ("Controlla i tuoi download", "Non è partito? Scarica di nuovo", "Chiudi"),
+            "ko": ("다운로드 폴더를 확인하세요", "시작되지 않았나요? 다시 다운로드", "닫기"),
+            "zh": ("请查看下载内容", "没有开始？重新下载", "关闭"),
         }
         for idioma, (titulo, enlace, cerrar) in esperado.items():
             t = construir_web.TEXTOS_AVISO[idioma]
             self.assertEqual((t["titulo"], t["enlace"], t["cerrar"]), (titulo, enlace, cerrar), idioma)
+
+    def test_ningun_archivo_de_la_web_vuelve_a_decir_que_la_descarga_ha_empezado(self):
+        archivos = [p for p in RAIZ.rglob("*") if p.suffix in (".html", ".js", ".json", ".tpl", ".pagina", ".txt", ".py")
+                    and ".git" not in p.parts and p != Path(__file__).resolve()]
+        self.assertIn(RAIZ / "tools" / "construir_web.py", archivos)
+        for ruta in archivos:
+            texto = unescape(ruta.read_text(encoding="utf-8")).casefold()
+            for idioma, frase in TITULOS_RETIRADOS.items():
+                with self.subTest(archivo=ruta.relative_to(RAIZ).as_posix(), idioma=idioma):
+                    self.assertFalse(frase.casefold() in texto, f"vuelve el título retirado: {frase}")
 
     def test_cada_paso_esta_tal_cual_en_la_portada_de_su_idioma(self):
         for idioma, portada in PORTADAS.items():

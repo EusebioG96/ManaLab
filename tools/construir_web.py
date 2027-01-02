@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizar_sitemap import actualizar as actualizar_lastmod  # noqa: E402
 from construir_citas import aplicar_citas_creadores, leer_citas  # noqa: E402
 from construir_accesibilidad import aplicar_saltar_contenido, aplicar_script_menu  # noqa: E402
+import construir_coaches  # noqa: E402
 from construir_learn import aplicar_learn  # noqa: E402
 from construir_mdn import aplicar_mdn  # noqa: E402
 import construir_portada  # noqa: E402
@@ -62,6 +63,7 @@ _PARAMETRO = re.compile(r'(\w+)="([^"]*)"')
 
 # {{EVENTO:tipo}} o {{EVENTO:tipo:posicion}}: nombre del evento de GoatCounter de un botón (ML-280).
 # Esquema único: <tipo>-<pagina>-<idioma>[-<posicion>]; página e idioma salen de la ruta de la página que se genera.
+# Las páginas de los coaches (ML-555) no llevan idioma, porque cada una tiene uno solo: <tipo>-coach-<id>.
 TIPOS_EVENTO = ("descarga", "descarga-movil", "compartir-movil", "correo-movil", "anuncio-casa", "descarga-repetida", "manatraders")
 IDIOMAS_RUTA = ("es", "pt", "ja", "fr", "de", "it", "ko", "zh")  # carpetas de idioma; el resto de rutas son inglés
 # {{TIENDA:idioma}}…{{URL_TIENDA}}…{{/TIENDA}}: tramo con el enlace de afiliado de la tienda de mazos (contenido.json, tienda_mazos.enlaces)
@@ -78,7 +80,10 @@ FECHA_BLOG_LEARN = "2026-11-20"
 FECHA_GUIAS_T3 = "2026-12-01"
 # Fecha de la guía de drafts (/mtg-arena-draft-tracker/ y /ja/mtg-arena-draft-tracker/, SEO fase B): la de su redacción. Mismas marcas que la anterior con ``GUIA_DRAFT``.
 FECHA_GUIA_DRAFT = "2026-12-04"
-_FECHA_BLOG = re.compile(r"\{\{FECHA_(BLOG_LEARN|GUIAS_T3|GUIA_DRAFT)(:texto)?\}\}")
+# Fecha de las guías de consejos (ML-556: /mtg-arena-play-draw-win-rate/, /mtg-win-rate-sample-size/ y sus /ja/): la del DESPLIEGUE. Si se publica otro
+# día, se cambia solo aquí y se regenera: de ella salen «Updated …» / «更新日 …» y el JSON-LD de las cuatro. Marcas: ``{{FECHA_GUIAS_CONSEJOS}}`` y ``:texto``.
+FECHA_GUIAS_CONSEJOS = "2026-12-28"
+_FECHA_BLOG = re.compile(r"\{\{FECHA_(BLOG_LEARN|GUIAS_T3|GUIAS_CONSEJOS|GUIA_DRAFT)(:texto)?\}\}")
 MESES_BLOG = {
     "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
     "es": ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"),
@@ -108,42 +113,43 @@ CLAVES_AVISO = ("titulo", "paso1", "paso2", "paso3", "enlace", "cerrar")
 # Los pasos 1 y 2 son los de la portada de cada idioma, letra por letra (el 1 sin el punto final: en la portada sigue con dos puntos); el 3 es la frase final de la
 # nota de las páginas interiores (coaches; ja: learn), que dice «un aviso» y no «el aviso» (en la tarjeta no hay otro antes, y «el aviso» sería la propia tarjeta);
 # test_aviso_descarga.py lo comprueba contra las portadas. Van como HTML (llevan <b>); el resto, como texto.
-# Título, enlace y texto de cerrar: confirmados por Marketing con OK de Eusebio (15/12/2026).
+# Enlace y texto de cerrar: confirmados por Marketing con OK de Eusebio (15/12/2026).
+# El título no afirma que la descarga haya empezado, porque la página no puede saberlo (OK de Eusebio, 28/12/2026).
 TEXTOS_AVISO = {
-    "en": {"titulo": "Your download has started", "enlace": "Didn't start? Download again", "cerrar": "Close",
+    "en": {"titulo": "Check your downloads", "enlace": "Didn't start? Download again", "cerrar": "Close",
            "paso1": "Before unzipping, right-click the ZIP › Properties › tick <b>Unblock</b> › OK.",
            "paso2": "Unzip the file and open ManaLab.exe.",
            "paso3": "If a warning still appears, click <b>More info › Run anyway</b>."},
-    "es": {"titulo": "La descarga ha empezado", "enlace": "¿No ha empezado? Descargar de nuevo", "cerrar": "Cerrar",
+    "es": {"titulo": "Mira en tus descargas", "enlace": "¿No ha empezado? Descargar de nuevo", "cerrar": "Cerrar",
            "paso1": "Antes de descomprimir, botón derecho en el ZIP › Propiedades › marca <b>Desbloquear</b> › Aceptar.",
            "paso2": "Descomprime el ZIP y abre ManaLab.exe.",
            "paso3": "Si aun así sale un aviso, pulsa <b>Más información › Ejecutar de todas formas</b>."},
-    "pt": {"titulo": "O download começou", "enlace": "Não começou? Baixar de novo", "cerrar": "Fechar",
+    "pt": {"titulo": "Confira seus downloads", "enlace": "Não começou? Baixar de novo", "cerrar": "Fechar",
            "paso1": "Antes de extrair, clique com o botão direito no ZIP › Propriedades › marque <b>Desbloquear</b> › OK.",
            "paso2": "Extraia o arquivo e abra o ManaLab.exe.",
            "paso3": "Se ainda aparecer um aviso, clique em <b>Mais informações › Executar assim mesmo</b>."},
-    "ja": {"titulo": "ダウンロードを開始しました", "enlace": "開始されない場合は、こちらから再ダウンロード", "cerrar": "閉じる",
+    "ja": {"titulo": "ダウンロードフォルダをご確認ください", "enlace": "開始されない場合は、こちらから再ダウンロード", "cerrar": "閉じる",
            "paso1": "展開する前に、ZIPを右クリック › プロパティ › <b>ブロックの解除</b>にチェック › OK。",
            "paso2": "ZIPを展開して、ManaLab.exeを開きます。",
            "paso3": "それでも警告が出る場合は、<b>詳細情報 › 実行</b>をクリックしてください。"},
     # PENDIENTE-MARKETING: fr, de, it, ko y zh llegan con la portada V3; los redactó Desarrollo y Marketing no los ha revisado.
-    "fr": {"titulo": "Le téléchargement a commencé", "enlace": "Il n'a pas commencé ? Télécharger à nouveau", "cerrar": "Fermer",
+    "fr": {"titulo": "Vérifiez vos téléchargements", "enlace": "Il n'a pas commencé ? Télécharger à nouveau", "cerrar": "Fermer",
            "paso1": "Avant de décompresser, clic droit sur le ZIP › Propriétés › cochez <b>Débloquer</b> › OK.",
            "paso2": "Décompressez le ZIP et ouvrez ManaLab.exe.",
            "paso3": "Si un avertissement apparaît quand même, cliquez sur <b>Informations complémentaires › Exécuter quand même</b>."},
-    "de": {"titulo": "Der Download hat begonnen", "enlace": "Nicht gestartet? Erneut herunterladen", "cerrar": "Schließen",
+    "de": {"titulo": "Schau in deinen Downloads nach", "enlace": "Nicht gestartet? Erneut herunterladen", "cerrar": "Schließen",
            "paso1": "Vor dem Entpacken: Rechtsklick auf die ZIP-Datei › Eigenschaften › <b>Zulassen</b> anhaken › OK.",
            "paso2": "Entpacke die ZIP-Datei und öffne ManaLab.exe.",
            "paso3": "Erscheint trotzdem eine Warnung, klicke auf <b>Weitere Informationen › Trotzdem ausführen</b>."},
-    "it": {"titulo": "Il download è iniziato", "enlace": "Non è partito? Scarica di nuovo", "cerrar": "Chiudi",
+    "it": {"titulo": "Controlla i tuoi download", "enlace": "Non è partito? Scarica di nuovo", "cerrar": "Chiudi",
            "paso1": "Prima di estrarre, clic destro sul file ZIP › Proprietà › spunta <b>Annulla blocco</b> › OK.",
            "paso2": "Estrai lo ZIP e apri ManaLab.exe.",
            "paso3": "Se compare comunque un avviso, premi <b>Ulteriori informazioni › Esegui comunque</b>."},
-    "ko": {"titulo": "다운로드가 시작되었습니다", "enlace": "시작되지 않았나요? 다시 다운로드", "cerrar": "닫기",
+    "ko": {"titulo": "다운로드 폴더를 확인하세요", "enlace": "시작되지 않았나요? 다시 다운로드", "cerrar": "닫기",
            "paso1": "압축을 풀기 전에 ZIP 파일을 마우스 오른쪽 버튼으로 클릭 › 속성 › <b>차단 해제</b> 체크 › 확인을 누르세요.",
            "paso2": "ZIP 압축을 풀고 ManaLab.exe를 실행하세요.",
            "paso3": "그래도 경고가 나오면 <b>추가 정보 › 실행</b>을 누르세요."},
-    "zh": {"titulo": "下载已开始", "enlace": "没有开始？重新下载", "cerrar": "关闭",
+    "zh": {"titulo": "请查看下载内容", "enlace": "没有开始？重新下载", "cerrar": "关闭",
            "paso1": "解压前，右键单击 ZIP 文件 › 属性 › 勾选<b>解除锁定</b> › 确定。",
            "paso2": "解压 ZIP，打开 ManaLab.exe。",
            "paso3": "如果仍然出现提示，请点击<b>更多信息 › 仍要运行</b>。"},
@@ -387,7 +393,11 @@ def aplicar_utm_metafy(pagina: str) -> str:
 
 
 def pagina_e_idioma(relativa: Path) -> tuple[str, str]:
-    """(página, idioma) de una ruta generada, p. ej. es/coaches/index.html -> ("coaches", "es"); guia/guia_manalab_ja.html -> ("guia", "ja")."""
+    """(página, idioma) de una ruta generada, p. ej. es/coaches/index.html -> ("coaches", "es"); guia/guia_manalab_ja.html -> ("guia", "ja");
+    c/palhares/index.html -> ("coach-palhares", "pt")."""
+    coach = construir_coaches.coach_de_ruta(relativa)
+    if coach is not None:
+        return f"coach-{coach}", construir_coaches.COACHES[coach]["idioma"]
     partes = list(relativa.with_suffix("").parts)
     if partes[0] == "guia" and len(partes) == 2 and partes[1].startswith("guia_manalab_"):
         return "guia", partes[1].removeprefix("guia_manalab_")
@@ -461,14 +471,15 @@ def aplicar_aviso_descarga(pagina: str, relativa: Path, raiz: Path) -> str:
 
 
 def aplicar_eventos(fuente: str, relativa: Path) -> str:
-    """Resuelve los ``{{EVENTO:tipo[:posicion]}}`` de una página con su nombre de evento (tipo-pagina-idioma[-posicion])."""
+    """Resuelve los ``{{EVENTO:tipo[:posicion]}}`` de una página con su nombre de evento (tipo-pagina-idioma[-posicion]; en las de coach, tipo-coach-id)."""
     pagina, idioma = pagina_e_idioma(relativa)
+    base = [pagina] if construir_coaches.coach_de_ruta(relativa) else [pagina, idioma]
 
     def resolver(coincidencia: re.Match) -> str:
         tipo, posicion = coincidencia.group(1), coincidencia.group(2)
         if tipo not in TIPOS_EVENTO:
             raise ValueError(f"{relativa.as_posix()}: tipo de evento desconocido: {tipo!r}")
-        return "-".join([tipo, pagina, idioma] + ([posicion] if posicion else []))
+        return "-".join([tipo, *base] + ([posicion] if posicion else []))
     return _EVENTO.sub(resolver, fuente)
 
 
@@ -495,7 +506,7 @@ def fecha_blog_legible(iso: str, idioma: str) -> str:
 def aplicar_fecha_blog(fuente: str, relativa: Path) -> str:
     """Resuelve ``{{FECHA_BLOG_LEARN}}`` y ``{{FECHA_GUIAS_T3}}`` (ISO) y sus variantes ``:texto`` (en el idioma de la ruta) con ``FECHA_BLOG_LEARN`` y ``FECHA_GUIAS_T3``."""
     _, idioma = pagina_e_idioma(relativa)
-    fechas = {"BLOG_LEARN": FECHA_BLOG_LEARN, "GUIAS_T3": FECHA_GUIAS_T3, "GUIA_DRAFT": FECHA_GUIA_DRAFT}
+    fechas = {"BLOG_LEARN": FECHA_BLOG_LEARN, "GUIAS_T3": FECHA_GUIAS_T3, "GUIA_DRAFT": FECHA_GUIA_DRAFT, "GUIAS_CONSEJOS": FECHA_GUIAS_CONSEJOS}
     return _FECHA_BLOG.sub(lambda m: fecha_blog_legible(fechas[m.group(1)], idioma) if m.group(2) else fechas[m.group(1)], fuente)
 
 
@@ -545,7 +556,8 @@ def listar_paginas(raiz: Path) -> list[Path]:
     """Rutas (relativas a la raíz) de los .html que se generan, ordenadas."""
     base = raiz / CARPETA_PLANTILLAS / CARPETA_PAGINAS
     en_disco = {p.relative_to(base).with_suffix(".html") for p in base.rglob("*" + SUFIJO_PAGINA)}
-    return sorted(en_disco | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
+    coaches = {construir_coaches.ruta_de(ident) for ident in construir_coaches.COACHES}   # ML-555: salen de una lista, no tienen .pagina
+    return sorted(en_disco | coaches | set(construir_portada.rutas_portadas()))   # las nueve portadas cuentan aunque su .pagina aún no esté escrita
 
 
 def construir(raiz: Path, destino: Path) -> list[Path]:
@@ -559,10 +571,11 @@ def construir(raiz: Path, destino: Path) -> list[Path]:
     tienda = leer_tienda(raiz)
     citas = leer_citas(raiz)   # MON-16: falla aquí, antes de escribir nada, si una cita no vale
     portadas = construir_portada.generar(raiz)
+    coaches = construir_coaches.generar(raiz)
     escritas = []
     for relativa in listar_paginas(raiz):
         # las nueve portadas salen de plantillas/portada/ (tools/construir_portada.py), no de lo que haya en disco
-        en_memoria = portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
+        en_memoria = coaches.get(relativa) or portadas.get(Path(CARPETA_PLANTILLAS) / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         fuente = en_memoria if en_memoria is not None else _leer(carpeta / CARPETA_PAGINAS / relativa.with_suffix(SUFIJO_PAGINA))
         expandida = aplicar_learn(generar_pagina(carpeta, fuente), pagina_e_idioma(relativa)[1], raiz)   # ML-324: páginas Learn
         pagina = aplicar_correo(aplicar_tienda(aplicar_enlaces(expandida, enlaces), tienda), relativa)
